@@ -226,6 +226,7 @@ img{display:block;max-width:100%}
 .pstats span{font-size:12px;color:var(--muted)}
 .prow{display:flex;gap:8px;width:100%}
 .prow .btn{flex:1}
+.btn.static{pointer-events:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .about{margin:0 20px 8px;background:var(--ground);border-radius:14px;padding:14px}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tchips span{font-size:12px;padding:5px 10px;border-radius:100px;background:var(--surface);border:1px solid var(--line)}
@@ -295,6 +296,8 @@ img{display:block;max-width:100%}
 .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:.2s;color:#fff;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
 .vs.paused .vplay{opacity:.9;transform:translate(-50%,-50%) scale(1)}
 .vtop{position:absolute;left:16px;right:16px;top:calc(var(--top) + 8px);z-index:6;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.vend{background:#0E1410;display:grid;place-items:center;text-align:center}
+.vendin{display:flex;flex-direction:column;align-items:center;padding:0 40px}
 .vtitle{font-weight:500;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .vglass{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .vrail{position:absolute;right:10px;bottom:calc(var(--bottom) + 120px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -454,6 +457,8 @@ const CLIPS = {
   sam:   [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9],["v5","Twilight rates that are actually worth it.","0:45",180,4],["v1","What to wear when the marine layer rolls in.","0:30",150,2]],
   jess:  [["v5","Read putts from the low side. It changes everything.","0:36",1540,22],["v4","The one-ball speed drill I give every student.","0:41",980,14],["v3","Stop three-putting from 40 feet.","0:48",760,11]],
   tom:   [["v2","Playing the Old Course on a walk-up ballot: how it works.","1:10",2210,47],["v6","North Berwick in the wind. Worth every penny.","0:52",1180,19],["v1","A week of Irish links on a budget.","1:02",900,15]],
+  mikey: [["v2","Pebble 7 off the tee. Wind was howling.","0:24",34,5]],
+  angel: [["v5","Finally holed a 30-footer. Had to film it.","0:18",21,3]],
   nora:  [["v1","Round 24: I finally broke 110.","0:39",640,31],["v3","What nobody tells you about your first lesson.","0:44",520,18],["v5","Range day: 50 balls, one goal.","0:30",310,9]]
 };
 const fmtN = (n) => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n);
@@ -492,6 +497,7 @@ const PEOPLE = {
   joey:  {name:"Joey Park",    kind:"friend", av:"a1", hcp:"18.2", spec:"HCP 18.2"}
 };
 const CONTRIB = ["dana","mike","priya","ken","alana","sam","jess","tom","nora"];
+Object.entries({dana:"48k",mike:"21k",priya:"9.8k",ken:"4.4k",alana:"86k",sam:"3.1k",jess:"12k",tom:"19k",nora:"6.5k",mikey:"412",angel:"265",dave:"180",sofia:"96",joey:"140"}).forEach(([k,v]) => { PEOPLE[k].likes = v; });
 const FRIENDS = ["mikey","angel","dave","sofia","joey"];
 /* Later-phase exploration: topics to follow. Learn topics teach a skill; local topics are about places to play. */
 const LEARN = ["t_short","t_putt","t_swing","t_fit","t_strategy","t_rules"];
@@ -550,7 +556,7 @@ const PH2 = () => S.phase === 2;
 const deckKeys = () => PH2() ? ["people","topics"] : ["people"];
 const nonFriend = () => S.following.filter(id => PEOPLE[id] && PEOPLE[id].kind !== "friend" && !S.blocked.includes(id));
 const SCEN = {
-  1: { title:"Phase 1", sub:"PRD scope", desc:"Community shows friends' rounds, a reels row and a Discover placeholder. Discover adapts to how many contributors you follow.", users:["new","starter","active"],
+  1: { title:"Phase 1", sub:"PRD scope", desc:"Community: friends' and followed accounts' activity, a From contributors row and a Discover placeholder. Discover adapts to how many contributors you follow. Friends can't be unfollowed.", users:["new","starter","active"],
        new:{t:"New user · follows 0", d:"Has friends, follows no contributors. Discover opens straight into swiping."},
        starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Discover layouts.", ids:["dana","mike","alana"]},
        active:{t:"Active user · follows 6", d:"Follows 6 contributors. Discover shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
@@ -598,6 +604,9 @@ const ic = {
   t_improve:'<circle cx="15" cy="4.5" r="2"/><path d="M14 8l-3 5 3 3v5M11 13l-3 1-2 5M14 8l3 3 3-1"/>',
   t_me:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3"/>'
 };
+ic.vol = '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
+ic.volx = '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/>';
+let SOUND = false;
 const plural = (n,w) => `${n} ${w}${n===1?"":"s"}`;
 /* Swap in Design System icons where the library has them (keeps a few custom ones: undo, list, cards, play). */
 for(const k of ["bell","chat","addp","back","more","people","compass","chev","x","check","info","star","like","comment","msg","share","search","mute","block","flag","eyeoff","link","unf","swipe","trophy","cal","plus","heart"]) ic[k] = "ds:" + k;
@@ -617,7 +626,7 @@ function render(anim){
   const el = document.createElement("div"); el.className = "screen"; el.innerHTML = html; el.dataset.name = top.name;
   if(anim === "push"){ el.classList.add("enter"); app.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("enter"); if(old) old.classList.add("leave"); }));
     setTimeout(() => { app.querySelectorAll(".screen").forEach(s => { if(s !== el) s.remove(); }); }, 340); }
-  else if(anim === "pop"){ app.insertBefore(el, old); el.classList.add("leave"); requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("leave"); if(old) old.classList.add("enter"); }));
+  else if(anim === "pop"){ app.insertBefore(el, old); el.classList.add("leave"); { const sc = el.querySelector(".scroll"); if(sc && top.params && top.params._y) sc.scrollTop = top.params._y; } requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("leave"); if(old) old.classList.add("enter"); }));
     setTimeout(() => { app.querySelectorAll(".screen").forEach(s => { if(s !== el) s.remove(); }); }, 340); }
   else {
     const y = old && old.dataset.name === top.name ? (old.querySelector(".scroll")?.scrollTop || 0) : 0;
@@ -629,7 +638,8 @@ function render(anim){
   if(top.name === "following") { const inp = el.querySelector("#q"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; refreshList(el, top.params); }); } }
 }
 const leaveHome = () => { if(S.eventsHint && stack.length && stack[stack.length-1].name === "home"){ S.eventsHint = false; save(); } };
-const push = (name, params={}) => { leaveHome(); if(name!=="discover") hideToast(); stack.push({name, params}); render("push"); };
+const push = (name, params={}) => { leaveHome(); if(name!=="discover") hideToast();
+  const cur = stack[stack.length-1], sc0 = app.querySelector(".screen:last-child .scroll"); if(cur && sc0) cur.params._y = sc0.scrollTop; stack.push({name, params}); render("push"); };
 const pop = () => { if(stack.length > 1){ stack.pop(); render("pop"); } };
 const refresh = () => render();
 function goTab(t){ leaveHome(); tab = t; stack = [{name: ROOTS[t], params:{tab:t}}]; render(); }
@@ -656,7 +666,9 @@ const fan = () => `<div class="fan" aria-hidden="true">
   <span style="left:83px;transform:rotate(10deg);background-image:url(${IMG.i3})"><i style="background-image:url(${IMG.a3})"></i></span>
   <span style="left:13px;transform:rotate(-10deg);background-image:url(${IMG.i4})"><i style="background-image:url(${IMG.a1})"></i></span>
   <span style="left:45px;background-image:url(${IMG.i1})"><i style="background-image:url(${IMG.a2})"></i></span></div>`;
-const followBtn = (id, cls="small") => isF(id)
+const followBtn = (id, cls="small") => isFriend(id)
+  ? `<span class="btn ghost ${cls} static" aria-label="Friends">${I(ic.check,16,2.2)} Friends</span>`
+  : isF(id)
   ? `<button class="btn ghost ${cls}" data-a="${isFriend(id)?"askUnfollow":"unfollow"}" data-id="${id}">${verbed(id)}</button>`
   : `<button class="btn primary ${cls}" data-a="follow" data-id="${id}">${verb(id)}</button>`;
 
@@ -753,8 +765,16 @@ home(){
       + (fl || `<section class="blk empty"><div class="h2">Nobody followed yet</div><p class="small" style="margin:8px auto 14px">Follow contributors to see their posts here.</p><button class="btn primary" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Discover contributors</button></section>`);
   else if(f === "topics") body = tp || `<section class="blk empty"><div class="h2">No topics yet</div><p class="small" style="margin:8px auto 14px">Follow a few topics to see posts about them here.</p><button class="btn primary" data-a="discover" data-t="topics">${I(ic.swipe,18,2)} Discover topics</button></section>`;
   else body = round + (nP ? "" : module) + fl + tp + angel + (nP ? module : "") + caught;
-  if(!ph2) body = roundHTML(ROUNDS[0]) + swipeHero("Discover contributors", "Coaches and golfers approved by 18Birdies. Swipe right to follow, left to skip.") + roundHTML(ROUNDS[1]) + roundHTML(ROUNDS[2])
-    + `<p class="small" style="text-align:center;padding:12px 20px 24px">That's every round from your friends.</p>`;
+  if(!ph2){
+    const hrs = (m) => { const n = parseInt(m) || 1; return /d/.test(m) ? n*24 : n; };
+    const seen = new Set();   // an account that is both a friend and followed shows once
+    const items = [...ROUNDS.filter(r => live(r.id)).map(r => ({k:r.id+":round", h:hrs(r.when), html:roundHTML(r)})),
+      ...followPosts.map(p => ({k:p.by+":"+(p.i||0), h:hrs(p.meta), html:postHTML(p, `<span class="label follow">Following</span>`)}))]
+      .filter(x => !seen.has(x.k) && seen.add(x.k)).sort((a,b) => a.h - b.h);
+    const hero = swipeHero("Discover contributors", "Coaches and golfers approved by 18Birdies. Swipe right to follow, left to skip.");
+    body = items.slice(0,1).map(x=>x.html).join("") + hero + items.slice(1).map(x=>x.html).join("")
+      + `<p class="small" style="text-align:center;padding:12px 20px 24px">You're all caught up on friends and people you follow.</p>`;
+  }
   return `${homeToolbar()}
   <div class="scroll">
     <div class="entries">
@@ -908,6 +928,7 @@ all(p){
       <div class="xs" style="padding:4px 20px 0">${pool.length} approved contributors · ${pool.filter(isF).length} followed</div>
       <div id="clist">${contribRows((p||{}).q)}</div>
     </section>
+    <div style="padding:12px 20px 0"><button class="link" data-a="toast" data-msg="Opens an email to apply (Phase 1: approval is manual)">Want to post as a contributor? Apply by email</button></div>
     <p class="small" style="padding:8px 20px 24px">Contributors are approved by 18Birdies. Following someone shows their public posts only, never friends-only posts.</p>
   </div>`;
 },
@@ -923,7 +944,7 @@ following(p){
       <div class="chips">${[["all","All"],["friends","Friends"],["contributors","Contributors"],...(PH2()?[["topics","Topics"]]:[])].map(([k,l]) => `<button class="chip ${filter===k?"on":""}" data-a="filter" data-f="${k}">${l} ${countFor(k)}</button>`).join("")}</div>
       <div id="list">${listRows(filter, p.q)}</div>
     </section>
-    <p class="small" style="padding:8px 20px 24px">Unfollowing a friend keeps the friendship. You just stop seeing their posts in Friends.</p>
+    <p class="small" style="padding:8px 20px 24px">Friends follow each other automatically and can't unfollow while you're friends. To stop seeing a friend's posts, mute them from the ⋯ menu.</p>
   </div>`;
 },
 
@@ -949,11 +970,12 @@ profile(p){
     <section class="blk"><div class="phero">${av(id,88)}
       <div class="row" style="gap:6px;margin-top:6px"><span class="h1">${esc(P.name)}</span>${label(id)}</div>
       <div class="small">${esc(P.spec)}${P.loc?` · ${esc(P.loc)}`:""}</div>
-      <div class="pstats"><div><b>${P.followers || "312"}</b><span>Followers</span></div><div><b>${c?210:148}</b><span>Following</span></div><div><b>${P.hcp}</b><span>Handicap</span></div><div><b>${P.rounds || 64}</b><span>Rounds</span></div></div>
+      <div class="pstats"><div><b>${P.followers || "312"}</b><span>Followers</span></div><div><b>${P.likes || "1.2k"}</b><span>Likes</span></div><div><b>${P.hcp}</b><span>Handicap</span></div><div><b>${P.rounds || 64}</b><span>Rounds</span></div></div>
       <div class="prow">${followBtn(id,"")}${isFriend(id)?`<button class="btn ghost" data-a="toast" data-msg="Messages aren't part of this prototype">Message</button>`:""}</div>
+      ${c && !isFriend(id) ? `<div class="xs" style="margin-top:8px">Add friend is in the ⋯ menu</div>` : ""}
       ${S.muted.includes(id) ? `<div class="xs" style="margin-top:8px">Muted. You won't see their posts.</div>` : ""}
     </div>
-    ${c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="tchips">${P.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : ""}
+    ${c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="xs" style="margin-top:10px">Expertise</div><div class="tchips">${P.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : ""}
     <div style="height:8px"></div></section>
     ${posts.length ? posts.map(x => postHTML(x)).join("") : `<div class="blk empty"><p class="small">${c?"No public posts yet.":"Rounds and posts you can see appear here."}</p></div>`}
   </div>`;
@@ -1010,7 +1032,16 @@ discover(p){
 watch(p){
   const kind = PEOPLE[p.id].kind, t = p.t || (kind === "contributor" ? "people" : (S.dtype !== "people" && DECKS[S.dtype].includes(p.id) ? S.dtype : null));
   const ids = (t ? [p.id, ...remainingDeck(t).filter(x => x !== p.id)] : [p.id]).filter(id => !hidden(id));
-  const slides = []; ids.forEach(id => CLIPS[id].forEach((c,k) => slides.push({id,k,c})));
+  let slides = []; ids.forEach(id => CLIPS[id].forEach((c,k) => slides.push({id,k,c})));
+  if(!PH2()){   /* PRD 7: selected video first, then friends, followed accounts, recommended contributors. No repeats. */
+    slides = []; const used = new Set();
+    const add = (id,k) => { const key = id+":"+k; if(used.has(key) || hidden(id) || S.muted.includes(id) || !CLIPS[id] || !CLIPS[id][k]) return; used.add(key); slides.push({id,k,c:CLIPS[id][k]}); };
+    const all = (id) => CLIPS[id] && CLIPS[id].forEach((_,k) => add(id,k));
+    add(p.id, p.i||0);
+    FRIENDS.filter(isF).forEach(all);
+    S.following.filter(id => PEOPLE[id].kind === "contributor").forEach(all);
+    CONTRIB.filter(id => !isF(id) && !S.notInterested.includes(id)).forEach(all);
+  }
   const slide = ({id,k,c}, n) => { const ctx = PEOPLE[id], au = c[5] || id, P = PEOPLE[au], v = VID(c[0]), key = `v:${id}:${k}`, liked = S.liked.includes(key);
     return `<section class="vs" data-id="${id}" data-k="${k}" data-n="${n}">
       <video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="${n<3?"auto":"metadata"}"></video>
@@ -1023,6 +1054,7 @@ watch(p){
         <button data-a="vlike" data-k="${key}" data-base="${c[3]}" class="${liked?"on":""}" aria-label="Like">${I(ic.heart,32,2)}<span>${fmtN(c[3]+(liked?1:0))}</span></button>
         <button data-a="toast" data-msg="Comments open the existing post detail" aria-label="Comments">${I(ic.comment,30,2)}<span>${c[4]}</span></button>
         <button data-a="toast" data-msg="Share sheet isn't part of this prototype" aria-label="Share">${I(ic.share,30,2)}<span>Share</span></button>
+        <button data-a="menu" data-id="${au}" aria-label="More: mute, report, block">${I(ic.more,30,2)}<span>More</span></button>
       </div>
       <div class="vinfo">
         ${isEnt(id) ? `
@@ -1031,15 +1063,16 @@ watch(p){
         <button class="vfbtn vf primary ${isF(id)?"on":""}" data-a="vfollow" data-id="${id}">${isF(id)?verbed(id):verb(id)}</button>
         <div class="vcap">${esc(c[1])}</div>
         <button class="vby" data-a="profile" data-id="${au}">${av(au,22)} <span>${esc(P.name)}</span> · ${esc(P.kind==="contributor"?"Contributor":"Friend")}</button>` : `
-        <span class="why" style="align-self:flex-start">${I(ic.star,14,2.2)} ${esc(P.why)}</span>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="vname" data-a="profile" data-id="${au}">${esc(P.name)}</button>${label(au)}<button class="vfbtn vf ${isF(au)?"on":""}" data-a="vfollow" data-id="${au}">${isF(au)?"Following":"Follow"}</button></div>
+        ${P.why ? `<span class="why" style="align-self:flex-start">${I(ic.star,14,2.2)} ${esc(P.why)}</span>` : ""}
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="vname" data-a="profile" data-id="${au}">${esc(P.name)}</button>${label(au)}${isFriend(au) ? "" : `<button class="vfbtn vf ${isF(au)?"on":""}" data-a="vfollow" data-id="${au}">${isF(au)?"Following":"Follow"}</button>`}</div>
         <div class="vcap">${esc(c[1])}</div>`}
         <div class="vmeta">${k+1} of ${CLIPS[id].length} ${isEnt(id) ? `in ${esc(ctx.name)}` : `from ${esc(P.name.split(" ")[0])}`} · ${c[2]}${n===0?" · Swipe up for more":""}</div>
       </div>
       <div class="vprog"><i></i></div>
     </section>`; };
-  return `<div class="vfeed" id="vfeed">${slides.map(slide).join("")}</div>
-    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">Discover</span><span style="width:40px"></span></div>`;
+  const end = `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You're all caught up</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">No more videos right now.</p><button class="btn primary" data-a="back">Close</button></div></section>`;
+  return `<div class="vfeed" id="vfeed">${slides.map(slide).join("")}${PH2()?"":end}</div>
+    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">Videos</span><button class="vglass" data-a="sound" aria-label="${SOUND?"Mute":"Unmute"}">${I(SOUND?ic.vol:ic.volx,22,2)}</button></div>`;
 },
 
 report(p){
@@ -1126,7 +1159,7 @@ function advance(id, dir){
 function undoSwipe(){ const l = S.lastSwipe; if(!l) return; if(l.dir==="right") setFollow(l.id,false); else S.skipped = S.skipped.filter(x=>x!==l.id); S.pos[l.t||"people"] = l.pos; S.lastSwipe = null; save(); hideToast(); refresh(); }
 function setupWatch(el, p){
   const feed = el.querySelector("#vfeed"); if(!feed) return;
-  const slides = [...feed.querySelectorAll(".vs")];
+  const slides = [...feed.querySelectorAll(".vs:not(.vend)")];
   let start = slides.findIndex(s => s.dataset.id === p.id && +s.dataset.k === (p.i||0));
   if(p.cur != null) start = p.cur; if(start < 0) start = 0;
   requestAnimationFrame(() => { feed.scrollTop = start * feed.clientHeight; });
@@ -1137,7 +1170,7 @@ function setupWatch(el, p){
   }), { root: feed, threshold: 0.6 });
   slides.forEach(s => {
     io.observe(s);
-    const v = s.querySelector("video"), bar = s.querySelector(".vprog i");
+    const v = s.querySelector("video"), bar = s.querySelector(".vprog i"); v.muted = !SOUND;
     v.addEventListener("timeupdate", () => { if(v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; });
     s.addEventListener("click", e => { if(e.target.closest("button")) return; if(v.paused){ v.play().catch(()=>{}); s.classList.remove("paused"); } else { v.pause(); s.classList.add("paused"); } });
   });
@@ -1211,10 +1244,13 @@ const A = {
   menu: (d) => { const P = PEOPLE[d.id], c = P.kind==="contributor"; sheet(`
       <button class="srow" data-a="mute" data-id="${d.id}">${I(ic.mute,22)}<span><span class="t">${S.muted.includes(d.id)?"Unmute":"Mute"} ${esc(P.name)}</span><br><span class="d">Stop seeing their posts. They won't know.</span></span></button>
       ${c ? `<button class="srow" data-a="notInterested" data-id="${d.id}">${I(ic.eyeoff,22)}<span><span class="t">Not interested</span><br><span class="d">We won't suggest them for 90 days.</span></span></button>` : ""}
-      ${isF(d.id) ? `<button class="srow" data-a="${isFriend(d.id)?"askUnfollow":"unfollowSheet"}" data-id="${d.id}">${I(ic.unf,22)}<span><span class="t">Unfollow</span><br><span class="d">${isFriend(d.id)?"You'll stay friends":"Remove from your Friends feed"}</span></span></button>` : ""}
+      ${isF(d.id) && !isFriend(d.id) ? `<button class="srow" data-a="unfollowSheet" data-id="${d.id}">${I(ic.unf,22)}<span><span class="t">Unfollow</span><br><span class="d">Stop seeing their posts in Community</span></span></button>` : ""}
+      ${!isFriend(d.id) && P.kind!=="topic" ? `<button class="srow" data-a="addFriend" data-id="${d.id}">${I(ic.addp,22)}<span><span class="t">Add friend</span><br><span class="d">Send a friend request</span></span></button>` : ""}
       <button class="srow danger" data-a="startReport" data-id="${d.id}">${I(ic.flag,22,1.8,"var(--red)")}<span><span class="t">Report</span></span></button>
       <button class="srow danger" data-a="block" data-id="${d.id}">${I(ic.block,22,1.8,"var(--red)")}<span><span class="t">Block ${esc(P.name)}</span><br><span class="d">Neither of you can see or contact the other.</span></span></button>`); },
   unfollowSheet: (d) => { closeSheet(); A.unfollow(d); },
+  addFriend: (d) => { closeSheet(); toast(`Friend request sent to ${PEOPLE[d.id].name}`); },
+  sound: () => { SOUND = !SOUND; app.querySelectorAll(".vs video").forEach(v => { v.muted = !SOUND; }); const b = app.querySelector('[data-a="sound"]'); if(b){ b.innerHTML = I(SOUND?ic.vol:ic.volx,22,2); b.setAttribute("aria-label", SOUND?"Mute":"Unmute"); } },
   mute: (d) => { const on = !S.muted.includes(d.id); S.muted = on ? [...S.muted,d.id] : S.muted.filter(x=>x!==d.id); save(); closeSheet(); refresh(); toast(on ? `${PEOPLE[d.id].name} muted. They won't be notified.` : `${PEOPLE[d.id].name} unmuted.`, on?"Undo":null, () => { S.muted = S.muted.filter(x=>x!==d.id); save(); refresh(); }); },
   notInterested: (d) => { S.notInterested.push(d.id); save(); closeSheet(); toast(`Got it. We won't suggest ${PEOPLE[d.id].name} for 90 days.`, "Undo", () => { S.notInterested = S.notInterested.filter(x=>x!==d.id); save(); refresh(); }); if(stack[stack.length-1].name==="profile") pop(); else refresh(); },
   block: (d) => { S.blocked.push(d.id); setFollow(d.id,false); closeSheet(); toast(`${PEOPLE[d.id].name} blocked.`); refresh(); },

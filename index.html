@@ -379,6 +379,31 @@ img{display:block;max-width:100%}
 
 /* misc */
 .placeholder{margin:16px 20px;border:1.5px dashed #CFCFC8;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted)}
+.reels{background:var(--surface);padding:2px 0 14px;margin:0 0 8px}
+.reels .rh{display:flex;justify-content:space-between;align-items:baseline;padding:6px 20px 10px}
+.rrow{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.rrow::-webkit-scrollbar{display:none}
+.reel{flex:0 0 112px;height:200px;border-radius:14px;position:relative;overflow:hidden;background:#111 center/cover no-repeat}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .rg{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.reel .rv{position:absolute;top:8px;left:8px;z-index:2;color:#fff;font-size:11px;display:flex;gap:3px;align-items:center;background:rgba(0,0,0,.4);padding:2px 6px;border-radius:8px;font-family:var(--f-num)}
+.reel .rn{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.reel .rn .av{border:1.5px solid #fff}
+.tip{position:absolute;left:50%;bottom:calc(var(--bottom) + 76px);transform:translateX(-50%);z-index:45;width:260px;background:var(--green);color:#fff;border-radius:14px;padding:12px 38px 12px 14px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tipin .3s ease-out}
+.tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--green);transform:translateX(-50%) rotate(45deg)}
+.tip button{position:absolute;top:8px;right:8px;width:24px;height:24px;display:grid;place-items:center;color:#fff}
+@keyframes tipin{from{opacity:0;transform:translate(-50%,8px)}}
+.vpick{margin:0 16px 8px;padding:12px 14px;border-radius:14px;border:1.5px dashed #C9C9C2;background:var(--surface)}
+.vpick .chips{flex-wrap:wrap}
+.sh-prog{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#DDE7E1}
+.sh-prog .av{border:1.5px solid var(--green)}
+.sh-meter{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:8px;max-width:180px;overflow:hidden}
+.sh-meter i{display:block;height:100%;background:var(--lime, #B2F035);border-radius:3px}
+.ring.add{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1.5px dashed #9A9A94;color:var(--ink)}
+.gcover{position:relative}
+.gcard.pc{width:168px}.gcard.pc .gcover{height:190px}
+.gmore{display:flex}
+.gmore-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:280px;color:var(--ink)}
 .callout{margin:0 20px 12px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);font-size:13px;line-height:1.35}
 .reason{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line);width:100%;text-align:left;font-size:15px}
 .reason:first-child{border-top:0}
@@ -426,7 +451,10 @@ const CLIPS = {
   priya: [["v3","5-minute hip mobility routine before your first tee.","0:59",960,12],["v1","Three stretches for a fuller turn. No gym needed.","0:44",720,8],["v4","Warm up your wedges in 10 balls.","0:28",430,5]],
   ken:   [["v4","State am practice round: how I map every green.","1:12",380,6],["v2","Tournament week routine, day by day.","0:51",290,4],["v6","Picking targets on a windy day.","0:36",210,3]],
   alana: [["v5","One-move fix for an early release.","0:33",4100,88],["v3","New golfers: the only grip check you need.","0:40",3300,61],["v2","Slow motion: hips lead, hands follow.","0:22",2900,40]],
-  sam:   [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9],["v5","Twilight rates that are actually worth it.","0:45",180,4],["v1","What to wear when the marine layer rolls in.","0:30",150,2]]
+  sam:   [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9],["v5","Twilight rates that are actually worth it.","0:45",180,4],["v1","What to wear when the marine layer rolls in.","0:30",150,2]],
+  jess:  [["v5","Read putts from the low side. It changes everything.","0:36",1540,22],["v4","The one-ball speed drill I give every student.","0:41",980,14],["v3","Stop three-putting from 40 feet.","0:48",760,11]],
+  tom:   [["v2","Playing the Old Course on a walk-up ballot: how it works.","1:10",2210,47],["v6","North Berwick in the wind. Worth every penny.","0:52",1180,19],["v1","A week of Irish links on a budget.","1:02",900,15]],
+  nora:  [["v1","Round 24: I finally broke 110.","0:39",640,31],["v3","What nobody tells you about your first lesson.","0:44",520,18],["v5","Range day: 50 balls, one goal.","0:30",310,9]]
 };
 const fmtN = (n) => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "k" : String(n);
 const PEOPLE = {
@@ -448,13 +476,22 @@ const PEOPLE = {
   sam:   {name:"Sam Ortega",   kind:"contributor", av:"a2", cover:"i4", spec:"Course reviews · SoCal", short:"Course reviews", loc:"San Diego", followers:"2.7k", posts:22, hcp:"9.3", rounds:76,
           why:"Great budget course picks", thumbs:["i1","i3","i2"], topics:["Course reviews","Budget golf"], link:"samplays.golf",
           bio:"Finding the best golf under $60 in Southern California."},
+  jess:  {name:"Jess Lin",     kind:"contributor", av:"a3", cover:"i2", spec:"Putting coach · Seattle", short:"Putting", loc:"Seattle", followers:"4.1k", posts:38, hcp:"3.5", rounds:120,
+          why:"Short, clear putting fixes", thumbs:["i2","i1","i3"], topics:["Putting","Green reading"], link:"jesslinputts.com",
+          bio:"Putting coach. One drill, one idea, one minute."},
+  tom:   {name:"Tom Reid",     kind:"contributor", av:"a1", cover:"i4", spec:"Golf travel · Scotland and Ireland", short:"Golf travel", loc:"Edinburgh", followers:"6.6k", posts:54, hcp:"10.2", rounds:160,
+          why:"Bucket-list trips, planned honestly", thumbs:["i4","i2","i1"], topics:["Travel","Links golf"], link:"tomreidgolf.com",
+          bio:"I plan golf trips for a living and post the real costs, tee times and what was worth it."},
+  nora:  {name:"Nora Kim",     kind:"contributor", av:"a2", cover:"i3", spec:"New golfer · first year", short:"Beginner", loc:"Austin", followers:"2.2k", posts:31, hcp:"28.0", rounds:24,
+          why:"Learning in public, one round at a time", thumbs:["i3","i1","i4"], topics:["Beginners","Progress"], link:"noraplaysgolf.com",
+          bio:"Started golf last spring. Posting every round, the good and the ugly."},
   mikey: {name:"Mikey Downs",  kind:"friend", av:"a1", hcp:"8.1", spec:"HCP 8.1"},
   angel: {name:"Angel Herwitz",kind:"friend", av:"a3", hcp:"12.4", spec:"HCP 12.4"},
   dave:  {name:"Dave Curtis",  kind:"friend", av:"a2", hcp:"15.0", spec:"HCP 15.0"},
   sofia: {name:"Sofia Martinez",kind:"friend",av:"a3", hcp:"20.3", spec:"HCP 20.3"},
   joey:  {name:"Joey Park",    kind:"friend", av:"a1", hcp:"18.2", spec:"HCP 18.2"}
 };
-const CONTRIB = ["dana","mike","priya","ken","alana","sam"];
+const CONTRIB = ["dana","mike","priya","ken","alana","sam","jess","tom","nora"];
 const FRIENDS = ["mikey","angel","dave","sofia","joey"];
 /* Later-phase exploration: topics to follow. Learn topics teach a skill; local topics are about places to play. */
 const LEARN = ["t_short","t_putt","t_swing","t_fit","t_strategy","t_rules"];
@@ -502,7 +539,7 @@ const DEFAULT = () => ({
   following: ["mikey","angel","dave","sofia","joey"],
   phase: 0, persona: "", onboarded: false, onbStep: 1, onbTopics: [], feedFilter: "all", justOnboarded: false,
   muted: [], blocked: [], notInterested: [], skipped: [],
-  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list"
+  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list", v15: "a"
 });
 let S = load();
 if(!S.pos || typeof S.pos !== "object") S.pos = {people: S.deckPos || 0, topics: 0};
@@ -513,9 +550,10 @@ const PH2 = () => S.phase === 2;
 const deckKeys = () => PH2() ? ["people","topics"] : ["people"];
 const nonFriend = () => S.following.filter(id => PEOPLE[id] && PEOPLE[id].kind !== "friend" && !S.blocked.includes(id));
 const SCEN = {
-  1: { title:"Phase 1", sub:"PRD scope", desc:"Friends feed, Interests with approved contributors and featured posts, swipe Discover, Manage following, events moved to Play.",
-       new:{t:"New user", d:"Has friends, follows no one else. Try the Discover module and the swipe deck."},
-       active:{t:"Active user · follows 5+", d:"Follows 5 contributors. See their posts in Friends and manage who you follow.", ids:["dana","mike","priya","alana","ken"]} },
+  1: { title:"Phase 1", sub:"PRD scope", desc:"Community shows friends' rounds, a reels row and a Discover placeholder. Discover adapts to how many contributors you follow.", users:["new","starter","active"],
+       new:{t:"New user · follows 0", d:"Has friends, follows no contributors. Discover opens straight into swiping."},
+       starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Discover layouts.", ids:["dana","mike","alana"]},
+       active:{t:"Active user · follows 6", d:"Follows 6 contributors. Discover shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
   2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics, topic onboarding in Interests, a feed filter and a follows rail.",
        new:{t:"New user", d:"Starts with onboarding in Interests: pick topics, then people."},
        active:{t:"Active user · follows 5+", d:"Follows 3 people and 3 topics. Try the feed filter and the follows rail.", ids:["dana","mike","alana","t_short","t_swing","p_bay"]} }
@@ -589,10 +627,11 @@ function render(anim){
   dev.classList.toggle("dark", top.name === "watch");
   if(top.name === "following") { const inp = el.querySelector("#q"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; refreshList(el, top.params); }); } }
 }
-const push = (name, params={}) => { if(name!=="discover") hideToast(); stack.push({name, params}); render("push"); };
+const leaveHome = () => { if(S.eventsHint && stack.length && stack[stack.length-1].name === "home"){ S.eventsHint = false; save(); } };
+const push = (name, params={}) => { leaveHome(); if(name!=="discover") hideToast(); stack.push({name, params}); render("push"); };
 const pop = () => { if(stack.length > 1){ stack.pop(); render("pop"); } };
 const refresh = () => render();
-function goTab(t){ tab = t; stack = [{name: ROOTS[t], params:{tab:t}}]; render(); }
+function goTab(t){ leaveHome(); tab = t; stack = [{name: ROOTS[t], params:{tab:t}}]; render(); }
 
 /* ---------- shared chrome ---------- */
 const homeToolbar = () => `
@@ -635,6 +674,48 @@ function postHTML(p, source){
   </article>`;
 }
 
+const contribPost = (id, k=0) => { const f = k===0 && FEATURED.find(p => p.by === id); if(f) return f; const c = CLIPS[id][k];
+  return {by:id, meta:["3h","6h","1d"][k] || "1d", loc:PEOPLE[id].loc || "", img:PEOPLE[id].cover, i:k, text:c[1]}; };
+const swipeHero = (title, sub, extra="") => { const left = remainingDeck();
+  return `<section class="blk" style="padding:16px 0">
+    <div class="swipehero">
+      <div class="sh-text">
+        <div class="sh-title">${title}</div>
+        <div class="sh-sub">${left.length ? sub : "You've seen everyone for now. The full list is always here."}</div>${extra}
+        ${left.length ? `<div class="sh-bars">${left.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>
+        <button class="btn sh-btn" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button>` : ""}
+        <button class="sh-link" data-a="go" data-to="all">See all contributors ${I(ic.chev,14,2)}</button>
+      </div>
+      <div class="bigfan" aria-hidden="true">
+        <span style="left:64px;top:10px;transform:rotate(12deg);background-image:url(${IMG.i3})"><i style="background-image:url(${IMG.a3})"></i></span>
+        <span style="left:0;top:18px;transform:rotate(-12deg);background-image:url(${IMG.i4})"><i style="background-image:url(${IMG.a1})"></i></span>
+        <span style="left:32px;top:2px;background-image:url(${IMG.i1})"><i style="background-image:url(${IMG.a2})"></i></span>
+        <b>FOLLOW</b>
+      </div>
+    </div></section>`; };
+const roundHTML = (o) => { const k = "round:" + o.id, liked = S.liked.includes(k);
+  return `<article class="post">
+    <div class="phead">${av(o.id,40)}<div style="flex:1"><div class="pname">${esc(PEOPLE[o.id].name)}</div><div class="pmeta">${o.when}  ·  <b>${esc(o.where)}</b></div></div><button aria-label="More" data-a="menu" data-id="${o.id}" style="width:32px;height:32px;display:grid;place-items:center">${I(ic.more)}</button></div>
+    <div class="ptext">${esc(o.text)}</div>
+    <div class="grid4">${o.imgs.map((m,i)=>`<div${i===3?' class="more"':""}><img src="${IMG[m]}" alt=""></div>`).join("")}</div>
+    <div class="round"><div class="st"><span style="color:var(--orange)">${I('<path d="M4 6h10l6 6-6 6H4l4-6z"/>',14,2)}</span> Smart Tracking</div>
+      <div class="h2" style="margin-top:12px">${esc(o.course)}</div><div class="small">${esc(o.kind)}</div>
+      <div class="stats"><div class="topar"><span class="xs">to Par</span><b>${o.par}</b><span class="xs">Gross ${o.gross}</span></div>${o.sg.map(([l,v])=>`<div class="sg">${l}<b>${v}</b></div>`).join("")}</div></div>
+    <div class="actions"><button data-a="like" data-k="${k}" class="${liked?"liked":""}">${I(ic.like,18)} ${liked?"Liked":"Like"}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} Comment</button><button data-a="toast" data-msg="Messages aren't part of this prototype">${I(ic.msg,18)} Message</button></div></article>`; };
+const ROUNDS = [
+  {id:"mikey", when:"4h", where:"Pebble Beach", text:"Sunny day. Finally broke 85 at Pebble.", imgs:["i1","i4","i3","i2"], course:"Pebble Beach Golf Links", kind:"Country course · 18 holes", par:"+12", gross:84, sg:[["SG: Wedge","+2.38"],["FH","74.2%"],["Putts","33"]]},
+  {id:"angel", when:"1d", where:"Half Moon Bay", text:"Windy one today. Bogey free on the back nine though.", imgs:["i2","i3","i1","i4"], course:"Half Moon Bay · Old Course", kind:"Public course · 18 holes", par:"+15", gross:87, sg:[["SG: Putting","+1.10"],["FH","61.5%"],["Putts","30"]]},
+  {id:"dave", when:"2d", where:"Presidio", text:"Twilight nine with the crew. Two birdies!", imgs:["i4","i1","i2","i3"], course:"Presidio Golf Course", kind:"Public course · 9 holes", par:"+5", gross:41, sg:[["SG: Approach","+0.84"],["FH","57.1%"],["Putts","15"]]}
+];
+const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id));
+  return `<section class="reels" aria-label="Reels">
+    <div class="rh"><span class="h3">Reels</span><span class="xs">From 18Birdies contributors</span></div>
+    <div class="rrow">${ids.map((id,n) => { const c = CLIPS[id][0], v = VID(c[0]);
+      return `<button class="reel" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${v.poster})" aria-label="Watch ${esc(PEOPLE[id].name)}">
+        ${n<3 ? `<video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video>` : ""}
+        <span class="rv">${I(ic.play,10)} ${c[2]}</span><span class="rg"></span>
+        <span class="rn">${av(id,22)}<span>${esc(PEOPLE[id].name.split(" ")[0])}</span></span></button>`; }).join("")}</div></section>`; };
+
 /* ---------- screens ---------- */
 const SCREENS = {
 home(){
@@ -671,18 +752,21 @@ home(){
       + (fl || `<section class="blk empty"><div class="h2">Nobody followed yet</div><p class="small" style="margin:8px auto 14px">Follow contributors to see their posts here.</p><button class="btn primary" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Discover contributors</button></section>`);
   else if(f === "topics") body = tp || `<section class="blk empty"><div class="h2">No topics yet</div><p class="small" style="margin:8px auto 14px">Follow a few topics to see posts about them here.</p><button class="btn primary" data-a="discover" data-t="topics">${I(ic.swipe,18,2)} Discover topics</button></section>`;
   else body = round + (nP ? "" : module) + fl + tp + angel + (nP ? module : "") + caught;
+  if(!ph2) body = roundHTML(ROUNDS[0]) + swipeHero("Discover contributors", "Coaches and golfers approved by 18Birdies. Swipe right to follow, left to skip.") + roundHTML(ROUNDS[1]) + roundHTML(ROUNDS[2])
+    + `<p class="small" style="text-align:center;padding:12px 20px 24px">That's every round from your friends.</p>`;
   return `${homeToolbar()}
   <div class="scroll">
+    ${!ph2 ? reelsHTML() : ""}
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
-      <button class="entry" data-a="go" data-to="interests">${I(ic.compass,20)} Interests ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
+      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} ${ph2?"Interests":"Discover"} ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
     ${filterBar}
-    ${S.eventsHint && f === "all" ? `<div class="callout row" style="margin:0 0 8px;border-radius:0;padding:12px 20px"><span>${I(ic.trophy,20)}</span><span style="flex:1"><b>Events moved to Play.</b> Find your tournaments and leagues in the Play tab.</span><button data-a="playHint" class="link">Go</button><button aria-label="Dismiss" data-a="dismissEvents">${I(ic.x,18)}</button></div>` : ""}
     ${body}
   </div>
-  <button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>
-  ${tabbar()}`;
+  ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
+  ${tabbar()}
+  ${S.eventsHint ? `<div class="tip" role="status"><b>Events moved to Play.</b> Your tournaments and leagues are here now.<button aria-label="Dismiss" data-a="dismissEvents">${I(ic.x,16,2.2)}</button></div>` : ""}`;
 },
 
 onboarding(){
@@ -722,6 +806,7 @@ onboarding(){
 
 interests(){
   if(PH2() && !S.onboarded) return SCREENS.onboarding();
+  if(!PH2()) return SCREENS.hub();
   const left = remainingDeck();
   const follows = nonFriend();
   const done = S.justOnboarded ? `<section class="blk row" style="padding:14px 20px;background:#EAF7D3;gap:12px">${I(ic.check,22,2,"#3F6000")}<span style="flex:1"><span class="h3">You're all set</span><br><span class="xs">Following ${plural(follows.filter(id=>PEOPLE[id].kind==="topic").length,"topic")} and ${plural(follows.filter(id=>PEOPLE[id].kind==="contributor").length,"person").replace("persons","people")}. Change them anytime in Manage following.</span></span><button aria-label="Dismiss" data-a="dismissDone">${I(ic.x,18)}</button></section>` : "";
@@ -763,6 +848,53 @@ interests(){
     </section>` : ""}
     ${feat.slice(1).map(p => postHTML(p, why(p))).join("")}
     <p class="small" style="text-align:center;padding:12px 20px 24px">That's everything featured for now.</p>
+  </div>`;
+},
+
+hub(){
+  const fc = nonFriend().filter(id => PEOPLE[id].kind === "contributor" && !S.muted.includes(id));
+  const n = fc.length, left = remainingDeck();
+  const latest = [...fc].reverse().map(id => contribPost(id)).slice(0, 3);
+  const others = CONTRIB.filter(id => !isF(id) && !hidden(id) && !S.notInterested.includes(id));
+  const anchor = fc.length ? PEOPLE[fc[0]].name : "";
+  const secH = (t, sub) => `<div style="padding:18px 20px 10px"><div class="h2">${t}</div>${sub?`<div class="xs">${sub}</div>`:""}</div>`;
+  const newPosts = latest.map(p => postHTML(p, `<span class="label follow">New</span>`)).join("");
+  const why = (p) => `<span class="why">${I(ic.star,14,2.2)} ${esc(PEOPLE[p.by].why)}</span>`;
+  const manage = `<button class="gbtn glass" aria-label="Manage following" data-a="go" data-to="following">${I(ic.people,26)}</button>`;
+  let body = "", picker = "";
+  if(n === 0){
+    body = swipeHero("Find people worth following", `${plural(left.length,"contributor")} picked for you. Swipe right to follow, left to skip.`)
+      + FEATURED.filter(p => !hidden(p.by)).map(p => postHTML(p, why(p))).join("");
+  } else if(n > 5){
+    body = secH("New from people you follow", `Latest from the ${n} contributors you follow`) + newPosts
+      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you. Swipe right to follow, left to skip.`);
+  } else {
+    const v = S.v15 || "a";
+    picker = `<div class="vpick"><div class="xs">Prototype · Discover layout for 1–5 follows</div>
+      <div class="chips" style="padding:8px 0 0">${[["a","A · Swipe first"],["b","B · Content first"],["c","C · Inline picks"]].map(([k,l]) => `<button class="chip ${v===k?"on":""}" data-a="v15" data-v="${k}">${l}</button>`).join("")}</div></div>`;
+    const progress = `<div class="sh-prog"><span class="stack">${fc.slice(0,5).map(id=>av(id,26)).join("")}</span><span>${n} of 5 followed</span></div><div class="sh-meter"><i style="width:${Math.min(n,5)/5*100}%"></i></div>`;
+    const sugg = others.slice(0, 2).map(id => postHTML(contribPost(id), `<span class="why">${I(ic.star,14,2.2)} Because you follow ${esc(anchor.split(" ")[0])}</span>`)).join("");
+    if(v === "a") body = swipeHero("Follow a few more", "Following 5 fills Discover with fresh posts every day. Swipe right to follow, left to skip.", progress)
+      + secH("New from people you follow") + newPosts
+      + secH("Popular this week", "From contributors you don't follow yet") + others.slice(0, 2).map(id => postHTML(contribPost(id), why(contribPost(id)))).join("");
+    else if(v === "b") body = secH("New from people you follow", `${plural(latest.length,"new post")} from ${plural(n,"contributor")}`) + newPosts
+      + secH(`More like ${esc(anchor)}`, "Suggested while your list is short") + sugg
+      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you. Swipe right to follow, left to skip.`);
+    else body = `<section class="blk" style="padding:14px 0 12px">
+        <div class="between" style="padding:0 20px 10px"><div><div class="h2">You follow</div><div class="xs">Tap to watch their latest</div></div><button class="link" data-a="go" data-to="following">Manage</button></div>
+        <div class="rail">${fc.map(id => `<button class="ritem" data-a="watch" data-id="${id}" data-i="0"><span class="ring new">${av(id,56)}</span><span class="xs" style="color:var(--ink)">${esc(PEOPLE[id].name.split(" ")[0])}</span></button>`).join("")}
+          <button class="ritem" data-a="discover" data-t="people"><span class="ring add">${I(ic.plus,24,2.2)}</span><span class="xs">Find more</span></button></div></section>
+      <section class="blk" style="padding:14px 0 16px">
+        <div style="padding:0 20px 12px"><div class="h2">People like ${esc(anchor)}</div><div class="xs">Follow right here, or swipe through all ${left.length}</div></div>
+        <div class="car">${left.slice(0,5).map(id => { const P = PEOPLE[id]; return `<div class="gcard pc"><button class="gcover" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${VID(CLIPS[id][0][0]).poster})" aria-label="Watch ${esc(P.name)}"><span class="vbadge" style="position:absolute;left:8px;bottom:8px">${I(ic.play,12)} ${CLIPS[id][0][2]}</span></button>
+          <div class="gbody"><button class="row" style="gap:8px;text-align:left" data-a="profile" data-id="${id}">${av(id,28)}<span class="h3">${esc(P.name)}</span></button><span class="xs">${esc(P.spec)}</span><span class="xs">${P.followers} followers</span>${followBtn(id,"small")}</div></div>`; }).join("")}
+          <div class="gcard pc gmore"><button class="gmore-in" data-a="discover" data-t="people">${I(ic.swipe,28,2)}<span class="h3">Swipe through all</span><span class="xs">${plural(left.length,"contributor")}</span></button></div></div></section>`
+      + secH("New from people you follow") + newPosts;
+  }
+  return `${subToolbar("Discover", manage)}
+  <div class="scroll sub">
+    ${picker}${body}
+    <p class="small" style="text-align:center;padding:12px 20px 24px">That's everything for now.</p>
   </div>`;
 },
 
@@ -943,8 +1075,8 @@ launcher(){
   const card = (n) => { const P = SCEN[n]; return `<section class="lcard">
       <div class="between"><div><span class="lph">${P.title}</span><span class="xs" style="margin-left:8px">${P.sub}</span></div></div>
       <p class="small" style="margin:8px 0 12px">${P.desc}</p>
-      ${["new","active"].map(u => { const on = S.phase === n && S.persona === u; return `<button class="scn ${on?"on":""}" data-a="scenario" data-p="${n}" data-u="${u}">
-        <span class="scn-ic">${I(u==="new"?ic.plus:ic.people,22)}</span>
+      ${(P.users || ["new","active"]).map(u => { const on = S.phase === n && S.persona === u; return `<button class="scn ${on?"on":""}" data-a="scenario" data-p="${n}" data-u="${u}">
+        <span class="scn-ic">${I(u==="new"?ic.plus:u==="starter"?ic.compass:ic.people,22)}</span>
         <span style="flex:1;min-width:0"><span class="h3">${P[u].t}</span>${on?` <span class="label follow">Current</span>`:""}<br><span class="xs">${P[u].d}</span></span>${I(ic.chev,18,2,"var(--muted)")}</button>`; }).join("")}
     </section>`; };
   return `<div class="scroll sub" style="padding-top:calc(var(--top) + 28px)">
@@ -1056,8 +1188,8 @@ const A = {
   ftoggle: (d) => { const on = !isF(d.id); setFollow(d.id,on); refresh(); toast(on ? onMsg(d.id) : offMsg(d.id), "Undo", () => { setFollow(d.id,!on); refresh(); }); },
   dtype: (d) => { S.dtype = d.t; save(); refresh(); },
   scenario: (d) => { const ph = +d.p, u = d.u; S = DEFAULT(); S.phase = ph; S.persona = u;
-    if(u === "active"){ S.following.push(...SCEN[ph].active.ids); S.onboarded = true; S.seenHint = true; }
-    save(); closeSheet(true); hideToast(); goTab("community"); toast(`${SCEN[ph].title} · ${SCEN[ph][u].t}`); },
+    if(SCEN[ph][u].ids){ S.following.push(...SCEN[ph][u].ids); S.onboarded = true; S.seenHint = true; }
+    save(); closeSheet(true); hideToast(); goTab("community"); },
   feedFilter: (d) => { S.feedFilter = d.f; save(); refresh(); },
   onbToggle: (d) => { const on = !S.onbTopics.includes(d.id); S.onbTopics = on ? [...S.onbTopics, d.id] : S.onbTopics.filter(x => x !== d.id); save(); refresh(); },
   onbNext: () => { if(!S.onbTopics.length) return; for(const t of S.onbTopics) if(!isF(t)) S.following.push(t); S.onbStep = 2; save(); refresh(); },
@@ -1091,8 +1223,10 @@ const A = {
     app.querySelectorAll(`[data-a="vlike"][data-k="${d.k}"]`).forEach(b => { b.classList.toggle("on", on); b.querySelector("span").textContent = fmtN(+b.dataset.base + (on?1:0)); }); },
   cardInfo: () => { const c = app.querySelector(".card.top"); if(c) push("profile",{id:c.dataset.id}); },
   restartDeck: () => { S.pos[S.dtype||"people"] = 0; S.skipped = []; save(); refresh(); },
-  hideModule: () => { S.moduleHidden = true; save(); refresh(); toast("Hidden. You'll still find contributors in Interests.", "Undo", () => { S.moduleHidden=false; save(); refresh(); }); },
+  hideModule: () => { S.moduleHidden = true; save(); refresh(); toast("Hidden. You'll still find contributors in Discover.", "Undo", () => { S.moduleHidden=false; save(); refresh(); }); },
   dismissEvents: () => { S.eventsHint = false; save(); refresh(); },
+  openDiscover: () => { if(!PH2() && !nonFriend().some(id => PEOPLE[id].kind === "contributor") && remainingDeck().length) push("discover", {t:"people"}); else push("interests"); },
+  v15: (d) => { S.v15 = d.v; save(); refresh(); },
   playHint: () => { S.eventsHint = false; save(); goTab("play"); }
 };
 document.addEventListener("click", e => {

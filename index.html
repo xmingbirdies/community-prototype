@@ -379,7 +379,7 @@ img{display:block;max-width:100%}
 
 /* misc */
 .placeholder{margin:16px 20px;border:1.5px dashed #CFCFC8;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted)}
-.reels{background:var(--surface);padding:2px 0 14px;margin:0 0 8px}
+.reels{background:var(--surface);padding:6px 0 14px;margin:0 0 8px}
 .reels .rh{display:flex;justify-content:space-between;align-items:baseline;padding:6px 20px 10px}
 .rrow{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
 .rrow::-webkit-scrollbar{display:none}
@@ -625,6 +625,7 @@ function render(anim){
   if(top.name === "discover") setupDeck(el);
   if(top.name === "watch") setupWatch(el, top.params);
   dev.classList.toggle("dark", top.name === "watch");
+  if(top.name === "all") { const inp = el.querySelector("#cq"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; el.querySelector("#clist").innerHTML = contribRows(top.params.q); }); } }
   if(top.name === "following") { const inp = el.querySelector("#q"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; refreshList(el, top.params); }); } }
 }
 const leaveHome = () => { if(S.eventsHint && stack.length && stack[stack.length-1].name === "home"){ S.eventsHint = false; save(); } };
@@ -708,8 +709,8 @@ const ROUNDS = [
   {id:"dave", when:"2d", where:"Presidio", text:"Twilight nine with the crew. Two birdies!", imgs:["i4","i1","i2","i3"], course:"Presidio Golf Course", kind:"Public course · 9 holes", par:"+5", gross:41, sg:[["SG: Approach","+0.84"],["FH","57.1%"],["Putts","15"]]}
 ];
 const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id));
-  return `<section class="reels" aria-label="Reels">
-    <div class="rh"><span class="h3">Reels</span><span class="xs">From 18Birdies contributors</span></div>
+  return `<section class="reels" aria-label="Videos from contributors">
+    <div class="rh"><span class="h3">From contributors</span><span class="xs">Coaches and golfers approved by 18Birdies</span></div>
     <div class="rrow">${ids.map((id,n) => { const c = CLIPS[id][0], v = VID(c[0]);
       return `<button class="reel" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${v.poster})" aria-label="Watch ${esc(PEOPLE[id].name)}">
         ${n<3 ? `<video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video>` : ""}
@@ -756,11 +757,11 @@ home(){
     + `<p class="small" style="text-align:center;padding:12px 20px 24px">That's every round from your friends.</p>`;
   return `${homeToolbar()}
   <div class="scroll">
-    ${!ph2 ? reelsHTML() : ""}
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
       <button class="entry" data-a="openDiscover">${I(ic.compass,20)} ${ph2?"Interests":"Discover"} ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
+    ${!ph2 ? reelsHTML() : ""}
     ${filterBar}
     ${body}
   </div>
@@ -869,8 +870,8 @@ hub(){
     body = secH("New from people you follow", `Latest from the ${n} contributors you follow`) + newPosts
       + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you. Swipe right to follow, left to skip.`);
   } else {
-    const v = S.v15 || "a";
-    picker = `<div class="vpick"><div class="xs">Prototype · Discover layout for 1–5 follows</div>
+    const v = "a";
+    if(false) picker = `<div class="vpick"><div class="xs">Prototype · Discover layout for 1–5 follows</div>
       <div class="chips" style="padding:8px 0 0">${[["a","A · Swipe first"],["b","B · Content first"],["c","C · Inline picks"]].map(([k,l]) => `<button class="chip ${v===k?"on":""}" data-a="v15" data-v="${k}">${l}</button>`).join("")}</div></div>`;
     const progress = `<div class="sh-prog"><span class="stack">${fc.slice(0,5).map(id=>av(id,26)).join("")}</span><span>${n} of 5 followed</span></div><div class="sh-meter"><i style="width:${Math.min(n,5)/5*100}%"></i></div>`;
     const sugg = others.slice(0, 2).map(id => postHTML(contribPost(id), `<span class="why">${I(ic.star,14,2.2)} Because you follow ${esc(anchor.split(" ")[0])}</span>`)).join("");
@@ -898,14 +899,14 @@ hub(){
   </div>`;
 },
 
-all(){
+all(p){
   const pool = CONTRIB.filter(id => !hidden(id));
-  return `${subToolbar("Contributors")}
+  return `${subToolbar("Find contributors")}
   <div class="scroll sub">
     <section class="blk" style="padding-top:4px">
-      <div class="seg" role="tablist"><button class="on" role="tab" aria-selected="true">${I(ic.list,16,2)} List</button><button role="tab" aria-selected="false" data-a="discover" data-t="people">${I(ic.cards,16,2)} Swipe</button></div>
-      <div class="xs" style="padding:4px 20px 0">${pool.length} approved contributors</div>
-      ${pool.map(id => { const P=PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,48)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label">Contributor</span></span><span class="xs">${esc(P.spec)}<br>${P.followers} followers</span></button>${followBtn(id)}</div>`; }).join("")}
+      <label class="search">${I(ic.search,18,2,"var(--muted)")}<input id="cq" type="search" placeholder="Search by name or specialty" aria-label="Search contributors" autocomplete="off"></label>
+      <div class="xs" style="padding:4px 20px 0">${pool.length} approved contributors · ${pool.filter(isF).length} followed</div>
+      <div id="clist">${contribRows((p||{}).q)}</div>
     </section>
     <p class="small" style="padding:8px 20px 24px">Contributors are approved by 18Birdies. Following someone shows their public posts only, never friends-only posts.</p>
   </div>`;
@@ -993,7 +994,7 @@ discover(p){
         <div class="thumbs">${C.map((c,k)=>`<span data-i="${k}" style="background-image:url(${VID(c[0]).poster})"><em>${I(ic.play,10)} ${c[2]}</em></span>`).join("")}</div>
         <div class="row" style="gap:6px;font-size:12px">${stats} · Tap to watch</div></div></div>`; };
   const top = deck[0];
-  return `${subToolbar("Discover", `<button class="gbtn glass" aria-label="Open details" data-a="cardInfo">${I(ic.info,26)}</button>`)}
+  return `${subToolbar("Discover", `<button class="gbtn glass" aria-label="Search contributors" data-a="go" data-to="all">${I(ic.search,26)}</button>`)}
     <div class="dwith">${tabs}
     ${bars}
     <div class="deck" id="deck">
@@ -1093,6 +1094,12 @@ placeholder(p){
 };
 
 /* ---------- lists ---------- */
+function contribRows(q){
+  let ids = CONTRIB.filter(id => !hidden(id));
+  if(q){ const k = q.toLowerCase(); ids = ids.filter(id => (PEOPLE[id].name + " " + PEOPLE[id].spec).toLowerCase().includes(k)); }
+  if(!ids.length) return `<div class="empty"><p class="small">No contributors match that search.</p></div>`;
+  return ids.map(id => { const P=PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,48)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label">Contributor</span></span><span class="xs">${esc(P.spec)}<br>${P.followers} followers</span></button>${followBtn(id)}</div>`; }).join("");
+}
 const KMAP = { friends:"friend", contributors:"contributor", topics:"topic" };
 function countFor(k){ const ids = S.following.filter(id => !hidden(id)); return k==="all" ? ids.length : ids.filter(id => PEOPLE[id].kind === KMAP[k]).length; }
 function listRows(filter, q){

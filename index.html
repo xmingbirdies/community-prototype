@@ -253,10 +253,11 @@ img{display:block;max-width:100%}
 .card.under{transform:scale(.95) translateY(14px);opacity:1;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .card.under2{transform:scale(.9) translateY(28px)}
 .card .in{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff;display:flex;flex-direction:column;gap:10px}
+.card .ccap{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .card .bars{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:4px;z-index:2}
 .card .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
 .card .bars i.on{background:#fff}
-.card .whyc{position:absolute;left:16px;top:28px;z-index:2;background:rgba(255,255,255,.94)}
+.card .whyc{position:absolute;left:16px;top:16px;z-index:2;background:rgba(255,255,255,.94)}
 .card .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .card .thumbs span{aspect-ratio:104/72;border-radius:10px;background:center/cover;border:1px solid rgba(255,255,255,.5)}
 .card .label{background:rgba(255,255,255,.95)}
@@ -282,7 +283,7 @@ img{display:block;max-width:100%}
 .pmedia.vid{display:block;position:relative;width:calc(100% - 40px);aspect-ratio:4/5;padding:0;background:#111}
 .pmedia.vid video{width:100%;height:100%;object-fit:cover;display:block}
 .card .cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .cvb{top:28px;right:16px}
+.card .cvb{top:16px;right:16px}
 .card .thumbs span{position:relative}
 .card .thumbs em{position:absolute;left:6px;bottom:5px;font-style:normal;font-size:10px;font-weight:500;display:inline-flex;align-items:center;gap:3px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .device.dark .toast{bottom:auto;top:calc(var(--top) + 60px)}
@@ -1004,20 +1005,21 @@ discover(p){
       <div style="display:flex;flex-direction:column;gap:10px">${next ? `<button class="btn primary big" data-a="dtype" data-t="${next}">Swipe ${DNAME[next].toLowerCase()}</button>` : ""}<button class="btn ghost big" data-a="go" data-to="following">Manage following</button><button class="link" data-a="restartDeck" style="margin-top:6px">Start over</button></div>
       <p class="xs" style="margin-top:14px">Skipped ${noun} may show up again later.</p></section></div></div>`;
   }
-  const card = (id, cls) => { const P = PEOPLE[id], C = CLIPS[id], v0 = VID(C[0][0]), ent = isEnt(id);
+  const card = (id, cls) => { const P = PEOPLE[id], C = CLIPS[id], ent = isEnt(id);
+    /* One video per card: the most-liked clip (stand-in for "latest or trending"). */
+    const fi = C.reduce((b,c,k) => c[3] > C[b][3] ? k : b, 0), F = C[fi], v0 = VID(F[0]);
     const stats = P.kind==="group" ? `${P.members} members · ${P.posts} posts this week` : P.kind==="topic" ? `${P.followers} followers · ${P.posts} posts this week` : `${P.followers} followers · ${P.posts} public posts`;
     const extra = P.friends ? `<div class="row" style="gap:8px;font-size:13px"><span class="stack">${P.friends.slice(0,3).map(f=>`<img class="av" src="${IMG[PEOPLE[f].av]}" width="24" height="24" alt="">`).join("")}</span>${esc(P.friends.map(f=>PEOPLE[f].name.split(" ")[0]).join(", "))} ${P.friends.length>1?"are":"is"} in this group</div>`
       : P.top ? `<div class="row" style="gap:8px;font-size:13px"><span class="stack">${P.top.map(c=>`<img class="av" src="${IMG[PEOPLE[c].av]}" width="24" height="24" alt="">`).join("")}</span>Top: ${esc(P.top.map(c=>PEOPLE[c].name).join(", "))}</div>` : "";
-    return `<div class="card ${cls}" data-id="${id}" style="background-image:url(${v0.poster})">
+    return `<div class="card ${cls}" data-id="${id}" data-fi="${fi}" style="background-image:url(${v0.poster})">
       ${cls==="top" ? `<video class="cvid" src="${v0.src}" poster="${v0.poster}" muted loop playsinline autoplay preload="auto"></video>` : ""}
-      <div class="bars">${C.map((_,k)=>`<i class="${k===0?"on":""}"></i>`).join("")}</div>
-      <span class="vbadge cvb">${I(ic.play,12)} ${C[0][2]}</span>
+      <span class="vbadge cvb">${I(ic.play,12)} ${F[2]}</span>
       <span class="why whyc">${I(ic.star,14,2.2)} ${esc(P.why)}</span>
       ${cls==="top" ? `<span class="stamp f">FOLLOW</span><span class="stamp s">SKIP</span>` : ""}
       <div class="in"><div class="row" style="gap:10px"><img class="av" src="${IMG[P.av]}" width="44" height="44" alt="" style="border:2px solid #fff;${ent?"border-radius:12px":""}">
         <div style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><span style="font-size:${P.name.length>18?20:24}px;font-weight:500;line-height:1.15">${esc(P.name)}</span>${label(id)}</div><div style="font-size:14px;opacity:.95">${esc(P.spec)}</div></div></div>
         ${extra}
-        <div class="thumbs">${C.map((c,k)=>`<span data-i="${k}" style="background-image:url(${VID(c[0]).poster})"><em>${I(ic.play,10)} ${c[2]}</em></span>`).join("")}</div>
+        <div class="ccap">${esc(F[1])}</div>
         <div class="row" style="gap:6px;font-size:12px">${stats} · Tap to watch</div></div></div>`; };
   const top = deck[0];
   return `${subToolbar("Discover", `<button class="gbtn glass" aria-label="Search contributors" data-a="go" data-to="all">${I(ic.search,26)}</button>`)}
@@ -1191,7 +1193,7 @@ function setupDeck(el){
   let sx=0, sy=0, dx=0, dy=0, drag=false, moved=false;
   const set = () => { card.style.transform = `translate(${dx}px,${dy*0.3}px) rotate(${dx/18}deg)`; const t = Math.min(Math.abs(dx)/110,1); fS.style.opacity = dx>0?t:0; sS.style.opacity = dx<0?t:0; };
   let ti = 0;
-  card.addEventListener("pointerdown", e => { const th = e.target.closest("[data-i]"); ti = th ? +th.dataset.i : 0; drag=true; moved=false; sx=e.clientX; sy=e.clientY; card.setPointerCapture(e.pointerId); card.style.transition="none"; const h=el.querySelector("#hint"); if(h) h.style.opacity=0; });
+  card.addEventListener("pointerdown", e => { ti = +card.dataset.fi || 0; drag=true; moved=false; sx=e.clientX; sy=e.clientY; card.setPointerCapture(e.pointerId); card.style.transition="none"; const h=el.querySelector("#hint"); if(h) h.style.opacity=0; });
   card.addEventListener("pointermove", e => { if(!drag) return; dx=e.clientX-sx; dy=e.clientY-sy; if(Math.abs(dx)>4) moved=true; set(); });
   const end = () => { if(!drag) return; drag=false; card.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)";
     if(Math.abs(dx) > 100) fling(card, dx>0?"right":"left"); else { dx=0; dy=0; set(); if(!moved) push("watch",{id:card.dataset.id, i:ti}); } };

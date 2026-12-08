@@ -528,7 +528,7 @@ Object.assign(CLIPS, {
   p_phx:     [["v3","Desert target golf: playing to the green.","0:52",410,9,"alana"],["v6","Winter rates worth booking now.","0:40",230,4,"sam"],["v5","Firm desert greens: how to land it short.","0:33",360,7,"alana"]]
 });
 /* Real golf videos: putt (n1), tee shot in the mountains (n2), drive on an autumn course (n3). */
-const VALIAS = { v1:"n1", v4:"n1", v5:"n1", v3:"n2", v2:"n3", v6:"n3" };
+const VALIAS = { v1:"n1", v3:"n2", v2:"n3" };   /* v4, v5, v6 keep the original clips. Add new videos here. */
 const VDUR = { n1:"0:13", n2:"0:12", n3:"0:13" };
 Object.values(CLIPS).forEach(list => list.forEach(c => { c[0] = VALIAS[c[0]] || c[0]; c[2] = VDUR[c[0]] || c[2]; }));
 const DECKS = { people: CONTRIB, topics: TOPICS };

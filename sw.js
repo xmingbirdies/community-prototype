@@ -1,12 +1,12 @@
 // Offline cache for the Community prototype. Bump VERSION when files change.
 // Videos are not pre-downloaded: they stream when played, so installing stays small.
-const VERSION = "community-proto-v16";
+const VERSION = "community-proto-v17";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./ds-icons.js", "./fonts/ABCMonumentGrotesk-Regular.woff2", "./fonts/ABCMonumentGrotesk-Medium.woff2", "./fonts/EKModena-Medium.woff2",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
   "./img/a1.jpg", "./img/a2.jpg", "./img/a3.jpg",
   "./img/i1.jpg", "./img/i2.jpg", "./img/i3.jpg", "./img/i4.jpg",
-  "./vid/n1.jpg", "./vid/n2.jpg", "./vid/n3.jpg"
+  "./vid/n1.jpg", "./vid/n2.jpg", "./vid/n3.jpg", "./vid/v4.jpg", "./vid/v5.jpg", "./vid/v6.jpg"
 ];
 
 self.addEventListener("install", (e) => {

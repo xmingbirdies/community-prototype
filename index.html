@@ -320,6 +320,15 @@ img{display:block;max-width:100%}
 /* topics */
 .label.topic{background:#EFE8FD;color:#5B34C2}
 .label.place{background:#E4F3EC;color:#1E6B47}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ttile{position:relative;height:104px;border-radius:16px;overflow:hidden;background:#222 center/cover;color:#fff;text-align:left;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+.ttile.on{outline-color:var(--lime,#B2F035);outline-width:3px;outline-offset:-3px}
+.ttile .tt-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65))}
+.ttile .tt-ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink)}
+.ttile.on .tt-ck{background:var(--lime,#B2F035);color:#151B09}
+.ttile .tt-tx{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:2px}
+.ttile .tt-tx b{font-weight:500;font-size:15px;line-height:1.2}
+.ttile .tt-tx span{font-size:12px;opacity:.85}
 .tgroup{padding:8px 20px 8px;font-size:12px;font-weight:500;color:var(--muted)}
 .dtabs{position:absolute;left:16px;right:16px;top:calc(var(--top) + 60px);z-index:25;display:flex;gap:2px;padding:3px;border-radius:100px;background:rgba(0,0,0,.06)}
 .dtabs button{flex:1;height:34px;border-radius:100px;font-weight:500;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -565,8 +574,8 @@ const SCEN = {
        new:{t:"New user · follows 0", d:"Has friends, follows no contributors. Discover opens straight into swiping."},
        starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Discover layouts.", ids:["dana","mike","alana"]},
        active:{t:"Active user · follows 6", d:"Follows 6 contributors. Discover shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
-  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding, topic posts and the follows rail all live in Discover.",
-       new:{t:"New user", d:"Discover starts with onboarding: pick topics, then people."},
+  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding (pick topics to follow), topic posts and the follows rail all live in Discover.",
+       new:{t:"New user", d:"Discover starts with onboarding: pick topics to follow."},
        active:{t:"Active user · follows 5+", d:"Follows 3 people and 3 topics. Try the feed filter and the follows rail.", ids:["dana","mike","alana","t_short","t_swing","p_bay"]} }
 };
 function load(){ try{ const v = JSON.parse(localStorage.getItem("cp1-state")); if(v && v.following) return Object.assign(DEFAULT(), v); }catch(e){} return DEFAULT(); }
@@ -795,38 +804,25 @@ home(){
 },
 
 onboarding(){
-  const step = S.onbStep || 1, sel = S.onbTopics || [];
-  if(step === 1) return `${subToolbar("Discover")}
-  <div class="scroll sub" style="padding-bottom:calc(var(--bottom) + 150px)">
-    <section class="blk" style="padding:20px">
-      <div class="xs">Step 1 of 2</div>
-      <div class="h1" style="margin:6px 0">Make Discover yours</div>
-      <p class="small" style="margin:0 0 14px">Pick a few topics. We'll show posts and coaches to match. You can change this anytime.</p>
-      <div class="tgroup" style="padding:4px 0 8px">Learn</div>
-      <div class="twrap" style="padding:0 0 12px">${LEARN.map(id => `<button class="tchip ${sel.includes(id)?"on":""}" data-a="onbToggle" data-id="${id}">${I(sel.includes(id)?ic.check:ic.plus,15,2.4)} ${esc(PEOPLE[id].name)}</button>`).join("")}</div>
-      <div class="tgroup" style="padding:4px 0 8px">Places to play</div>
-      <div class="twrap" style="padding:0 0 12px">${PLACES.map(id => `<button class="tchip ${sel.includes(id)?"on":""}" data-a="onbToggle" data-id="${id}">${I(sel.includes(id)?ic.check:ic.plus,15,2.4)} ${esc(PEOPLE[id].name)}</button>`).join("")}</div>
-      <p class="xs" style="margin:0">You pick places yourself. We never use your exact location.</p>
-    </section>
-  </div>
-  <div class="obar"><button class="btn primary big" data-a="onbNext" ${sel.length?"":"disabled"} style="${sel.length?"":"opacity:.4"}">${sel.length ? `Continue · ${sel.length} selected` : "Pick at least one"}</button><button class="link" data-a="onbSkip" style="color:var(--muted)">Skip for now</button></div>`;
-  const tops = [...new Set(sel.flatMap(t => PEOPLE[t].top || []))];
-  const people = [...tops, ...CONTRIB.filter(id => !tops.includes(id))].filter(id => !hidden(id));
-  const names = sel.map(t => PEOPLE[t].name);
+  /* Phase 2 onboarding = pick topics to follow. People are suggested later inside Discover. */
+  const sel = S.onbTopics || [];
+  const tile = (id) => { const P = PEOPLE[id], on = sel.includes(id);
+    return `<button class="ttile ${on?"on":""}" data-a="onbToggle" data-id="${id}" aria-pressed="${on}" style="background-image:url(${IMG[P.av]})">
+      <span class="tt-g"></span><span class="tt-ck">${I(on?ic.check:ic.plus,16,2.6)}</span>
+      <span class="tt-tx"><b>${esc(P.name)}</b><span>${esc(P.followers)} followers</span></span></button>`; };
   return `${subToolbar("Discover")}
   <div class="scroll sub" style="padding-bottom:calc(var(--bottom) + 150px)">
-    <section class="blk" style="padding:20px 20px 8px">
-      <div class="xs">Step 2 of 2</div>
-      <div class="h1" style="margin:6px 0">People worth following</div>
-      <p class="small" style="margin:0 0 14px">Coaches and golfers approved by 18Birdies${names.length?`, picked for ${esc(names.slice(0,3).join(", "))}`:""}.</p>
-      <button class="obswipe" data-a="discover" data-t="people"><span><span class="h3" style="color:#fff">Swipe through ${remainingDeck().length}</span><br><span class="xs" style="color:#C9D6CE">Right to follow, left to skip</span></span>${fan()}</button>
-      <div class="xs" style="margin:14px 0 2px">Or pick from the list</div>
-    </section>
-    <section class="blk" style="padding:0 0 8px;margin-top:-8px">
-      ${people.map(id => { const P = PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,44)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label">Contributor</span></span><span class="xs">${esc(P.spec)} · ${P.followers}</span></button>${followBtn(id)}</div>`; }).join("")}
+    <section class="blk" style="padding:20px">
+      <div class="h1" style="margin:0 0 6px">Pick topics to follow</div>
+      <p class="small" style="margin:0 0 16px">Follow a few topics and Discover fills up with drills, tips and courses you care about. Change them anytime.</p>
+      <div class="tgroup" style="padding:4px 0 8px">Learn</div>
+      <div class="tgrid">${LEARN.map(tile).join("")}</div>
+      <div class="tgroup" style="padding:16px 0 8px">Places to play</div>
+      <div class="tgrid">${PLACES.map(tile).join("")}</div>
+      <p class="xs" style="margin:12px 0 0">You pick places yourself. We never use your exact location.</p>
     </section>
   </div>
-  <div class="obar"><button class="btn primary big" data-a="onbDone">Done</button><button class="link" data-a="onbSkip" style="color:var(--muted)">Skip for now</button></div>`;
+  <div class="obar"><button class="btn primary big" data-a="onbNext" ${sel.length?"":"disabled"} style="${sel.length?"":"opacity:.4"}">${sel.length ? `Follow ${sel.length} topic${sel.length>1?"s":""}` : "Pick at least one topic"}</button><button class="link" data-a="onbSkip" style="color:var(--muted)">Skip for now</button></div>`;
 },
 
 interests(){
@@ -834,7 +830,7 @@ interests(){
   if(!PH2()) return SCREENS.hub();
   const left = remainingDeck();
   const follows = nonFriend();
-  const done = S.justOnboarded ? `<section class="blk row" style="padding:14px 20px;background:#EAF7D3;gap:12px">${I(ic.check,22,2,"#3F6000")}<span style="flex:1"><span class="h3">You're all set</span><br><span class="xs">Following ${plural(follows.filter(id=>PEOPLE[id].kind==="topic").length,"topic")} and ${plural(follows.filter(id=>PEOPLE[id].kind==="contributor").length,"person").replace("persons","people")}. Change them anytime in Manage following.</span></span><button aria-label="Dismiss" data-a="dismissDone">${I(ic.x,18)}</button></section>` : "";
+  const done = S.justOnboarded ? `<section class="blk row" style="padding:14px 20px;background:#EAF7D3;gap:12px">${I(ic.check,22,2,"#3F6000")}<span style="flex:1"><span class="h3">You're all set</span><br><span class="xs">${(() => { const nt = follows.filter(id=>PEOPLE[id].kind==="topic").length, np = follows.filter(id=>PEOPLE[id].kind==="contributor").length; return `Following ${plural(nt,"topic")}${np?` and ${plural(np,"person").replace("persons","people")}`:""}. Posts from your topics are below. Change them anytime in Manage following.`; })()}</span></span><button aria-label="Dismiss" data-a="dismissDone">${I(ic.x,18)}</button></section>` : "";
   const rail = PH2() && follows.length ? `<section class="blk" style="padding:14px 0 12px">
       <div class="between" style="padding:0 20px 10px"><div><div class="h2">Your follows</div><div class="xs">New posts first</div></div><button class="link" data-a="go" data-to="following">Manage</button></div>
       <div class="rail">${follows.map((id,i) => `<button class="ritem" data-a="watch" data-id="${id}" data-i="0"><span class="ring ${i<2?"new":""} ${PEOPLE[id].kind==="topic"?"sq":""}">${av(id,56)}</span><span class="xs" style="color:${i<2?"var(--ink)":"var(--muted)"}">${esc(PEOPLE[id].name.split(" ")[0])}</span></button>`).join("")}</div></section>` : "";
@@ -1240,7 +1236,7 @@ const A = {
     save(); closeSheet(true); hideToast(); goTab("community"); },
   feedFilter: (d) => { S.feedFilter = d.f; save(); refresh(); },
   onbToggle: (d) => { const on = !S.onbTopics.includes(d.id); S.onbTopics = on ? [...S.onbTopics, d.id] : S.onbTopics.filter(x => x !== d.id); save(); refresh(); },
-  onbNext: () => { if(!S.onbTopics.length) return; for(const t of S.onbTopics) if(!isF(t)) S.following.push(t); S.onbStep = 2; save(); refresh(); },
+  onbNext: () => { if(!S.onbTopics.length) return; for(const t of S.onbTopics) if(!isF(t)) S.following.push(t); S.onboarded = true; S.justOnboarded = true; save(); refresh(); },
   onbDone: () => { S.onboarded = true; S.justOnboarded = true; save(); refresh(); },
   onbSkip: () => { S.onboarded = true; save(); refresh(); },
   dismissDone: () => { S.justOnboarded = false; save(); refresh(); },

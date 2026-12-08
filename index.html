@@ -420,7 +420,7 @@ img{display:block;max-width:100%}
     <h1>Community prototype</h1>
     <p>Pick a phase and a user on the start screen. Everything is clickable; the data is made up. Come back to the start screen from the Me tab or the button below.</p>
     <ul>
-      <li>Friends and Interests are the two entry points at the top of Community.</li>
+      <li>Friends and Discover are the two entry points at the top of Community.</li>
       <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
       <li>Profile ••• has Mute, Not interested, Report and Block.</li>
@@ -565,8 +565,8 @@ const SCEN = {
        new:{t:"New user · follows 0", d:"Has friends, follows no contributors. Discover opens straight into swiping."},
        starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Discover layouts.", ids:["dana","mike","alana"]},
        active:{t:"Active user · follows 6", d:"Follows 6 contributors. Discover shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
-  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics, topic onboarding in Interests, a feed filter and a follows rail.",
-       new:{t:"New user", d:"Starts with onboarding in Interests: pick topics, then people."},
+  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding, topic posts and the follows rail all live in Discover.",
+       new:{t:"New user", d:"Discover starts with onboarding: pick topics, then people."},
        active:{t:"Active user · follows 5+", d:"Follows 3 people and 3 topics. Try the feed filter and the follows rail.", ids:["dana","mike","alana","t_short","t_swing","p_bay"]} }
 };
 function load(){ try{ const v = JSON.parse(localStorage.getItem("cp1-state")); if(v && v.following) return Object.assign(DEFAULT(), v); }catch(e){} return DEFAULT(); }
@@ -770,7 +770,7 @@ home(){
       + (fl || `<section class="blk empty"><div class="h2">Nobody followed yet</div><p class="small" style="margin:8px auto 14px">Follow contributors to see their posts here.</p><button class="btn primary" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Discover contributors</button></section>`);
   else if(f === "topics") body = tp || `<section class="blk empty"><div class="h2">No topics yet</div><p class="small" style="margin:8px auto 14px">Follow a few topics to see posts about them here.</p><button class="btn primary" data-a="discover" data-t="topics">${I(ic.swipe,18,2)} Discover topics</button></section>`;
   else body = round + (nP ? "" : module) + fl + tp + angel + (nP ? module : "") + caught;
-  if(!ph2){
+  {   /* Phase 1 and 2: Community = friends + followed accounts. Phase 2 additions (topics, filter, follows rail) live in Discover. */
     const hrs = (m) => { const n = parseInt(m) || 1; return /d/.test(m) ? n*24 : n; };
     const seen = new Set();   // an account that is both a friend and followed shows once
     const items = [...ROUNDS.filter(r => live(r.id)).map(r => ({k:r.id+":round", h:hrs(r.when), html:roundHTML(r)})),
@@ -784,10 +784,9 @@ home(){
   <div class="scroll">
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
-      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} ${ph2?"Interests":"Discover"} ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
+      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} Discover ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
-    ${!ph2 ? reelsHTML() : ""}
-    ${filterBar}
+    ${reelsHTML()}
     ${body}
   </div>
   ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
@@ -797,11 +796,11 @@ home(){
 
 onboarding(){
   const step = S.onbStep || 1, sel = S.onbTopics || [];
-  if(step === 1) return `${subToolbar("Interests")}
+  if(step === 1) return `${subToolbar("Discover")}
   <div class="scroll sub" style="padding-bottom:calc(var(--bottom) + 150px)">
     <section class="blk" style="padding:20px">
       <div class="xs">Step 1 of 2</div>
-      <div class="h1" style="margin:6px 0">Make Interests yours</div>
+      <div class="h1" style="margin:6px 0">Make Discover yours</div>
       <p class="small" style="margin:0 0 14px">Pick a few topics. We'll show posts and coaches to match. You can change this anytime.</p>
       <div class="tgroup" style="padding:4px 0 8px">Learn</div>
       <div class="twrap" style="padding:0 0 12px">${LEARN.map(id => `<button class="tchip ${sel.includes(id)?"on":""}" data-a="onbToggle" data-id="${id}">${I(sel.includes(id)?ic.check:ic.plus,15,2.4)} ${esc(PEOPLE[id].name)}</button>`).join("")}</div>
@@ -814,7 +813,7 @@ onboarding(){
   const tops = [...new Set(sel.flatMap(t => PEOPLE[t].top || []))];
   const people = [...tops, ...CONTRIB.filter(id => !tops.includes(id))].filter(id => !hidden(id));
   const names = sel.map(t => PEOPLE[t].name);
-  return `${subToolbar("Interests")}
+  return `${subToolbar("Discover")}
   <div class="scroll sub" style="padding-bottom:calc(var(--bottom) + 150px)">
     <section class="blk" style="padding:20px 20px 8px">
       <div class="xs">Step 2 of 2</div>
@@ -858,9 +857,12 @@ interests(){
         <b>FOLLOW</b>
       </div>
     </div></section>`;
-  return `${subToolbar("Interests")}
+  const tpost = follows.filter(id => PEOPLE[id].kind === "topic").map(t => { const c = CLIPS[t][0], au = c[5]; const k = Math.max(0, CLIPS[au].findIndex(x => x[0] === c[0]));
+    return postHTML({by:au, meta:"3h", loc:"", img:"i1", i:k, text:c[1]}, `${label(t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[t].name) + "<")}`); }).join("");
+  const topicFeed = tpost ? `<div style="padding:18px 20px 10px"><div class="h2">From your topics</div><div class="xs">Top posts in the topics you follow</div></div>${tpost}` : "";
+  return `${subToolbar("Discover")}
   <div class="scroll sub">
-    ${done}${rail}${nobody}
+    ${done}${rail}${nobody}${topicFeed}
     ${feat[0] ? postHTML(feat[0], why(feat[0])) : ""}
     ${hero}
     ${PH2() ? `<section class="blk" style="padding-top:16px">
@@ -967,7 +969,7 @@ profile(p){
         ${P.top ? `<div><div class="xs">Top contributors</div><div class="row" style="gap:14px;margin-top:8px;flex-wrap:wrap">${P.top.map(c=>`<button class="row" style="gap:6px" data-a="profile" data-id="${c}">${av(c,28)}<span class="h3" style="font-size:14px">${esc(PEOPLE[c].name)}</span></button>`).join("")}</div></div>` : ""}
       </div></section>
     <section class="blk pad"><div class="h2">Videos</div><div class="vgrid">${C.map((c,k)=>`<button data-a="watch" data-id="${id}" data-i="${k}" style="background-image:url(${VID(c[0]).poster})" aria-label="Watch: ${esc(c[1])}"><em>${I(ic.play,10)} ${c[2]}</em></button>`).join("")}</div></section>
-    <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to Interests."} It never changes who can see your posts.</p>
+    <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to Discover."} It never changes who can see your posts.</p>
   </div>`; }
   const posts = FEATURED.filter(x => x.by === id);
   return `${subToolbar("", `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`)}

@@ -455,7 +455,7 @@ img{display:block;max-width:100%}
 <script>
 (() => {
 /* ---------- assets + data ---------- */
-const IMG = { a1:"img/a1.jpg", a2:"img/a2.jpg", a3:"img/a3.jpg", i1:"img/i1.jpg", i2:"img/i2.jpg", i3:"img/i3.jpg", i4:"img/i4.jpg" };
+const IMG = { a1:"img/a1.jpg", a2:"img/a2.jpg", a3:"img/a3.jpg", i1:"img/i1.jpg", i2:"img/i2.jpg", i3:"img/i3.jpg", i4:"img/i4.jpg", jon:"img/jon.jpg", jc:"vid/j1.jpg" };
 const VID = (k) => ({ src:`vid/${k}.mp4`, poster:`vid/${k}.jpg` });
 /* Sample clips: [video, caption, length, likes, comments] */
 const CLIPS = {
@@ -467,6 +467,7 @@ const CLIPS = {
   sam:   [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9],["v5","Twilight rates that are actually worth it.","0:45",180,4],["v1","What to wear when the marine layer rolls in.","0:30",150,2]],
   jess:  [["v5","Read putts from the low side. It changes everything.","0:36",1540,22],["v4","The one-ball speed drill I give every student.","0:41",980,14],["v3","Stop three-putting from 40 feet.","0:48",760,11]],
   tom:   [["v2","Playing the Old Course on a walk-up ballot: how it works.","1:10",2210,47],["v6","North Berwick in the wind. Worth every penny.","0:52",1180,19],["v1","A week of Irish links on a budget.","1:02",900,15]],
+  jon:   [["j1","Hole 1 · Par 5, 487 yds. Two good swings, two putts, birdie.","0:24",3120,64],["j2","Hole 2 · Par 4, 429 yds. Wedge in close for another birdie.","0:18",2480,41],["j3","Hole 3 · Par 4, 466 yds. Long one. Scrambled for par.","0:26",1960,29]],
   mikey: [["v2","Pebble 7 off the tee. Wind was howling.","0:24",34,5]],
   angel: [["v5","Finally holed a 30-footer. Had to film it.","0:18",21,3]],
   nora:  [["v1","Round 24: I finally broke 110.","0:39",640,31],["v3","What nobody tells you about your first lesson.","0:44",520,18],["v5","Range day: 50 balls, one goal.","0:30",310,9]]
@@ -491,6 +492,9 @@ const PEOPLE = {
   sam:   {name:"Sam Ortega",   kind:"contributor", av:"a2", cover:"i4", spec:"Course reviews · SoCal", short:"Course reviews", loc:"San Diego", followers:"2.7k", posts:22, hcp:"9.3", rounds:76,
           why:"Great budget course picks", thumbs:["i1","i3","i2"], topics:["Course reviews","Budget golf"], link:"samplays.golf",
           bio:"Finding the best golf under $60 in Southern California."},
+  jon:   {name:"Jon",          kind:"contributor", av:"jon", cover:"jc", spec:"Hole-by-hole round vlogs", short:"Round vlogs", loc:"Southern California", followers:"18.3k", posts:72, hcp:"+0.8", rounds:210,
+          why:"Every shot of a real round, hole by hole", thumbs:["jc","i1","i4"], topics:["Course management","Scoring"], link:"18birdies.com",
+          bio:"I film full rounds with 18Birdies tracking on screen: every tee shot, approach and putt, hole by hole."},
   jess:  {name:"Jess Lin",     kind:"contributor", av:"a3", cover:"i2", spec:"Putting coach · Seattle", short:"Putting", loc:"Seattle", followers:"4.1k", posts:38, hcp:"3.5", rounds:120,
           why:"Short, clear putting fixes", thumbs:["i2","i1","i3"], topics:["Putting","Green reading"], link:"jesslinputts.com",
           bio:"Putting coach. One drill, one idea, one minute."},
@@ -506,8 +510,8 @@ const PEOPLE = {
   sofia: {name:"Sofia Martinez",kind:"friend",av:"a3", hcp:"20.3", spec:"HCP 20.3"},
   joey:  {name:"Joey Park",    kind:"friend", av:"a1", hcp:"18.2", spec:"HCP 18.2"}
 };
-const CONTRIB = ["dana","mike","priya","ken","alana","sam","jess","tom","nora"];
-Object.entries({dana:"48k",mike:"21k",priya:"9.8k",ken:"4.4k",alana:"86k",sam:"3.1k",jess:"12k",tom:"19k",nora:"6.5k",mikey:"412",angel:"265",dave:"180",sofia:"96",joey:"140"}).forEach(([k,v]) => { PEOPLE[k].likes = v; });
+const CONTRIB = ["jon","dana","mike","priya","ken","alana","sam","jess","tom","nora"];
+Object.entries({jon:"124k",dana:"48k",mike:"21k",priya:"9.8k",ken:"4.4k",alana:"86k",sam:"3.1k",jess:"12k",tom:"19k",nora:"6.5k",mikey:"412",angel:"265",dave:"180",sofia:"96",joey:"140"}).forEach(([k,v]) => { PEOPLE[k].likes = v; });
 const FRIENDS = ["mikey","angel","dave","sofia","joey"];
 /* Later-phase exploration: topics to follow. Learn topics teach a skill; local topics are about places to play. */
 const LEARN = ["t_short","t_putt","t_swing","t_fit","t_strategy","t_rules"];
@@ -539,7 +543,7 @@ Object.assign(CLIPS, {
 });
 /* Real golf videos: putt (n1), tee shot in the mountains (n2), drive on an autumn course (n3). */
 const VALIAS = { v1:"n1", v3:"n2", v2:"n3" };   /* v4, v5, v6 keep the original clips. Add new videos here. */
-const VDUR = { n1:"0:13", n2:"0:12", n3:"0:13" };
+const VDUR = { n1:"0:13", n2:"0:12", n3:"0:13", j1:"0:24", j2:"0:18", j3:"0:26" };
 Object.values(CLIPS).forEach(list => list.forEach(c => { c[0] = VALIAS[c[0]] || c[0]; c[2] = VDUR[c[0]] || c[2]; }));
 const DECKS = { people: CONTRIB, topics: TOPICS };
 const DNAME = { people:"People", topics:"Topics" };
@@ -967,7 +971,7 @@ profile(p){
     <section class="blk pad"><div class="h2">Videos</div><div class="vgrid">${C.map((c,k)=>`<button data-a="watch" data-id="${id}" data-i="${k}" style="background-image:url(${VID(c[0]).poster})" aria-label="Watch: ${esc(c[1])}"><em>${I(ic.play,10)} ${c[2]}</em></button>`).join("")}</div></section>
     <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to Discover."} It never changes who can see your posts.</p>
   </div>`; }
-  const posts = FEATURED.filter(x => x.by === id);
+  const posts = (c && CLIPS[id]) ? CLIPS[id].map((_,k) => contribPost(id,k)) : FEATURED.filter(x => x.by === id);
   return `${subToolbar("", `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`)}
   <div class="scroll sub">
     <section class="blk"><div class="phero">${av(id,88)}

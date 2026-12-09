@@ -402,6 +402,14 @@ img{display:block;max-width:100%}
 .reel .rv{position:absolute;top:8px;left:8px;z-index:2;color:#fff;font-size:11px;display:flex;gap:3px;align-items:center;background:rgba(0,0,0,.4);padding:2px 6px;border-radius:8px;font-family:var(--f-num)}
 .reel .rn{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;color:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
 .reel .rn .av{border:1.5px solid #fff}
+.reel.rswipe{flex:0 0 180px;background:var(--green);color:#fff;text-align:left}
+.rs-fan{position:absolute;left:34px;top:12px;width:120px;height:74px}
+.rs-fan span{position:absolute;top:0;width:50px;height:70px;border-radius:9px;border:2px solid #fff;background:center/cover;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.rs-fan i{position:absolute;left:4px;bottom:4px;width:18px;height:18px;border-radius:50%;border:1.5px solid #fff;background:center/cover}
+.rs-tx{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:4px}
+.rs-tx b{font-weight:500;font-size:15px;line-height:1.2}
+.rs-tx span{font-size:12px;color:#C9D6CE;line-height:1.3}
+.rs-tx em{font-style:normal;margin-top:6px;align-self:flex-start;display:inline-flex;gap:5px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:6px 10px;font-size:12px;font-weight:500}
 .tip{position:absolute;left:50%;bottom:calc(var(--bottom) + 76px);transform:translateX(-50%);z-index:45;width:260px;background:var(--green);color:#fff;border-radius:14px;padding:12px 38px 12px 14px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tipin .3s ease-out}
 .tip::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--green);transform:translateX(-50%) rotate(45deg)}
 .tip button{position:absolute;top:8px;right:8px;width:24px;height:24px;display:grid;place-items:center;color:#fff}
@@ -745,7 +753,10 @@ const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.not
       return `<button class="reel" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${v.poster})" aria-label="Watch ${esc(PEOPLE[id].name)}">
         ${n<3 ? `<video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video>` : ""}
         <span class="rv">${I(ic.play,10)} ${c[2]}</span><span class="rg"></span>
-        <span class="rn">${av(id,22)}<span>${esc(PEOPLE[id].name.split(" ")[0])}</span></span></button>`; }).join("")}</div></section>`; };
+        <span class="rn">${av(id,22)}<span>${esc(PEOPLE[id].name.split(" ")[0])}</span></span></button>`; }).join("")}
+      ${remainingDeck().length ? `<button class="reel rswipe" data-a="discover" data-t="people" aria-label="Discover contributors">
+        <span class="rs-fan">${[["i3","a3",12,56],["i4","a1",-12,0],["i1","a2",0,28]].map(([im,a,r,l]) => `<span style="left:${l}px;transform:rotate(${r}deg);background-image:url(${IMG[im]})"><i style="background-image:url(${IMG[a]})"></i></span>`).join("")}</span>
+        <span class="rs-tx"><b>Discover contributors</b><span>Swipe right to follow</span><em>${I(ic.swipe,14,2)} Start swiping</em></span></button>` : ""}</div></section>`; };
 
 /* ---------- screens ---------- */
 const SCREENS = {

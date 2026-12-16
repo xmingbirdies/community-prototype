@@ -86,6 +86,7 @@ img{display:block;max-width:100%}
   :root{--top:env(safe-area-inset-top, 0px);--bottom:env(safe-area-inset-bottom, 0px)}
 }
 
+
 /* ---------- screens ---------- */
 .screen{position:absolute;inset:0;background:var(--ground);overflow:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .screen.enter{transform:translateX(100%)}
@@ -420,6 +421,74 @@ img{display:block;max-width:100%}
 .callout{margin:0 20px 12px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);font-size:13px;line-height:1.35}
 .reason{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line);width:100%;text-align:left;font-size:15px}
 .reason:first-child{border-top:0}
+
+/* Phase 1 new-user Community layout (Figma: New user · Community layout) */
+.label.creator{background:var(--lime);color:var(--green);text-transform:uppercase;letter-spacing:.04em;font-size:11px;border-radius:4px;height:18px;padding:0 6px}
+.card .label.creator,.vinfo .label.creator{background:var(--lime)}
+.label.sug{background:var(--blue-soft);color:var(--link)}
+.ban{background:var(--surface);margin-bottom:8px;position:relative}
+.ban .bimg{height:150px;background:center/cover}
+.ban .bx{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:14px;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center}
+.ban .bt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px 14px;text-align:left;font-size:18px;line-height:22px;font-weight:500}
+.ffc{background:var(--surface);margin-bottom:8px;padding:14px 20px;display:flex;gap:12px;align-items:flex-start;position:relative}
+.ffc .ic{width:40px;height:40px;border-radius:10px;background:#4E9BF5;color:#fff;display:grid;place-items:center;flex:none}
+.ffc .bx{position:absolute;right:14px;top:12px;width:24px;height:24px;display:grid;place-items:center;color:var(--muted)}
+.ffc .btn{background:var(--blue);color:#fff;height:30px;padding:0 14px;font-size:13px;align-self:flex-end;margin-top:2px}
+.cfw{background:var(--surface);margin-bottom:8px;padding:16px 0}
+.cfh{display:flex;justify-content:space-between;align-items:flex-start;padding:0 20px 12px}
+.cfrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}
+.cfrow::-webkit-scrollbar{display:none}
+.cf{position:relative;flex:0 0 70%;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.cf:last-child{margin-right:20px}
+.cfm{position:relative;display:block;width:100%;aspect-ratio:4/5;background:#111 center/cover;padding:0;flex:none}
+.cfm video,.cfm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cfm.text{background:var(--green);color:#fff;text-align:left;padding:20px}
+.cfq{font-size:20px;line-height:26px;font-weight:500;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.cfrm{position:absolute;left:20px;bottom:16px;font-weight:500;font-size:14px;opacity:.8}
+.cfchip{position:absolute;left:10px;top:10px;display:inline-flex;gap:4px;align-items:center;padding:3px 8px;border-radius:100px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-family:var(--f-num);z-index:2}
+.cfmute{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;z-index:3}
+.cfprog{position:absolute;left:10px;right:10px;bottom:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);z-index:2}
+.cfprog i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.cfpause{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;z-index:2;transition:opacity .2s;pointer-events:none}
+.cf.on .cfpause{opacity:0}
+.cf:not(.on) .cfmute,.cf:not(.on) .cfprog{display:none}
+.cfb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.cft{font-size:18px;line-height:22px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.cfc{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)}
+.cfc .sp{flex:1}
+.cfc>button:first-child{min-width:0}.cfc>button:first-child span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}
+.cfc .label.creator{height:16px;font-size:10px;padding:0 5px;flex:none}
+.cfc .btn.outline{flex:none}
+.btn.outline{height:28px;padding:0 12px;font-size:12px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px}
+.cff{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 0}
+.cfdots{display:flex;gap:6px;align-items:center}.cfdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.cfdots i.on{width:16px;background:var(--ink)}
+.sugctl{display:flex;gap:10px;padding:4px 20px 12px;flex-wrap:wrap}
+.sugctl button{height:32px;padding:0 12px;border-radius:16px;background:var(--ground);display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:500}
+.vpl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;transition:opacity .2s;pointer-events:none}
+.rvid.playing .vpl{opacity:0}
+.xcard{background:var(--surface);margin-bottom:8px;padding:16px}
+.xin{position:relative;border-radius:20px;background:var(--green);color:#fff;padding:20px 18px;min-height:180px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.xin .xt{font-size:22px;line-height:26px;font-weight:500;width:56%}
+.xin .xs2{font-size:13px;line-height:17px;color:#C9D6CE;width:52%}
+.xin .fan{position:absolute;right:4px;top:30px;transform:scale(1.05)}
+.xin .sh-btn{height:40px;font-size:14px;margin-top:4px}
+.feedend{text-align:center;padding:12px 20px 24px}
+/* profile (Figma 542:17149) */
+.ph2{display:flex;gap:16px;align-items:center;padding:8px 20px 0}
+.ph2 .nm{display:flex;align-items:center;gap:8px;font-size:22px;line-height:26px;font-weight:500;flex-wrap:wrap}
+.pst2{display:flex;gap:28px;padding:16px 20px 12px}
+.pst2 b{display:block;font-family:var(--f-num);font-size:16px;font-weight:500}
+.pst2 span{font-size:12px;color:var(--muted)}
+.prow2{display:flex;gap:10px;padding:0 20px 12px;align-items:center}
+.prow2 .btn{flex:1;height:40px;border-radius:20px}
+.prow2 .btn.soft{background:var(--ground)}
+.prow2 .mo{width:40px;height:40px;border-radius:20px;background:var(--ground);display:grid;place-items:center;flex:none}
+.ptabs{display:flex;gap:24px;padding:4px 20px 0;border-bottom:1px solid var(--line);background:var(--surface)}
+.ptabs button{height:40px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent}
+.ptabs button.on{color:var(--ink);font-weight:500;border-color:var(--ink)}
+.stbox{margin:12px 20px;background:var(--ground);border-radius:14px;padding:16px}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stgrid b{display:block;font-family:var(--f-num);font-size:24px;font-weight:500;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.screen,.sheet,.scrim,.toast,.card{transition:none!important}}
 </style>
 
@@ -430,9 +499,11 @@ img{display:block;max-width:100%}
     <p>Pick a phase and a user on the start screen. Everything is clickable; the data is made up. Come back to the start screen from the Me tab or the button below.</p>
     <ul>
       <li>Friends and Discover are the two entry points at the top of Community.</li>
+      <li>New-user Community: banner, Find friends, the content-first “Worth watching” row, then posts. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
+      <li>Only the focused card in the row plays, muted. Recommended posts are 4:5 videos with Follow, Not interested and Why am I seeing this?</li>
       <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
-      <li>Profile ••• has Mute, Not interested, Report and Block.</li>
+      <li>Profile ••• has Mute, Not interested, Add friend, Share profile, Compare stats, Report and Block.</li>
       <li>Events moved to the Play tab.</li>
       <li>Phase 2 adds topics (learn and local), topic onboarding, a feed filter and a follows rail.</li>
     </ul>
@@ -563,7 +634,7 @@ const DEFAULT = () => ({
   following: ["mikey","angel","dave","sofia","joey"],
   phase: 0, persona: "", onboarded: false, onbStep: 1, onbTopics: [], feedFilter: "all", justOnboarded: false,
   muted: [], blocked: [], notInterested: [], skipped: [],
-  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list", v15: "a"
+  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list", v15: "a", orgSim: "auto", bannerHidden: false, ffHidden: false, cfHidden: false
 });
 let S = load();
 if(!S.pos || typeof S.pos !== "object") S.pos = {people: S.deckPos || 0, topics: 0};
@@ -630,7 +701,7 @@ const plural = (n,w) => `${n} ${w}${n===1?"":"s"}`;
 for(const k of ["bell","chat","addp","back","more","people","compass","chev","x","check","info","star","like","comment","msg","share","search","mute","block","flag","eyeoff","link","unf","swipe","trophy","cal","plus","heart"]) ic[k] = "ds:" + k;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const av = (id, s=40) => `<img class="av" src="${IMG[PEOPLE[id].av]}" width="${s}" height="${s}" alt="">`;
-const label = (id) => ({contributor:`<span class="label">Contributor</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">Local topic</span>` : `<span class="label topic">Learn</span>`)})[PEOPLE[id].kind] || "";
+const label = (id) => ({contributor:`<span class="label creator">Creator</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">Local topic</span>` : `<span class="label topic">Learn</span>`)})[PEOPLE[id].kind] || "";
 
 /* ---------- navigation ---------- */
 const app = document.getElementById("app");
@@ -647,8 +718,9 @@ function render(anim){
   else if(anim === "pop"){ app.insertBefore(el, old); el.classList.add("leave"); { const sc = el.querySelector(".scroll"); if(sc && top.params && top.params._y) sc.scrollTop = top.params._y; } requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("leave"); if(old) old.classList.add("enter"); }));
     setTimeout(() => { app.querySelectorAll(".screen").forEach(s => { if(s !== el) s.remove(); }); }, 340); }
   else {
-    const y = old && old.dataset.name === top.name ? (old.querySelector(".scroll")?.scrollTop || 0) : 0;
-    app.innerHTML = ""; app.appendChild(el); const sc = el.querySelector(".scroll"); if(sc) sc.scrollTop = y; }
+    const same = old && old.dataset.name === top.name, y = same ? (old.querySelector(".scroll")?.scrollTop || 0) : 0, cx = same ? (old.querySelector(".cfrow")?.scrollLeft || 0) : 0;
+    app.innerHTML = ""; app.appendChild(el); const sc = el.querySelector(".scroll"); if(sc) sc.scrollTop = y; const cr = el.querySelector(".cfrow"); if(cr) cr.scrollLeft = cx; }
+  if(top.name === "home") setupHome(el);
   if(top.name === "discover") setupDeck(el);
   if(top.name === "watch") setupWatch(el, top.params);
   dev.classList.toggle("dark", top.name === "watch");
@@ -747,6 +819,91 @@ const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.not
         <span class="rv">${I(ic.play,10)} ${c[2]}</span><span class="rg"></span>
         <span class="rn">${av(id,22)}<span>${esc(PEOPLE[id].name.split(" ")[0])}</span></span></button>`; }).join("")}</div></section>`; };
 
+/* ---------- Phase 1 new-user Community layout ----------
+   Order: 1 Existing banner · 2 Find friends · 3 Content-first row · 4 Recommended posts · 5 Explore more (2A swipe entry).
+   Recommendations adapt to organic posts (friends + followed, last 7 days, counted once):
+   0 → recommended only · 1–5 → 2 after each organic · 6–15 → 1 after every 3 organic · 16+ → standard module only.
+   Under 16, recommendations continue after the last organic post until 20 per session, then Explore more. */
+const REC_CAP = 20;
+const KEEP = new Set();   // creators followed from a recommendation this session stay in place, showing Following
+const FRIEND_POSTS = [
+  {by:"angel", img:"i2", text:"Windy one today. Bogey free on the back nine though.", loc:"Half Moon Bay"},
+  {by:"dave",  img:"i4", text:"Twilight nine with the crew. Two birdies!", loc:"Presidio"},
+  {by:"sofia", img:"i3", text:"Anyone up for 9 holes Saturday morning?", loc:"Harding Park"},
+  {by:"joey",  img:"i1", text:"First birdie on 18. Finally.", loc:"Lincoln Park"},
+  {by:"mikey", img:"i2", text:"Range session done. Working on tempo.", loc:"Pebble Beach"},
+  {by:"angel", img:"i4", text:"Rain delay, but we finished all 18.", loc:"Sharp Park"}
+];
+const recOK = (id) => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id) && (!isF(id) || KEEP.has(id));
+function organicItems(base){
+  const v = S.orgSim; if(!v || v === "auto") return base;
+  const n = +v, out = base.slice(0, n);
+  for(let k = 0; out.length < n; k++){ const f = FRIEND_POSTS[k % FRIEND_POSTS.length];
+    out.push({k:"syn"+k, html:postHTML({by:f.by, meta:`${Math.floor(k/2)+1}d`, loc:f.loc, img:f.img, text:f.text})}); }
+  return out;
+}
+function recPool(){ const ids = CONTRIB.filter(recOK), out = [];
+  for(const k of [1,2,0]) for(const id of ids) if(CLIPS[id][k]) out.push({by:id, i:k, meta:["2h","5h","1d"][k], loc:PEOPLE[id].loc||"", text:CLIPS[id][k][1]});
+  return out.slice(0, REC_CAP); }
+function recHTML(p){
+  const P = PEOPLE[p.by], c = CLIPS[p.by][p.i], v = VID(c[0]), key = "rec:" + p.by + p.i, liked = S.liked.includes(key);
+  const meta = [p.meta, p.loc ? `<b>${esc(p.loc)}</b>` : ""].filter(Boolean).join("  ·  ");
+  return `<article class="post rec">
+    <div style="padding:0 20px 10px"><span class="label sug">Suggested for you</span></div>
+    <div class="phead"><button data-a="profile" data-id="${p.by}" aria-label="Open ${esc(P.name)}">${av(p.by,40)}</button>
+      <div style="flex:1;min-width:0"><div class="pname"><button data-a="profile" data-id="${p.by}">${esc(P.name)}</button>${label(p.by)}</div><div class="pmeta">${meta}</div></div>
+      ${isF(p.by) ? `<button class="btn ghost small" data-a="unfollow" data-id="${p.by}">Following</button>` : `<button class="btn primary small" data-a="recFollow" data-id="${p.by}">Follow</button>`}
+      <button aria-label="More" data-a="menu" data-id="${p.by}" style="width:32px;height:32px;display:grid;place-items:center">${I(ic.more)}</button></div>
+    <div class="ptext">${esc(p.text)}</div>
+    <button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span><span class="vpl">${I(ic.play,26)}</span></button>
+    <div class="actions"><button data-a="like" data-k="${key}" class="${liked?"liked":""}">${I(ic.like,18)} ${liked?"Liked":fmtN(c[3])}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} ${c[4]}</button><button data-a="toast" data-msg="Opens the iOS share sheet">${I(ic.share,18)} Share</button></div>
+    <div class="sugctl"><button data-a="notInterested" data-id="${p.by}">${I(ic.eyeoff,16)} Not interested</button><button data-a="whySee" data-id="${p.by}">${I(ic.info,16)} Why am I seeing this?</button></div>
+  </article>`;
+}
+let CFSOUND = false;
+function cfRowHTML(){
+  if(S.cfHidden) return "";
+  const ids = CONTRIB.filter(recOK).slice(0, 6); if(!ids.length) return "";
+  const cards = ids.map((id, n) => { const P = PEOPLE[id], c = CLIPS[id][0], v = VID(c[0]), type = ["video","image","text"][n % 3];
+    const f = FEATURED.find(x => x.by === id);
+    let media, title = c[1].split(". ")[0].replace(/\.$/,""), meta = `${fmtN(c[3])} likes · ${n+2} days ago`;
+    if(type === "video") media = `<button class="cfm" data-a="watch" data-id="${id}" data-i="0" aria-label="Watch: ${esc(title)}" style="background-image:url(${v.poster})"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="metadata"></video><span class="cfchip">${I(ic.play,11)} ${c[2]}</span><span class="cfprog"><i></i></span><span class="cfpause">${I(ic.play,22)}</span></button>
+      <button class="cfmute" data-a="cfsound" aria-label="${CFSOUND?"Mute":"Unmute"}">${I(CFSOUND?ic.vol:ic.volx,18,2)}</button>`;
+    else if(type === "image"){ title = f ? f.text.split(". ")[0].replace(/\.$/,"").replace(/^Course review: /,"") : `${P.short}: what I look for`; meta = `${fmtN(Math.round(c[3]*.6))} likes · 4 photos`;
+      media = `<button class="cfm" data-a="openPost" data-id="${id}" aria-label="Open post"><img src="${IMG[P.cover]}" alt=""><span class="cfchip">${I(ic.cards,11)} 1/4</span></button>`; }
+    else { media = `<button class="cfm text" data-a="openPost" data-id="${id}" aria-label="Open post"><span class="cfq">${esc(P.bio)}</span><span class="cfrm">Read more</span></button>`; title = ""; meta = `${fmtN(Math.round(c[3]*.4))} likes · ${n+3} days ago`; }
+    return `<div class="cf" data-type="${type}">${media}
+      <div class="cfb">${title ? `<div class="cft">${esc(title)}</div>` : ""}<div class="xs">${meta}</div>
+        <div class="cfc"><button data-a="profile" data-id="${id}" style="display:inline-flex;gap:6px;align-items:center">${av(id,20)}<span>${esc(P.name)}</span></button>${label(id)}<span class="sp"></span>
+          ${isF(id) ? `<button class="btn outline" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="btn outline" data-a="recFollow" data-id="${id}">Follow</button>`}</div></div></div>`; }).join("");
+  return `<section class="cfw" aria-label="Worth watching">
+    <div class="cfh"><div><div class="h2">Worth watching</div><div class="xs">Tips and stories from 18Birdies creators</div></div><button aria-label="Hide" data-a="hideCF">${I(ic.x,20)}</button></div>
+    <div class="cfrow">${cards}</div>
+    <div class="cff"><span class="cfdots">${ids.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</span><button class="link" data-a="openDiscover">See all</button></div></section>`;
+}
+const bannerHTML = () => S.bannerHidden ? "" : `<section class="ban"><div class="bimg" style="background-image:url(${IMG.i1})"></div><button class="bx" aria-label="Dismiss" data-a="dismissBanner">${I(ic.x,16,2.2)}</button>
+  <button class="bt" data-a="toast" data-msg="Existing promo banner. Placement unchanged.">Start a round with your Apple Watch ${I(ic.chev,20,2)}</button></section>`;
+const findFriendsHTML = () => S.ffHidden ? "" : `<section class="ffc"><span class="ic">${I(ic.people,22,2,"#fff")}</span>
+  <div style="flex:1;padding-right:24px"><div class="h3" style="font-size:16px">Who do you play with?</div><div class="small" style="margin-top:4px">Enable contacts to quickly find your friends who are already using 18Birdies</div></div>
+  <button class="btn" data-a="toast" data-msg="Contacts access isn't part of this prototype">Share</button><button class="bx" aria-label="Dismiss" data-a="dismissFF">${I(ic.x,16,2)}</button></section>`;
+const exploreHTML = () => { const left = remainingDeck();
+  return `<section class="xcard"><div class="xin">${fan()}
+    <div class="xt">Discover contributors</div><div class="xs2">Coaches and golfers approved by 18Birdies.</div>
+    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in Discover</button>`}
+  </div></section>`; };
+function newUserFeed(base){
+  const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
+  const takeR = () => { if(ri < R.length) out.push(recHTML(R[ri++])); };
+  if(N === 0){ while(ri < R.length) takeR(); }
+  else if(N <= 5){ org.forEach(o => { out.push(o.html); takeR(); takeR(); }); while(ri < R.length) takeR(); }
+  else if(N <= 15){ org.forEach((o,j) => { out.push(o.html); if((j+1) % 3 === 0) takeR(); }); while(ri < R.length) takeR(); }
+  else org.forEach(o => out.push(o.html));
+  const rule = N === 0 ? "0 organic posts" : N <= 5 ? "1–5 organic posts" : N <= 15 ? "6–15 organic posts" : "16+ organic posts";
+  return out.join("") + (N > 15 ? `<p class="small feedend">You're all caught up on friends and people you follow.</p>` : exploreHTML())
+    + `<p class="xs feedend">Prototype · ${rule} (${N}) · ${ri} recommended</p>`;
+}
+
+
 /* ---------- screens ---------- */
 const SCREENS = {
 home(){
@@ -789,9 +946,7 @@ home(){
     const items = [...ROUNDS.filter(r => live(r.id)).map(r => ({k:r.id+":round", h:hrs(r.when), html:roundHTML(r)})),
       ...followPosts.map(p => ({k:p.by+":"+(p.i||0), h:hrs(p.meta), html:postHTML(p, `<span class="label follow">Following</span>`)}))]
       .filter(x => !seen.has(x.k) && seen.add(x.k)).sort((a,b) => a.h - b.h);
-    const hero = swipeHero("Discover contributors", "Coaches and golfers approved by 18Birdies. Swipe right to follow, left to skip.");
-    body = items.slice(0,1).map(x=>x.html).join("") + hero + items.slice(1).map(x=>x.html).join("")
-      + `<p class="small" style="text-align:center;padding:12px 20px 24px">You're all caught up on friends and people you follow.</p>`;
+    body = newUserFeed(items);
   }
   return `${homeToolbar()}
   <div class="scroll">
@@ -799,7 +954,7 @@ home(){
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
       <button class="entry" data-a="openDiscover">${I(ic.compass,20)} Discover ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
-    ${reelsHTML()}
+    ${bannerHTML()}${findFriendsHTML()}${cfRowHTML()}
     ${body}
   </div>
   ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
@@ -972,19 +1127,26 @@ profile(p){
     <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to Discover."} It never changes who can see your posts.</p>
   </div>`; }
   const posts = (c && CLIPS[id]) ? CLIPS[id].map((_,k) => contribPost(id,k)) : FEATURED.filter(x => x.by === id);
-  return `${subToolbar("", `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`)}
-  <div class="scroll sub">
-    <section class="blk"><div class="phero">${av(id,88)}
-      <div class="row" style="gap:6px;margin-top:6px"><span class="h1">${esc(P.name)}</span>${label(id)}</div>
-      <div class="small">${esc(P.spec)}${P.loc?` · ${esc(P.loc)}`:""}</div>
-      <div class="pstats"><div><b>${P.followers || "312"}</b><span>Followers</span></div><div><b>${P.likes || "1.2k"}</b><span>Likes</span></div><div><b>${P.hcp}</b><span>Handicap</span></div><div><b>${P.rounds || 64}</b><span>Rounds</span></div></div>
-      <div class="prow">${followBtn(id,"")}${isFriend(id)?`<button class="btn ghost" data-a="toast" data-msg="Messages aren't part of this prototype">Message</button>`:""}</div>
-      ${c && !isFriend(id) ? `<div class="xs" style="margin-top:8px">Add friend is in the ⋯ menu</div>` : ""}
-      ${S.muted.includes(id) ? `<div class="xs" style="margin-top:8px">Muted. You won't see their posts.</div>` : ""}
-    </div>
-    ${c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="xs" style="margin-top:10px">Expertise</div><div class="tchips">${P.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : ""}
-    <div style="height:8px"></div></section>
-    ${posts.length ? posts.map(x => postHTML(x)).join("") : `<div class="blk empty"><p class="small">${c?"No public posts yet.":"Rounds and posts you can see appear here."}</p></div>`}
+  const fr = isFriend(id), pt = p.ptab || "activity";
+  /* Creators show followers; regular users don't show followers or likes (decided). */
+  const stats = c ? [[P.followers, "Followers"], [P.fing || 210, "Following"], [P.hcp, "Handicap"], [P.rounds || 64, "Rounds"]]
+                  : [[P.friendsN || 48, "Friends"], [P.hcp, "Handicap"], [P.rounds || 64, "Rounds"]];
+  const subline = c ? `${esc(P.spec.split(" · ").pop())}${P.loc?` · ${esc(P.loc)}`:""}` : `HCP ${esc(P.hcp)}`;
+  const statsTab = `<div class="stbox"><div class="between"><div><div class="h2">Course & Round Stats</div><div class="xs">18 holes, all rounds</div></div>${I(ic.chev,18,2,"var(--muted)")}</div>
+      <div class="stgrid"><div><span class="xs">Average score</span><b>${c ? 71 : 88}</b></div><div><span class="xs">Par or better</span><b>${c ? 54 : 1}</b></div></div></div>
+    <div class="stbox"><div class="between"><div><div class="h2">Swing & Club Stats</div><div class="xs">18 holes, all rounds</div></div>${I(ic.chev,18,2,"var(--muted)")}</div></div>
+    <p class="small" style="padding:4px 20px 24px">Opens the existing stats pages.</p>`;
+  return `${subToolbar("", `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`, true)}
+  <div class="scroll sub" style="background:var(--surface)">
+    <section style="background:var(--surface)">
+      <div class="ph2">${av(id,80)}<div style="min-width:0"><div class="nm">${esc(P.name)}${c ? label(id) : ""}</div><div class="small" style="margin-top:4px">${subline}</div></div></div>
+      <div class="pst2">${stats.map(([v,l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
+      <div class="prow2">${followBtn(id,"")}<button class="btn soft" data-a="toast" data-msg="Messages aren't part of this prototype">Message</button><button class="mo" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,22)}</button></div>
+      ${S.muted.includes(id) ? `<div class="xs" style="padding:0 20px 10px">Muted. You won't see their posts.</div>` : ""}
+      ${c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="tchips">${P.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : ""}
+      <div class="ptabs" role="tablist"><button role="tab" class="${pt==="activity"?"on":""}" aria-selected="${pt==="activity"}" data-a="ptab" data-t="activity">Activity</button><button role="tab" class="${pt==="stats"?"on":""}" aria-selected="${pt==="stats"}" data-a="ptab" data-t="stats">Rounds and Stats</button></div>
+    </section>
+    ${pt === "stats" ? statsTab : (posts.length ? posts.map(x => postHTML(x)).join("") : (fr ? ROUNDS.filter(r => r.id === id).map(roundHTML).join("") || `<div class="empty"><p class="small">Rounds and posts you can see appear here.</p></div>` : `<div class="empty"><p class="small">No public posts yet.</p></div>`))}
   </div>`;
 },
 
@@ -1070,7 +1232,7 @@ watch(p){
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="vname" data-a="profile" data-id="${id}">${esc(ctx.name)}</button>${label(id)}</div>
         <button class="vfbtn vf primary ${isF(id)?"on":""}" data-a="vfollow" data-id="${id}">${isF(id)?verbed(id):verb(id)}</button>
         <div class="vcap">${esc(c[1])}</div>
-        <button class="vby" data-a="profile" data-id="${au}">${av(au,22)} <span>${esc(P.name)}</span> · ${esc(P.kind==="contributor"?"Contributor":"Friend")}</button>` : `
+        <button class="vby" data-a="profile" data-id="${au}">${av(au,22)} <span>${esc(P.name)}</span> · ${esc(P.kind==="contributor"?"Creator":"Friend")}</button>` : `
         ${P.why ? `<span class="why" style="align-self:flex-start">${I(ic.star,14,2.2)} ${esc(P.why)}</span>` : ""}
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="vname" data-a="profile" data-id="${au}">${esc(P.name)}</button>${label(au)}${isFriend(au) ? "" : `<button class="vfbtn vf ${isF(au)?"on":""}" data-a="vfollow" data-id="${au}">${isF(au)?"Following":"Follow"}</button>`}</div>
         <div class="vcap">${esc(c[1])}</div>`}
@@ -1120,6 +1282,9 @@ launcher(){
       ${(P.users || ["new","active"]).map(u => { const on = S.phase === n && S.persona === u; return `<button class="scn ${on?"on":""}" data-a="scenario" data-p="${n}" data-u="${u}">
         <span class="scn-ic">${I(u==="new"?ic.plus:u==="starter"?ic.compass:ic.people,22)}</span>
         <span style="flex:1;min-width:0"><span class="h3">${P[u].t}</span>${on?` <span class="label follow">Current</span>`:""}<br><span class="xs">${P[u].d}</span></span>${I(ic.chev,18,2,"var(--muted)")}</button>`; }).join("")}
+      ${n === 1 ? `<div class="xs" style="margin-top:14px;font-weight:500">Community feed · organic posts in the last 7 days</div>
+      <div class="chips" style="padding:8px 0 0;flex-wrap:wrap">${[["auto","Auto"],["0","0"],["3","1–5"],["9","6–15"],["18","16+"]].map(([v,l]) => `<button class="chip ${(S.orgSim||"auto")===v?"on":""}" data-a="orgSim" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="xs" style="margin-top:6px">Auto uses the scenario's real friends and follows. The other options fill the feed with sample friend posts.</div>` : ""}
     </section>`; };
   return `<div class="scroll sub" style="padding-top:calc(var(--top) + 28px)">
     <div style="padding:0 20px 16px"><div class="xs" style="font-weight:500">18Birdies Community</div><div class="h1" style="font-size:28px;line-height:32px;margin-top:4px">Prototype</div><p class="small" style="margin:8px 0 0">Pick a phase and a user to start. Come back here anytime from the Me tab.</p></div>
@@ -1139,7 +1304,7 @@ function contribRows(q){
   let ids = CONTRIB.filter(id => !hidden(id));
   if(q){ const k = q.toLowerCase(); ids = ids.filter(id => (PEOPLE[id].name + " " + PEOPLE[id].spec).toLowerCase().includes(k)); }
   if(!ids.length) return `<div class="empty"><p class="small">No contributors match that search.</p></div>`;
-  return ids.map(id => { const P=PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,48)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label">Contributor</span></span><span class="xs">${esc(P.spec)}<br>${P.followers} followers</span></button>${followBtn(id)}</div>`; }).join("");
+  return ids.map(id => { const P=PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,48)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label creator">Creator</span></span><span class="xs">${esc(P.spec)}<br>${P.followers} followers</span></button>${followBtn(id)}</div>`; }).join("");
 }
 const KMAP = { friends:"friend", contributors:"contributor", topics:"topic" };
 function countFor(k){ const ids = S.following.filter(id => !hidden(id)); return k==="all" ? ids.length : ids.filter(id => PEOPLE[id].kind === KMAP[k]).length; }
@@ -1165,6 +1330,22 @@ function advance(id, dir){
   S.seenHint = true; save();
 }
 function undoSwipe(){ const l = S.lastSwipe; if(!l) return; if(l.dir==="right") setFollow(l.id,false); else S.skipped = S.skipped.filter(x=>x!==l.id); S.pos[l.t||"people"] = l.pos; S.lastSwipe = null; save(); hideToast(); refresh(); }
+
+function setupHome(el){
+  const root = el.querySelector(".scroll");
+  const io = new IntersectionObserver(es => es.forEach(en => { const v = en.target, b = v.closest(".rvid");
+    if(en.isIntersecting && en.intersectionRatio >= .6){ v.muted = true; v.play().catch(()=>{}); b.classList.add("playing"); } else { v.pause(); b.classList.remove("playing"); } }), {root, threshold:[0,.6]});
+  el.querySelectorAll(".rvid video").forEach(v => io.observe(v));
+  const row = el.querySelector(".cfrow"); if(!row) return;
+  const cards = [...row.querySelectorAll(".cf")], dots = [...el.querySelectorAll(".cfdots i")]; let cur = -1, vis = true;
+  const play = () => cards.forEach((c,i) => { const v = c.querySelector("video"); if(!v) return; if(i === cur && vis){ v.muted = !CFSOUND; v.play().catch(()=>{}); } else v.pause(); });
+  const upd = () => { const w = cards[0].offsetWidth + 12; const n = Math.max(0, Math.min(cards.length-1, Math.round(row.scrollLeft / w))); if(n === cur) return; cur = n;
+    cards.forEach((c,i) => c.classList.toggle("on", i === n)); dots.forEach((d,i) => d.classList.toggle("on", i === n)); play(); };
+  row.addEventListener("scroll", () => requestAnimationFrame(upd), {passive:true});
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; play(); }, {root, threshold:.5}).observe(row);
+  cards.forEach(c => { const v = c.querySelector("video"), b = c.querySelector(".cfprog i"); if(v && b) v.addEventListener("timeupdate", () => { if(v.duration) b.style.width = (v.currentTime / v.duration * 100) + "%"; }); });
+  upd();
+}
 function setupWatch(el, p){
   const feed = el.querySelector("#vfeed"); if(!feed) return;
   const slides = [...feed.querySelectorAll(".vs:not(.vend)")];
@@ -1235,7 +1416,7 @@ const A = {
   unfollow: (d) => { setFollow(d.id,false); refresh(); toast(offMsg(d.id), "Undo", () => { setFollow(d.id,true); refresh(); }); },
   ftoggle: (d) => { const on = !isF(d.id); setFollow(d.id,on); refresh(); toast(on ? onMsg(d.id) : offMsg(d.id), "Undo", () => { setFollow(d.id,!on); refresh(); }); },
   dtype: (d) => { S.dtype = d.t; save(); refresh(); },
-  scenario: (d) => { const ph = +d.p, u = d.u; S = DEFAULT(); S.phase = ph; S.persona = u;
+  scenario: (d) => { const ph = +d.p, u = d.u, og = S.orgSim; S = DEFAULT(); S.phase = ph; S.persona = u; S.orgSim = og || "auto";
     if(SCEN[ph][u].ids){ S.following.push(...SCEN[ph][u].ids); S.onboarded = true; S.seenHint = true; }
     save(); closeSheet(true); hideToast(); goTab("community"); },
   feedFilter: (d) => { S.feedFilter = d.f; save(); refresh(); },
@@ -1254,6 +1435,8 @@ const A = {
       ${c ? `<button class="srow" data-a="notInterested" data-id="${d.id}">${I(ic.eyeoff,22)}<span><span class="t">Not interested</span><br><span class="d">We won't suggest them for 90 days.</span></span></button>` : ""}
       ${isF(d.id) && !isFriend(d.id) ? `<button class="srow" data-a="unfollowSheet" data-id="${d.id}">${I(ic.unf,22)}<span><span class="t">Unfollow</span><br><span class="d">Stop seeing their posts in Community</span></span></button>` : ""}
       ${!isFriend(d.id) && P.kind!=="topic" ? `<button class="srow" data-a="addFriend" data-id="${d.id}">${I(ic.addp,22)}<span><span class="t">Add friend</span><br><span class="d">Send a friend request</span></span></button>` : ""}
+      <button class="srow" data-a="toast" data-msg="Opens the iOS share sheet">${I(ic.share,22)}<span><span class="t">Share profile</span></span></button>
+      ${P.kind!=="topic" ? `<button class="srow" data-a="toast" data-msg="Compare stats opens the existing stats comparison">${I(ic.trophy,22)}<span><span class="t">Compare stats</span><br><span class="d">See your stats side by side</span></span></button>` : ""}
       <button class="srow danger" data-a="startReport" data-id="${d.id}">${I(ic.flag,22,1.8,"var(--red)")}<span><span class="t">Report</span></span></button>
       <button class="srow danger" data-a="block" data-id="${d.id}">${I(ic.block,22,1.8,"var(--red)")}<span><span class="t">Block ${esc(P.name)}</span><br><span class="d">Neither of you can see or contact the other.</span></span></button>`); },
   unfollowSheet: (d) => { closeSheet(); A.unfollow(d); },
@@ -1275,6 +1458,17 @@ const A = {
   cardInfo: () => { const c = app.querySelector(".card.top"); if(c) push("profile",{id:c.dataset.id}); },
   restartDeck: () => { S.pos[S.dtype||"people"] = 0; S.skipped = []; save(); refresh(); },
   hideModule: () => { S.moduleHidden = true; save(); refresh(); toast("Hidden. You'll still find contributors in Discover.", "Undo", () => { S.moduleHidden=false; save(); refresh(); }); },
+  recFollow: (d) => { KEEP.add(d.id); setFollow(d.id,true); toast(onMsg(d.id), "Undo", () => { setFollow(d.id,false); refresh(); }); refresh(); },
+  dismissBanner: () => { S.bannerHidden = true; save(); refresh(); },
+  dismissFF: () => { S.ffHidden = true; save(); refresh(); toast("Hidden. Find friends stays in the Friends page.", "Undo", () => { S.ffHidden = false; save(); refresh(); }); },
+  hideCF: () => { S.cfHidden = true; save(); refresh(); toast("Hidden. You'll still find creators in Discover.", "Undo", () => { S.cfHidden = false; save(); refresh(); }); },
+  cfsound: () => { CFSOUND = !CFSOUND; app.querySelectorAll(".cf.on video").forEach(v => { v.muted = !CFSOUND; }); app.querySelectorAll('[data-a="cfsound"]').forEach(b => { b.innerHTML = I(CFSOUND?ic.vol:ic.volx,18,2); b.setAttribute("aria-label", CFSOUND?"Mute":"Unmute"); }); },
+  openPost: (d) => toast("Opens the post detail"),
+  whySee: (d) => { const P = PEOPLE[d.id]; sheet(`<div style="padding:4px 24px 16px"><div class="row">${av(d.id,44)}<div><div class="h2">Why you're seeing ${esc(P.name)}</div><div class="xs">Suggested for you</div></div></div>
+      <ul class="small" style="color:var(--ink);margin:14px 0 0;padding-left:18px;line-height:1.5"><li>${esc(P.name)} is a creator approved by 18Birdies.</li><li>This post is popular with golfers this week.</li><li>You don't follow ${esc(P.name.split(" ")[0])} yet. Suggestions slow down as your friends and follows post more.</li></ul></div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 20px"><button class="btn big ghost" data-a="notInterested" data-id="${d.id}">Not interested</button><button class="btn big" style="background:var(--ground)" data-a="closeSheet">Done</button></div>`); },
+  orgSim: (d) => { S.orgSim = d.v; save(); refresh(); },
+  ptab: (d) => { const t = stack[stack.length-1]; t.params.ptab = d.t; refresh(); },
   dismissEvents: () => { S.eventsHint = false; save(); refresh(); },
   openDiscover: () => { if(!PH2() && !nonFriend().some(id => PEOPLE[id].kind === "contributor") && remainingDeck().length) push("discover", {t:"people"}); else push("interests"); },
   v15: (d) => { S.v15 = d.v; save(); refresh(); },

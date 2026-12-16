@@ -500,7 +500,7 @@ img{display:block;max-width:100%}
     <ul>
       <li>Friends and Discover are the two entry points at the top of Community.</li>
       <li>New-user Community: banner, Find friends, the content-first “Worth watching” row, then posts. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
-      <li>Only the focused card in the row plays, muted. Recommended posts are 4:5 videos with Follow, Not interested and Why am I seeing this?</li>
+      <li>Only the focused card in the row plays, muted. Recommended posts are 4:5 videos with Follow. Not interested and Why am I seeing this? show on the first one; the rest have them in •••.</li>
       <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
       <li>Profile ••• has Mute, Not interested, Add friend, Share profile, Compare stats, Report and Block.</li>
@@ -845,7 +845,7 @@ function organicItems(base){
 function recPool(){ const ids = CONTRIB.filter(recOK), out = [];
   for(const k of [1,2,0]) for(const id of ids) if(CLIPS[id][k]) out.push({by:id, i:k, meta:["2h","5h","1d"][k], loc:PEOPLE[id].loc||"", text:CLIPS[id][k][1]});
   return out.slice(0, REC_CAP); }
-function recHTML(p){
+function recHTML(p, first){
   const P = PEOPLE[p.by], c = CLIPS[p.by][p.i], v = VID(c[0]), key = "rec:" + p.by + p.i, liked = S.liked.includes(key);
   const meta = [p.meta, p.loc ? `<b>${esc(p.loc)}</b>` : ""].filter(Boolean).join("  ·  ");
   return `<article class="post rec">
@@ -857,7 +857,7 @@ function recHTML(p){
     <div class="ptext">${esc(p.text)}</div>
     <button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span><span class="vpl">${I(ic.play,26)}</span></button>
     <div class="actions"><button data-a="like" data-k="${key}" class="${liked?"liked":""}">${I(ic.like,18)} ${liked?"Liked":fmtN(c[3])}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} ${c[4]}</button><button data-a="toast" data-msg="Opens the iOS share sheet">${I(ic.share,18)} Share</button></div>
-    <div class="sugctl"><button data-a="notInterested" data-id="${p.by}">${I(ic.eyeoff,16)} Not interested</button><button data-a="whySee" data-id="${p.by}">${I(ic.info,16)} Why am I seeing this?</button></div>
+    ${first ? `<div class="sugctl"><button data-a="notInterested" data-id="${p.by}">${I(ic.eyeoff,16)} Not interested</button><button data-a="whySee" data-id="${p.by}">${I(ic.info,16)} Why am I seeing this?</button></div>` : ""}
   </article>`;
 }
 let CFSOUND = false;
@@ -893,7 +893,7 @@ const exploreHTML = () => { const left = remainingDeck();
   </div></section>`; };
 function newUserFeed(base){
   const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
-  const takeR = () => { if(ri < R.length) out.push(recHTML(R[ri++])); };
+  const takeR = () => { if(ri < R.length){ out.push(recHTML(R[ri], ri === 0)); ri++; } };
   if(N === 0){ while(ri < R.length) takeR(); }
   else if(N <= 5){ org.forEach(o => { out.push(o.html); takeR(); takeR(); }); while(ri < R.length) takeR(); }
   else if(N <= 15){ org.forEach((o,j) => { out.push(o.html); if((j+1) % 3 === 0) takeR(); }); while(ri < R.length) takeR(); }
@@ -1433,6 +1433,7 @@ const A = {
   menu: (d) => { const P = PEOPLE[d.id], c = P.kind==="contributor"; sheet(`
       <button class="srow" data-a="mute" data-id="${d.id}">${I(ic.mute,22)}<span><span class="t">${S.muted.includes(d.id)?"Unmute":"Mute"} ${esc(P.name)}</span><br><span class="d">Stop seeing their posts. They won't know.</span></span></button>
       ${c ? `<button class="srow" data-a="notInterested" data-id="${d.id}">${I(ic.eyeoff,22)}<span><span class="t">Not interested</span><br><span class="d">We won't suggest them for 90 days.</span></span></button>` : ""}
+      ${c && !isF(d.id) ? `<button class="srow" data-a="whySee" data-id="${d.id}">${I(ic.info,22)}<span><span class="t">Why am I seeing this?</span><br><span class="d">How suggestions are picked</span></span></button>` : ""}
       ${isF(d.id) && !isFriend(d.id) ? `<button class="srow" data-a="unfollowSheet" data-id="${d.id}">${I(ic.unf,22)}<span><span class="t">Unfollow</span><br><span class="d">Stop seeing their posts in Community</span></span></button>` : ""}
       ${!isFriend(d.id) && P.kind!=="topic" ? `<button class="srow" data-a="addFriend" data-id="${d.id}">${I(ic.addp,22)}<span><span class="t">Add friend</span><br><span class="d">Send a friend request</span></span></button>` : ""}
       <button class="srow" data-a="toast" data-msg="Opens the iOS share sheet">${I(ic.share,22)}<span><span class="t">Share profile</span></span></button>

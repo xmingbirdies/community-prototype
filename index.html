@@ -473,6 +473,12 @@ img{display:block;max-width:100%}
 .xin .fan{position:absolute;right:4px;top:30px;transform:scale(1.05)}
 .xin .sh-btn{height:40px;font-size:14px;margin-top:4px}
 .feedend{text-align:center;padding:12px 20px 24px}
+.vnudge{position:absolute;left:12px;right:12px;top:calc(var(--top) + 64px);z-index:6;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:rgba(10,20,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;animation:nin .3s ease-out}
+.vnudge[hidden]{display:none}
+@keyframes nin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.vnt{flex:1;min-width:0;display:flex;flex-direction:column}.vnt b{font-weight:500;font-size:15px}.vnt span{font-size:12px;color:#C9D6CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vnf{height:34px;padding:0 16px;border-radius:17px;background:var(--lime);color:var(--green);font-weight:500;font-size:14px}
+.vnx{width:28px;height:28px;display:grid;place-items:center;color:#C9D6CE}
 /* profile (Figma 542:17149) */
 .ph2{display:flex;gap:16px;align-items:center;padding:8px 20px 0}
 .ph2 .nm{display:flex;align-items:center;gap:8px;font-size:22px;line-height:26px;font-weight:500;flex-wrap:wrap}
@@ -500,6 +506,7 @@ img{display:block;max-width:100%}
     <ul>
       <li>Friends and Discover are the two entry points at the top of Community.</li>
       <li>New-user Community: banner, Find friends, the content-first “Worth watching” row, then posts. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
+      <li>Discover style toggle on the start screen: Swipe deck, or Immersive video feed (content first, Follow prompt after a second video from the same creator).</li>
       <li>Only the focused card in the row plays, muted. Recommended posts are 4:5 videos with Follow. Not interested and Why am I seeing this? show on the first one; the rest have them in •••.</li>
       <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
@@ -634,7 +641,7 @@ const DEFAULT = () => ({
   following: ["mikey","angel","dave","sofia","joey"],
   phase: 0, persona: "", onboarded: false, onbStep: 1, onbTopics: [], feedFilter: "all", justOnboarded: false,
   muted: [], blocked: [], notInterested: [], skipped: [],
-  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list", v15: "a", orgSim: "auto", bannerHidden: false, ffHidden: false, cfHidden: false
+  liked: [], pos: {people:0, topics:0}, dtype: "people", seenHint: false, eventsHint: true, moduleHidden: false, view: "list", v15: "a", orgSim: "auto", dmode: "deck", bannerHidden: false, ffHidden: false, cfHidden: false
 });
 let S = load();
 if(!S.pos || typeof S.pos !== "object") S.pos = {people: S.deckPos || 0, topics: 0};
@@ -786,7 +793,7 @@ const swipeHero = (title, sub, extra="") => { const left = remainingDeck();
         <div class="sh-title">${title}</div>
         <div class="sh-sub">${left.length ? sub : "You've seen everyone for now. The full list is always here."}</div>${extra}
         ${left.length ? `<div class="sh-bars">${left.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>
-        <button class="btn sh-btn" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button>` : ""}
+        <button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : ""}
         <button class="sh-link" data-a="go" data-to="all">See all contributors ${I(ic.chev,14,2)}</button>
       </div>
       <div class="bigfan" aria-hidden="true">
@@ -825,6 +832,14 @@ const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.not
    0 → recommended only · 1–5 → 2 after each organic · 6–15 → 1 after every 3 organic · 16+ → standard module only.
    Under 16, recommendations continue after the last organic post until 20 per session, then Explore more. */
 const REC_CAP = 20;
+/* Discover style for Phase 1 discussion: "deck" (swipe to follow) or "immersive" (content-first vertical video feed). */
+const IMM = () => !PH2() && S.dmode === "immersive";
+const startLbl = () => IMM() ? `${I(ic.play,18,2)} Watch now` : `${I(ic.swipe,18,2)} Start swiping`;
+function discSlides(){
+  const ids = CONTRIB.filter(id => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id) && (!isF(id) || KEEP.has(id)));
+  const order = []; ids.forEach((id,i) => { order.push([id,0]); if(i > 0) order.push([ids[i-1],1]); }); if(ids.length) order.push([ids[ids.length-1],1]); ids.forEach(id => order.push([id,2]));
+  return order.filter(([id,k]) => CLIPS[id] && CLIPS[id][k]).map(([id,k]) => ({id, k, c:CLIPS[id][k]}));
+}
 const KEEP = new Set();   // creators followed from a recommendation this session stay in place, showing Following
 const FRIEND_POSTS = [
   {by:"angel", img:"i2", text:"Windy one today. Bogey free on the back nine though.", loc:"Half Moon Bay"},
@@ -889,7 +904,7 @@ const findFriendsHTML = () => S.ffHidden ? "" : `<section class="ffc"><span clas
 const exploreHTML = () => { const left = remainingDeck();
   return `<section class="xcard"><div class="xin">${fan()}
     <div class="xt">Discover contributors</div><div class="xs2">Coaches and golfers approved by 18Birdies.</div>
-    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in Discover</button>`}
+    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in Discover</button>`}
   </div></section>`; };
 function newUserFeed(base){
   const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
@@ -924,7 +939,7 @@ home(){
     <div class="actions"><button data-a="like" data-k="mikeyround" class="${S.liked.includes("mikeyround")?"liked":""}">${I(ic.like,18)} ${S.liked.includes("mikeyround")?"Liked":"Like"}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} Comment</button><button data-a="toast" data-msg="Messages aren't part of this prototype">${I(ic.msg,18)} Message</button></div></article>`;
   const module = showModule ? `<section class="blk pad" aria-label="Discover contributors">
       <div class="between"><div><div class="h2">Discover contributors</div><div class="xs">Coaches and golfers approved by 18Birdies</div></div><button aria-label="Hide" data-a="hideModule">${I(ic.x,20)}</button></div>
-      <div class="row" style="margin-top:12px;gap:16px">${fan()}<div style="display:flex;flex-direction:column;gap:10px"><div class="small" style="color:var(--ink)">${remainingDeck().length} to swipe through. Right to follow, left to skip.</div><button class="btn primary" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button></div></div></section>` : "";
+      <div class="row" style="margin-top:12px;gap:16px">${fan()}<div style="display:flex;flex-direction:column;gap:10px"><div class="small" style="color:var(--ink)">${IMM() ? `Watch the latest from ${plural(remainingDeck().length,"creator")}. Follow anyone you like.` : `${remainingDeck().length} to swipe through. Right to follow, left to skip.`}</div><button class="btn primary" data-a="discover" data-t="people">${startLbl()}</button></div></div></section>` : "";
   const angel = postHTML({ by:"angel", meta:"1d", loc:"Half Moon Bay", img:"i2", text:"Windy one today. Bogey free on the back nine though.", likes:9, comments:2 });
   const fl = followPosts.map(p => postHTML(p, `<span class="label follow">Following</span>`)).join("");
   const tp = topicPosts.map(x => postHTML(x.post, `${label(x.t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[x.t].name) + "<")}`)).join("");
@@ -1002,7 +1017,7 @@ interests(){
         <div class="sh-title">Find people worth following</div>
         <div class="sh-sub">${left.length ? `${plural(left.length,"contributor")} picked for you. Swipe right to follow, left to skip.` : "You've seen everyone for now. The full list is always here."}</div>
         ${left.length ? `<div class="sh-bars">${left.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>
-        <button class="btn sh-btn" data-a="discover" data-t="people">${I(ic.swipe,18,2)} Start swiping</button>` : ""}
+        <button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : ""}
         <button class="sh-link" data-a="go" data-to="all">See all contributors ${I(ic.chev,14,2)}</button>
       </div>
       <div class="bigfan" aria-hidden="true">
@@ -1200,10 +1215,14 @@ discover(p){
 },
 
 watch(p){
+  const disc = !!p.disc; let slides = [];
+  if(disc) slides = discSlides();
+  else {
   const kind = PEOPLE[p.id].kind, t = p.t || (kind === "contributor" ? "people" : (S.dtype !== "people" && DECKS[S.dtype].includes(p.id) ? S.dtype : null));
   const ids = (t ? [p.id, ...remainingDeck(t).filter(x => x !== p.id)] : [p.id]).filter(id => !hidden(id));
-  let slides = []; ids.forEach(id => CLIPS[id].forEach((c,k) => slides.push({id,k,c})));
-  if(!PH2()){   /* PRD 7: selected video first, then friends, followed accounts, recommended contributors. No repeats. */
+  ids.forEach(id => CLIPS[id].forEach((c,k) => slides.push({id,k,c})));
+  }
+  if(!PH2() && !disc){   /* PRD 7: selected video first, then friends, followed accounts, recommended contributors. No repeats. */
     slides = []; const used = new Set();
     const add = (id,k) => { const key = id+":"+k; if(used.has(key) || hidden(id) || S.muted.includes(id) || !CLIPS[id] || !CLIPS[id][k]) return; used.add(key); slides.push({id,k,c:CLIPS[id][k]}); };
     const all = (id) => CLIPS[id] && CLIPS[id].forEach((_,k) => add(id,k));
@@ -1212,8 +1231,11 @@ watch(p){
     S.following.filter(id => PEOPLE[id].kind === "contributor").forEach(all);
     CONTRIB.filter(id => !isF(id) && !S.notInterested.includes(id)).forEach(all);
   }
+  const seenN = {};
   const slide = ({id,k,c}, n) => { const ctx = PEOPLE[id], au = c[5] || id, P = PEOPLE[au], v = VID(c[0]), key = `v:${id}:${k}`, liked = S.liked.includes(key);
-    return `<section class="vs" data-id="${id}" data-k="${k}" data-n="${n}">
+    seenN[au] = (seenN[au]||0) + 1;
+    const nudge = disc && seenN[au] === 2 && !isFriend(au) ? `<div class="vnudge" data-id="${au}" hidden>${av(au,36)}<div class="vnt"><b>Follow ${esc(P.name.split(" ")[0])} for more</b><span>${esc((P.spec||"").split(" · ")[0])}</span></div><button class="vnf" data-a="nudgeFollow" data-id="${au}">Follow</button><button class="vnx" data-a="nudgeX" aria-label="Dismiss">${I(ic.x,16,2.2)}</button></div>` : "";
+    return `<section class="vs" data-id="${id}" data-k="${k}" data-n="${n}">${nudge}
       <video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="${n<3?"auto":"metadata"}"></video>
       <div class="vshade"></div>
       <div class="vplay" aria-hidden="true">${I(ic.play,64)}</div>
@@ -1240,9 +1262,10 @@ watch(p){
       </div>
       <div class="vprog"><i></i></div>
     </section>`; };
-  const end = `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You're all caught up</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">No more videos right now.</p><button class="btn primary" data-a="back">Close</button></div></section>`;
+  const endDisc = `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You've seen the latest from every creator</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">New videos show up here as creators post.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn" style="background:#fff;color:var(--ink)" data-a="go" data-to="all">See all creators</button><button class="btn" style="background:var(--lime);color:var(--green)" data-a="back">Close</button></div></div></section>`;
+  const end = disc ? endDisc : `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You're all caught up</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">No more videos right now.</p><button class="btn primary" data-a="back">Close</button></div></section>`;
   return `<div class="vfeed" id="vfeed">${slides.map(slide).join("")}${PH2()?"":end}</div>
-    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">Videos</span><button class="vglass" data-a="sound" aria-label="${SOUND?"Mute":"Unmute"}">${I(SOUND?ic.vol:ic.volx,22,2)}</button></div>`;
+    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">${disc ? "Discover" : "Videos"}</span><button class="vglass" data-a="sound" aria-label="${SOUND?"Mute":"Unmute"}">${I(SOUND?ic.vol:ic.volx,22,2)}</button></div>`;
 },
 
 report(p){
@@ -1284,7 +1307,10 @@ launcher(){
         <span style="flex:1;min-width:0"><span class="h3">${P[u].t}</span>${on?` <span class="label follow">Current</span>`:""}<br><span class="xs">${P[u].d}</span></span>${I(ic.chev,18,2,"var(--muted)")}</button>`; }).join("")}
       ${n === 1 ? `<div class="xs" style="margin-top:14px;font-weight:500">Community feed · organic posts in the last 7 days</div>
       <div class="chips" style="padding:8px 0 0;flex-wrap:wrap">${[["auto","Auto"],["0","0"],["3","1–5"],["9","6–15"],["18","16+"]].map(([v,l]) => `<button class="chip ${(S.orgSim||"auto")===v?"on":""}" data-a="orgSim" data-v="${v}">${l}</button>`).join("")}</div>
-      <div class="xs" style="margin-top:6px">Auto uses the scenario's real friends and follows. The other options fill the feed with sample friend posts.</div>` : ""}
+      <div class="xs" style="margin-top:6px">Auto uses the scenario's real friends and follows. The other options fill the feed with sample friend posts.</div>
+      <div class="xs" style="margin-top:14px;font-weight:500">Discover style · for discussion</div>
+      <div class="chips" style="padding:8px 0 0;flex-wrap:wrap">${[["deck","Swipe deck"],["immersive","Immersive video feed"]].map(([v,l]) => `<button class="chip ${(S.dmode||"deck")===v?"on":""}" data-a="dmode" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="xs" style="margin-top:6px">Immersive: Start swiping becomes Watch now and opens a vertical feed of creators you don't follow. After a second video from the same creator, a Follow prompt appears.</div>` : ""}
     </section>`; };
   return `<div class="scroll sub" style="padding-top:calc(var(--top) + 28px)">
     <div style="padding:0 20px 16px"><div class="xs" style="font-weight:500">18Birdies Community</div><div class="h1" style="font-size:28px;line-height:32px;margin-top:4px">Prototype</div><p class="small" style="margin:8px 0 0">Pick a phase and a user to start. Come back here anytime from the Me tab.</p></div>
@@ -1354,7 +1380,8 @@ function setupWatch(el, p){
   requestAnimationFrame(() => { feed.scrollTop = start * feed.clientHeight; });
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     const v = en.target.querySelector("video");
-    if(en.isIntersecting){ p.cur = +en.target.dataset.n; en.target.classList.remove("paused"); v.play().catch(() => {}); }
+    if(en.isIntersecting){ p.cur = +en.target.dataset.n; en.target.classList.remove("paused"); v.play().catch(() => {});
+      const nu = en.target.querySelector(".vnudge"); if(nu && !isF(nu.dataset.id) && !S.nudged?.includes(nu.dataset.id)) setTimeout(() => { if(p.cur === +en.target.dataset.n && !isF(nu.dataset.id)) nu.hidden = false; }, 2500); }
     else { v.pause(); }
   }), { root: feed, threshold: 0.6 });
   slides.forEach(s => {
@@ -1365,6 +1392,7 @@ function setupWatch(el, p){
   });
 }
 function updV(id){
+  app.querySelectorAll(`.vnudge[data-id="${id}"]`).forEach(n => { if(isF(id)) n.hidden = true; });
   app.querySelectorAll(`.vf[data-id="${id}"]`).forEach(b => {
     if(b.classList.contains("vplus")) b.hidden = isF(id);
     else { b.classList.toggle("on", isF(id)); b.textContent = isF(id) ? verbed(id) : verb(id); }
@@ -1409,14 +1437,17 @@ const A = {
   tab: (d) => goTab(d.t),
   go: (d) => push(d.to),
   profile: (d) => { closeSheet(); push("profile",{id:d.id}); },
-  discover: (d) => push("discover", {t: d && d.t ? d.t : null}),
+  discover: (d) => { const t = d && d.t ? d.t : null; if(IMM() && (t === "people" || !t)) push("watch", {disc:true}); else push("discover", {t}); },
+  nudgeFollow: (d) => { KEEP.add(d.id); setFollow(d.id, true); updV(d.id); toast(onMsg(d.id), "Undo", () => { setFollow(d.id,false); updV(d.id); }); },
+  nudgeX: (d) => { app.querySelectorAll(`.vnudge[data-id="${d.id}"]`).forEach(n => n.hidden = true); S.nudged = [...(S.nudged||[]), d.id]; save(); },
+  dmode: (d) => { S.dmode = d.v; save(); refresh(); },
   toast: (d) => toast(d.msg),
   like: (d) => { S.liked = S.liked.includes(d.k) ? S.liked.filter(x=>x!==d.k) : [...S.liked, d.k]; save(); refresh(); },
   follow: (d) => { setFollow(d.id,true); toast(onMsg(d.id)); refresh(); },
   unfollow: (d) => { setFollow(d.id,false); refresh(); toast(offMsg(d.id), "Undo", () => { setFollow(d.id,true); refresh(); }); },
   ftoggle: (d) => { const on = !isF(d.id); setFollow(d.id,on); refresh(); toast(on ? onMsg(d.id) : offMsg(d.id), "Undo", () => { setFollow(d.id,!on); refresh(); }); },
   dtype: (d) => { S.dtype = d.t; save(); refresh(); },
-  scenario: (d) => { const ph = +d.p, u = d.u, og = S.orgSim; S = DEFAULT(); S.phase = ph; S.persona = u; S.orgSim = og || "auto";
+  scenario: (d) => { const ph = +d.p, u = d.u, og = S.orgSim, dm = S.dmode; S = DEFAULT(); S.phase = ph; S.persona = u; S.orgSim = og || "auto"; S.dmode = dm || "deck";
     if(SCEN[ph][u].ids){ S.following.push(...SCEN[ph][u].ids); S.onboarded = true; S.seenHint = true; }
     save(); closeSheet(true); hideToast(); goTab("community"); },
   feedFilter: (d) => { S.feedFilter = d.f; save(); refresh(); },
@@ -1452,7 +1483,7 @@ const A = {
   swipe: (d) => { const c = app.querySelector(".card.top"); if(c) fling(c, d.dir); },
   undoSwipe: () => undoSwipe(),
   watch: (d) => push("watch",{id:d.id, i:+d.i||0}),
-  vfollow: (d) => { const on = !isF(d.id); setFollow(d.id, on); updV(d.id);
+  vfollow: (d) => { const on = !isF(d.id); if(on) KEEP.add(d.id); setFollow(d.id, on); updV(d.id);
     toast(on ? onMsg(d.id) : offMsg(d.id), "Undo", () => { setFollow(d.id, !on); updV(d.id); }); },
   vlike: (d) => { const on = !S.liked.includes(d.k); S.liked = on ? [...S.liked, d.k] : S.liked.filter(x => x !== d.k); save();
     app.querySelectorAll(`[data-a="vlike"][data-k="${d.k}"]`).forEach(b => { b.classList.toggle("on", on); b.querySelector("span").textContent = fmtN(+b.dataset.base + (on?1:0)); }); },

@@ -304,7 +304,7 @@ img{display:block;max-width:100%}
 .vglass{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .vrail{position:absolute;right:10px;bottom:calc(var(--bottom) + 120px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px}
 .vrail>button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:500;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
-.vrail>button.on svg path{fill:#FF4D5E;stroke:#FF4D5E}
+.vrail>button.on svg path{fill:var(--blue);stroke:var(--blue)}
 .vava{position:relative;margin-bottom:6px}
 .vava .av{border:2px solid #fff}
 .vplus{position:absolute;left:50%;bottom:-9px;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}
@@ -1294,7 +1294,7 @@ watch(p){
         ${isEnt(id)
           ? `<div class="vava topic"><button data-a="profile" data-id="${id}" aria-label="Open ${esc(ctx.name)}">${av(id,46)}</button><button class="vplus vf" data-a="vfollow" data-id="${id}" aria-label="Follow topic ${esc(ctx.name)}" ${isF(id)?"hidden":""}>${I(ic.plus,14,3)}</button></div>`
           : `<div class="vava"><button data-a="profile" data-id="${au}" aria-label="Open ${esc(P.name)}">${av(au,46)}</button><button class="vplus vf" data-a="vfollow" data-id="${au}" aria-label="Follow ${esc(P.name)}" ${isF(au)?"hidden":""}>${I(ic.plus,14,3)}</button></div>`}
-        <button data-a="vlike" data-k="${key}" data-base="${c[3]}" class="${liked?"on":""}" aria-label="Like">${I(ic.heart,32,2)}<span>${fmtN(c[3]+(liked?1:0))}</span></button>
+        <button data-a="vlike" data-k="${key}" data-base="${c[3]}" class="${liked?"on":""}" aria-label="Like">${I(ic.like,30,2)}<span>${fmtN(c[3]+(liked?1:0))}</span></button>
         <button data-a="toast" data-msg="Comments open the existing post detail" aria-label="Comments">${I(ic.comment,30,2)}<span>${c[4]}</span></button>
         <button data-a="toast" data-msg="Share sheet isn't part of this prototype" aria-label="Share">${I(ic.share,30,2)}<span>Share</span></button>
         <button data-a="menu" data-id="${au}" aria-label="More: mute, report, block">${I(ic.more,30,2)}<span>More</span></button>

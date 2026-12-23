@@ -479,6 +479,25 @@ img{display:block;max-width:100%}
 .vnt{flex:1;min-width:0;display:flex;flex-direction:column}.vnt b{font-weight:500;font-size:15px}.vnt span{font-size:12px;color:#C9D6CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vnf{height:34px;padding:0 16px;border-radius:17px;background:var(--lime);color:var(--green);font-weight:500;font-size:14px}
 .vnx{width:28px;height:28px;display:grid;place-items:center;color:#C9D6CE}
+.ver{flex:none;vertical-align:middle;margin:0 2px 0 4px}
+.pname{flex-wrap:nowrap!important;min-width:0}.pname>button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pname .label{flex:none}
+.pname .ver,.vname+.ver{margin-left:4px}
+.hrow{background:var(--surface);margin-bottom:8px;padding:16px 0}
+.hrr{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.hrr::-webkit-scrollbar{display:none}
+.ht{flex:0 0 156px;height:280px;border-radius:16px;position:relative;overflow:hidden;background:#111}
+.htm{position:absolute;inset:0;display:block;width:100%;height:100%;background:#111 center/cover;padding:0;text-align:left}
+.htm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.htg{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:1}
+.htn{position:absolute;left:10px;right:10px;bottom:84px;z-index:2;display:flex;align-items:center;gap:6px;color:#fff;font-size:14px}.htn b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htn .av{border:1.5px solid #fff}
+.htc{position:absolute;left:10px;right:10px;bottom:46px;z-index:2;color:#fff;font-size:12px;line-height:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.htf{position:absolute;left:10px;right:10px;bottom:10px;height:30px;border-radius:15px;background:#fff;color:var(--ink);font-weight:500;font-size:14px;z-index:3}
+.htf.on{background:rgba(255,255,255,.2);color:#fff}
+.topc{background:var(--surface);margin-bottom:8px;padding:16px 0 8px}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 20px}
+.trk{width:14px;font-family:var(--f-num);color:var(--muted);font-size:15px}
+.tinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px}
+.tinfo .pname{display:flex;align-items:center;gap:2px;font-weight:500;font-size:16px}
+.fing{height:32px;padding:0 6px;font-size:14px;color:var(--muted)}
 /* profile (Figma 542:17149) */
 .ph2{display:flex;gap:16px;align-items:center;padding:8px 20px 0}
 .ph2 .nm{display:flex;align-items:center;gap:8px;font-size:22px;line-height:26px;font-weight:500;flex-wrap:wrap}
@@ -505,9 +524,9 @@ img{display:block;max-width:100%}
     <p>Pick a phase and a user on the start screen. Everything is clickable; the data is made up. Come back to the start screen from the Me tab or the button below.</p>
     <ul>
       <li>Friends and Discover are the two entry points at the top of Community.</li>
-      <li>New-user Community: banner, Find friends, the content-first “Worth watching” row, then posts. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
+      <li>New-user Community follows the Figma Discover delivery modules: banner, Find friends, 1 Horizontal row (From contributors), posts with 3 Content cards (video, image or text), and 2 Recommend a creator (Top contributors) at the end. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
       <li>Discover style toggle on the start screen: Swipe deck, or Immersive video feed (content first, Follow prompt after a second video from the same creator).</li>
-      <li>Only the focused card in the row plays, muted. Recommended posts are 4:5 videos with Follow. Not interested and Why am I seeing this? show on the first one; the rest have them in •••.</li>
+      <li>Content cards: Follow when you don't follow the creator, Following after you tap it, no button if you already follow. Not interested and Why am I seeing this? are in •••.</li>
       <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
       <li>Profile ••• has Mute, Not interested, Add friend, Share profile, Compare stats, Report and Block.</li>
@@ -708,7 +727,8 @@ const plural = (n,w) => `${n} ${w}${n===1?"":"s"}`;
 for(const k of ["bell","chat","addp","back","more","people","compass","chev","x","check","info","star","like","comment","msg","share","search","mute","block","flag","eyeoff","link","unf","swipe","trophy","cal","plus","heart"]) ic[k] = "ds:" + k;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const av = (id, s=40) => `<img class="av" src="${IMG[PEOPLE[id].av]}" width="${s}" height="${s}" alt="">`;
-const label = (id) => ({contributor:`<span class="label creator">Creator</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">Local topic</span>` : `<span class="label topic">Learn</span>`)})[PEOPLE[id].kind] || "";
+const VER = `<svg class="ver" viewBox="0 0 24 24" width="16" height="16" aria-label="Verified" role="img"><path fill="#1E88F5" d="M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68L23 12z"/><path fill="#fff" d="M10.1 16.6l-3.9-3.9 1.4-1.4 2.5 2.5 6.3-6.3 1.4 1.4z"/></svg>`;
+const label = (id) => ({contributor:`${VER}<span class="label creator">Creator</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">Local topic</span>` : `<span class="label topic">Learn</span>`)})[PEOPLE[id].kind] || "";
 
 /* ---------- navigation ---------- */
 const app = document.getElementById("app");
@@ -826,6 +846,34 @@ const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.not
         <span class="rv">${I(ic.play,10)} ${c[2]}</span><span class="rg"></span>
         <span class="rn">${av(id,22)}<span>${esc(PEOPLE[id].name.split(" ")[0])}</span></span></button>`; }).join("")}</div></section>`; };
 
+
+/* ---------- Discover delivery modules (Figma: Discover delivery modules · Phase 1) ----------
+   1 Horizontal row (top of Community) · 2 Recommend a creator (end of feed, top of Discover) · 3 Content card (recommended posts). */
+const recOK2 = (id) => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id);
+function hrowHTML(){
+  if(S.cfHidden) return "";
+  const ids = CONTRIB.filter(id => recOK2(id) && (!isF(id) || KEEP.has(id))).slice(0, 10); if(!ids.length) return "";
+  return `<section class="hrow" aria-label="From contributors">
+    <div class="cfh"><div><div class="h3">From contributors</div><div class="xs">Coaches and golfers approved by 18Birdies</div></div><button aria-label="Hide" data-a="hideCF">${I(ic.x,20)}</button></div>
+    <div class="hrr">${ids.map((id,n) => { const P = PEOPLE[id], c = CLIPS[id][0], v = VID(c[0]);
+      return `<div class="ht"><button class="htm" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${v.poster})" aria-label="Watch ${esc(P.name)}">
+          ${n<3 ? `<video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video>` : ""}
+          <span class="cfchip">${I(ic.play,11)} ${c[2]}</span><span class="htg"></span>
+          <span class="htn">${av(id,22)}<b>${esc(P.name)}</b></span><span class="htc">${esc(c[1])}</span></button>
+        ${isF(id) ? `<button class="htf on" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="htf" data-a="recFollow" data-id="${id}">Follow</button>`}</div>`; }).join("")}</div>
+    <div class="cff"><button class="link row" style="gap:6px" data-a="openDiscover">${I(ic.info,16,2)} See all</button></div></section>`;
+}
+const fnum = (f) => { const m = String(f).match(/([\d.]+)\s*k/i); return m ? +m[1]*1000 : +f || 0; };
+function topHTML(){
+  const ids = CONTRIB.filter(recOK2).sort((a,b) => fnum(PEOPLE[b].followers) - fnum(PEOPLE[a].followers)).slice(0,3); if(!ids.length) return "";
+  return `<section class="topc" aria-label="Top contributors">
+    <div class="between" style="padding:0 20px 8px"><div><div class="h2">Top contributors</div><div class="xs">Ranked by followers</div></div><button class="link" data-a="go" data-to="all">See all</button></div>
+    ${ids.map((id,i) => { const P = PEOPLE[id]; return `<div class="trow"><span class="trk">${i+1}</span><button data-a="profile" data-id="${id}">${av(id,48)}</button>
+      <button class="tinfo" data-a="profile" data-id="${id}"><span class="pname">${esc(P.name)}${label(id)}</span><span class="xs">${esc(P.spec.split(" · ")[0])}</span><span class="xs">${P.followers} followers</span></button>
+      ${isF(id) ? `<button class="btn ghost small" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="btn primary small" data-a="recFollow" data-id="${id}">Follow</button>`}</div>`; }).join("")}
+  </section>`;
+}
+
 /* ---------- Phase 1 new-user Community layout ----------
    Order: 1 Existing banner · 2 Find friends · 3 Content-first row · 4 Recommended posts · 5 Explore more (2A swipe entry).
    Recommendations adapt to organic posts (friends + followed, last 7 days, counted once):
@@ -859,20 +907,23 @@ function organicItems(base){
 }
 function recPool(){ const ids = CONTRIB.filter(recOK), out = [];
   for(const k of [1,2,0]) for(const id of ids) if(CLIPS[id][k]) out.push({by:id, i:k, meta:["2h","5h","1d"][k], loc:PEOPLE[id].loc||"", text:CLIPS[id][k][1]});
-  return out.slice(0, REC_CAP); }
-function recHTML(p, first){
+  const T = ["video","image","video","text"];   /* Content card types: video + text, image + text, text only */
+  return out.slice(0, REC_CAP).map((p,n) => ({...p, type:T[n % T.length]})); }
+function recHTML(p){
+  /* Content card (Figma: Discover / 3 · Content card). Follow states: not following → Follow; followed this session → Following; already following → no button. */
   const P = PEOPLE[p.by], c = CLIPS[p.by][p.i], v = VID(c[0]), key = "rec:" + p.by + p.i, liked = S.liked.includes(key);
-  const meta = [p.meta, p.loc ? `<b>${esc(p.loc)}</b>` : ""].filter(Boolean).join("  ·  ");
+  const meta = `${esc(P.spec.split(" · ")[0])}  ·  ${p.meta}`;
+  const fb = !isF(p.by) ? `<button class="btn primary small" data-a="recFollow" data-id="${p.by}">Follow</button>` : KEEP.has(p.by) ? `<button class="fing" data-a="unfollow" data-id="${p.by}">Following</button>` : "";
+  let media = "", text = esc(p.text);
+  if(p.type === "video") media = `<button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span><span class="vpl">${I(ic.play,26)}</span></button>`;
+  else if(p.type === "image") media = `<button class="pmedia" data-a="openPost" data-id="${p.by}" aria-label="Open post" style="aspect-ratio:16/10"><img src="${IMG[P.cover]}" alt=""></button>`;
+  else text = esc(P.bio) + "<br><br>" + esc(p.text);
   return `<article class="post rec">
-    <div style="padding:0 20px 10px"><span class="label sug">Suggested for you</span></div>
     <div class="phead"><button data-a="profile" data-id="${p.by}" aria-label="Open ${esc(P.name)}">${av(p.by,40)}</button>
       <div style="flex:1;min-width:0"><div class="pname"><button data-a="profile" data-id="${p.by}">${esc(P.name)}</button>${label(p.by)}</div><div class="pmeta">${meta}</div></div>
-      ${isF(p.by) ? `<button class="btn ghost small" data-a="unfollow" data-id="${p.by}">Following</button>` : `<button class="btn primary small" data-a="recFollow" data-id="${p.by}">Follow</button>`}
-      <button aria-label="More" data-a="menu" data-id="${p.by}" style="width:32px;height:32px;display:grid;place-items:center">${I(ic.more)}</button></div>
-    <div class="ptext">${esc(p.text)}</div>
-    <button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span><span class="vpl">${I(ic.play,26)}</span></button>
+      ${fb}<button aria-label="More" data-a="menu" data-id="${p.by}" style="width:32px;height:32px;display:grid;place-items:center">${I(ic.more)}</button></div>
+    <div class="ptext">${text}</div>${media}
     <div class="actions"><button data-a="like" data-k="${key}" class="${liked?"liked":""}">${I(ic.like,18)} ${liked?"Liked":fmtN(c[3])}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} ${c[4]}</button><button data-a="toast" data-msg="Opens the iOS share sheet">${I(ic.share,18)} Share</button></div>
-    ${first ? `<div class="sugctl"><button data-a="notInterested" data-id="${p.by}">${I(ic.eyeoff,16)} Not interested</button><button data-a="whySee" data-id="${p.by}">${I(ic.info,16)} Why am I seeing this?</button></div>` : ""}
   </article>`;
 }
 let CFSOUND = false;
@@ -908,13 +959,13 @@ const exploreHTML = () => { const left = remainingDeck();
   </div></section>`; };
 function newUserFeed(base){
   const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
-  const takeR = () => { if(ri < R.length){ out.push(recHTML(R[ri], ri === 0)); ri++; } };
+  const takeR = () => { if(ri < R.length){ out.push(recHTML(R[ri])); ri++; } };
   if(N === 0){ while(ri < R.length) takeR(); }
   else if(N <= 5){ org.forEach(o => { out.push(o.html); takeR(); takeR(); }); while(ri < R.length) takeR(); }
   else if(N <= 15){ org.forEach((o,j) => { out.push(o.html); if((j+1) % 3 === 0) takeR(); }); while(ri < R.length) takeR(); }
   else org.forEach(o => out.push(o.html));
   const rule = N === 0 ? "0 organic posts" : N <= 5 ? "1–5 organic posts" : N <= 15 ? "6–15 organic posts" : "16+ organic posts";
-  return out.join("") + (N > 15 ? `<p class="small feedend">You're all caught up on friends and people you follow.</p>` : exploreHTML())
+  return out.join("") + (N > 15 ? `<p class="small feedend">You're all caught up on friends and people you follow.</p>` : topHTML())
     + `<p class="xs feedend">Prototype · ${rule} (${N}) · ${ri} recommended</p>`;
 }
 
@@ -969,7 +1020,7 @@ home(){
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
       <button class="entry" data-a="openDiscover">${I(ic.compass,20)} Discover ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
-    ${bannerHTML()}${findFriendsHTML()}${cfRowHTML()}
+    ${bannerHTML()}${findFriendsHTML()}${hrowHTML()}
     ${body}
   </div>
   ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
@@ -1091,7 +1142,7 @@ hub(){
   }
   return `${subToolbar("Discover", manage)}
   <div class="scroll sub">
-    ${picker}${body}
+    ${topHTML()}${picker}${body}
     <p class="small" style="text-align:center;padding:12px 20px 24px">That's everything for now.</p>
   </div>`;
 },

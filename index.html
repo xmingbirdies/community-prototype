@@ -524,6 +524,21 @@ img{display:block;max-width:100%}
 .ptabs{display:flex;gap:28px;padding:8px 20px 0;border-bottom:1px solid var(--line);background:var(--surface)}
 .ptabs button{height:34px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
 .ptabs button.on{color:var(--ink);font-weight:500;border-color:var(--ink)}
+.gpill{height:44px;padding:0 16px;border-radius:22px;font-size:15px;font-weight:500;display:grid;place-items:center}
+.nhd{font-size:16px;font-weight:500;padding:16px 16px 10px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.ncard{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 10px 12px;text-align:center;background:var(--surface)}
+.ncov{position:absolute;left:0;right:0;top:0;height:52px;background-size:cover;background-position:center}
+.ncard .nav{position:relative;margin-top:14px;border-radius:50%;border:3px solid var(--surface);line-height:0}
+.nnm{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500;margin-top:6px;max-width:100%}
+.nnm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncard .label{margin-top:6px}
+.nsp{font-size:12px;color:var(--muted);margin-top:6px}
+.nfl{font-size:13px;font-weight:500;margin-top:4px}
+.nmu{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:6px;min-height:28px;text-align:left}
+.nfa{display:flex;flex:none}.nfa img{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--surface);object-fit:cover}.nfa img+img{margin-left:-6px}
+.nbtn{margin-top:10px;width:100%;height:34px;border-radius:17px;border:1.5px solid var(--ink);font-size:14px;font-weight:500}
+.nbtn.on{border-color:var(--line);color:var(--muted)}
 .stbox{margin:12px 20px;background:var(--ground);border-radius:14px;padding:16px}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stgrid b{display:block;font-family:var(--f-num);font-size:24px;font-weight:500;margin-top:6px}
@@ -765,7 +780,7 @@ function render(anim){
   if(top.name === "discover") setupDeck(el);
   if(top.name === "watch") setupWatch(el, top.params);
   dev.classList.toggle("dark", top.name === "watch");
-  if(top.name === "all") { const inp = el.querySelector("#cq"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; el.querySelector("#clist").innerHTML = contribRows(top.params.q); }); } }
+  if(top.name === "all") { const inp = el.querySelector("#cq"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; el.querySelector("#clist").innerHTML = netGrid(top.params.q); }); } }
   if(top.name === "following") { const inp = el.querySelector("#q"); if(inp){ inp.value = top.params.q || ""; inp.addEventListener("input", e => { top.params.q = e.target.value; refreshList(el, top.params); }); } }
 }
 const leaveHome = () => { if(S.eventsHint && stack.length && stack[stack.length-1].name === "home"){ S.eventsHint = false; save(); } };
@@ -782,6 +797,7 @@ const homeToolbar = () => `
     <div class="ggroup glass"><button aria-label="Notifications" data-a="toast" data-msg="Notifications aren't part of this prototype">${I(ic.bell,28)}<span class="dot"></span></button><button aria-label="Messages" data-a="toast" data-msg="Messages aren't part of this prototype">${I(ic.chat,28)}</button></div>
     <div class="tright"><button class="gbtn glass" aria-label="Add friends" data-a="toast" data-msg="Add friends isn't part of this prototype">${I(ic.addp,28)}</button><button class="cta" data-a="toast" data-msg="Premium isn't part of this prototype">START<br>FREE TRIAL</button></div>
   </div>`;
+const closeBar = (h) => h.replace(`aria-label="Back" data-a="back">${I(ic.back,28)}`, `aria-label="Close" data-a="back">${I(ic.x,24,2.2)}`);
 const subToolbar = (title, right="", white=false) => `
   <div class="topfade ${white?"white":""}"></div>
   <div class="toolbar">
@@ -826,8 +842,8 @@ const swipeHero = (title, sub, extra="") => { const left = remainingDeck();
       <div class="sh-text">
         <div class="sh-title">${title}</div>
         <div class="sh-sub">${left.length ? sub : "You've seen everyone for now. The full list is always here."}</div>${extra}
-        ${left.length ? `<div class="sh-bars">${left.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>
-        <button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : ""}
+        ${left.length ? `<div class="sh-bars"></div>
+        ` : ""}
         <button class="sh-link" data-a="go" data-to="all">See all contributors ${I(ic.chev,14,2)}</button>
       </div>
       <div class="bigfan" aria-hidden="true">
@@ -961,15 +977,14 @@ function cfRowHTML(){
     <div class="cfrow">${cards}</div>
     <div class="cff"><span class="cfdots">${ids.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</span><button class="link" data-a="openDiscover">See all</button></div></section>`;
 }
-const bannerHTML = () => S.bannerHidden ? "" : `<section class="ban"><div class="bimg" style="background-image:url(${IMG.i1})"></div><button class="bx" aria-label="Dismiss" data-a="dismissBanner">${I(ic.x,16,2.2)}</button>
-  <button class="bt" data-a="toast" data-msg="Existing promo banner. Placement unchanged.">Start a round with your Apple Watch ${I(ic.chev,20,2)}</button></section>`;
+const bannerHTML = () => ""; /* Apple Watch promo removed from Community */
 const findFriendsHTML = () => S.ffHidden ? "" : `<section class="ffc"><span class="ic">${I(ic.people,22,2,"#fff")}</span>
   <div style="flex:1;padding-right:24px"><div class="h3" style="font-size:16px">Who do you play with?</div><div class="small" style="margin-top:4px">Enable contacts to quickly find your friends who are already using 18Birdies</div></div>
   <button class="btn" data-a="toast" data-msg="Contacts access isn't part of this prototype">Share</button><button class="bx" aria-label="Dismiss" data-a="dismissFF">${I(ic.x,16,2)}</button></section>`;
 const exploreHTML = () => { const left = remainingDeck();
   return `<section class="xcard"><div class="xin">${fan()}
     <div class="xt">Discover contributors</div><div class="xs2">Coaches and golfers approved by 18Birdies.</div>
-    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in The Gallery</button>`}
+    ${left.length ? `<div class="sh-bars"></div>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in The Gallery</button>`}
   </div></section>`; };
 function newUserFeed(base){
   const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
@@ -1004,7 +1019,7 @@ home(){
     <div class="actions"><button data-a="like" data-k="mikeyround" class="${S.liked.includes("mikeyround")?"liked":""}">${I(ic.like,18)} ${S.liked.includes("mikeyround")?"Liked":"Like"}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} Comment</button><button data-a="toast" data-msg="Messages aren't part of this prototype">${I(ic.msg,18)} Message</button></div></article>`;
   const module = showModule ? `<section class="blk pad" aria-label="Discover contributors">
       <div class="between"><div><div class="h2">Discover contributors</div><div class="xs">Coaches and golfers approved by 18Birdies</div></div><button aria-label="Hide" data-a="hideModule">${I(ic.x,20)}</button></div>
-      <div class="row" style="margin-top:12px;gap:16px">${fan()}<div style="display:flex;flex-direction:column;gap:10px"><div class="small" style="color:var(--ink)">${IMM() ? `Watch the latest from ${plural(remainingDeck().length,"creator")}. Follow anyone you like.` : `${remainingDeck().length} to swipe through. Right to follow, left to skip.`}</div><button class="btn primary" data-a="discover" data-t="people">${startLbl()}</button></div></div></section>` : "";
+      <div class="row" style="margin-top:12px;gap:16px">${fan()}<div style="display:flex;flex-direction:column;gap:10px"><div class="small" style="color:var(--ink)">${IMM() ? `Watch the latest from ${plural(remainingDeck().length,"creator")}. Follow anyone you like.` : "Coaches and golfers approved by 18Birdies."}</div><button class="btn primary" data-a="go" data-to="all">See all contributors</button></div></div></section>` : "";
   const angel = postHTML({ by:"angel", meta:"1d", loc:"Half Moon Bay", img:"i2", text:"Windy one today. Bogey free on the back nine though.", likes:9, comments:2 });
   const fl = followPosts.map(p => postHTML(p, `<span class="label follow">Following</span>`)).join("");
   const tp = topicPosts.map(x => postHTML(x.post, `${label(x.t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[x.t].name) + "<")}`)).join("");
@@ -1080,9 +1095,9 @@ interests(){
     <div class="swipehero">
       <div class="sh-text">
         <div class="sh-title">Find people worth following</div>
-        <div class="sh-sub">${left.length ? `${plural(left.length,"contributor")} picked for you. Swipe right to follow, left to skip.` : "You've seen everyone for now. The full list is always here."}</div>
-        ${left.length ? `<div class="sh-bars">${left.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>
-        <button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : ""}
+        <div class="sh-sub">${left.length ? `${plural(left.length,"contributor")} picked for you.` : "You've seen everyone for now. The full list is always here."}</div>
+        ${left.length ? `<div class="sh-bars"></div>
+        ` : ""}
         <button class="sh-link" data-a="go" data-to="all">See all contributors ${I(ic.chev,14,2)}</button>
       </div>
       <div class="bigfan" aria-hidden="true">
@@ -1126,23 +1141,23 @@ hub(){
   const manage = `<button class="gbtn glass" aria-label="Manage following" data-a="go" data-to="following">${I(ic.people,26)}</button>`;
   let body = "", picker = "";
   if(n === 0){
-    body = swipeHero("Find people worth following", `${plural(left.length,"contributor")} picked for you. Swipe right to follow, left to skip.`)
+    body = swipeHero("Find people worth following", `${plural(left.length,"contributor")} picked for you.`)
       + FEATURED.filter(p => !hidden(p.by)).map(p => postHTML(p, why(p))).join("");
   } else if(n > 5){
     body = secH("New from people you follow", `Latest from the ${n} contributors you follow`) + newPosts
-      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you. Swipe right to follow, left to skip.`);
+      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you.`);
   } else {
     const v = "a";
     if(false) picker = `<div class="vpick"><div class="xs">Prototype · Discover layout for 1–5 follows</div>
       <div class="chips" style="padding:8px 0 0">${[["a","A · Swipe first"],["b","B · Content first"],["c","C · Inline picks"]].map(([k,l]) => `<button class="chip ${v===k?"on":""}" data-a="v15" data-v="${k}">${l}</button>`).join("")}</div></div>`;
     const progress = `<div class="sh-prog"><span class="stack">${fc.slice(0,5).map(id=>av(id,26)).join("")}</span><span>${n} of 5 followed</span></div><div class="sh-meter"><i style="width:${Math.min(n,5)/5*100}%"></i></div>`;
     const sugg = others.slice(0, 2).map(id => postHTML(contribPost(id), `<span class="why">${I(ic.star,14,2.2)} Because you follow ${esc(anchor.split(" ")[0])}</span>`)).join("");
-    if(v === "a") body = swipeHero("Follow a few more", "Following 5 fills The Gallery with fresh posts every day. Swipe right to follow, left to skip.", progress)
+    if(v === "a") body = swipeHero("Follow a few more", "Following 5 fills The Gallery with fresh posts every day.", progress)
       + secH("New from people you follow") + newPosts
       + secH("Popular this week", "From contributors you don't follow yet") + others.slice(0, 2).map(id => postHTML(contribPost(id), why(contribPost(id)))).join("");
     else if(v === "b") body = secH("New from people you follow", `${plural(latest.length,"new post")} from ${plural(n,"contributor")}`) + newPosts
       + secH(`More like ${esc(anchor)}`, "Suggested while your list is short") + sugg
-      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you. Swipe right to follow, left to skip.`);
+      + swipeHero("Swipe to discover", `${plural(left.length,"more contributor")} picked for you.`);
     else body = `<section class="blk" style="padding:14px 0 12px">
         <div class="between" style="padding:0 20px 10px"><div><div class="h2">You follow</div><div class="xs">Tap to watch their latest</div></div><button class="link" data-a="go" data-to="following">Manage</button></div>
         <div class="rail">${fc.map(id => `<button class="ritem" data-a="watch" data-id="${id}" data-i="0"><span class="ring new">${av(id,56)}</span><span class="xs" style="color:var(--ink)">${esc(PEOPLE[id].name.split(" ")[0])}</span></button>`).join("")}
@@ -1162,14 +1177,11 @@ hub(){
 },
 
 all(p){
-  const pool = CONTRIB.filter(id => !hidden(id));
-  return `${subToolbar("Find contributors")}
-  <div class="scroll sub">
-    <section class="blk" style="padding-top:4px">
-      <label class="search">${I(ic.search,18,2,"var(--muted)")}<input id="cq" type="search" placeholder="Search by name or specialty" aria-label="Search contributors" autocomplete="off"></label>
-      <div class="xs" style="padding:4px 20px 0">${pool.length} approved contributors · ${pool.filter(isF).length} followed</div>
-      <div id="clist">${contribRows((p||{}).q)}</div>
-    </section>
+  /* Figma 684:5689 · All contributors, LinkedIn "My Network" style grid. */
+  return `${subToolbar("Contributors")}
+  <div class="scroll sub" style="background:var(--surface)">
+    <label class="search" style="margin-top:4px">${I(ic.search,18,2,"var(--muted)")}<input id="cq" type="search" placeholder="Search contributors" aria-label="Search contributors" autocomplete="off"></label>
+    <div id="clist">${netGrid((p||{}).q)}</div>
     <div style="padding:12px 20px 0"><button class="link" data-a="toast" data-msg="Opens an email to apply (Phase 1: approval is manual)">Want to post as a contributor? Apply by email</button></div>
     <p class="small" style="padding:8px 20px 24px">Contributors are approved by 18Birdies. Following someone shows their public posts only, never friends-only posts.</p>
   </div>`;
@@ -1251,12 +1263,12 @@ discover(p){
   if(!deck.length){
     const done = ALL.filter(isF), next = deckKeys().find(k => k !== t && remainingDeck(k).length);
     const noun = {people:"contributors", topics:"topics"}[t];
-    return `${subToolbar("The Gallery")}<div class="dwith">${tabs}
+    return `${closeBar(subToolbar("The Gallery", `<button class="gpill glass" data-a="go" data-to="all">Following</button>`))}<div class="dwith">${tabs}
     <div class="scroll sub" style="padding-top:calc(var(--top) + 110px)"><section class="blk empty" style="margin:0 16px;border-radius:24px;padding:32px 24px">
       <span class="stack" style="justify-content:center">${(done.length?done:ALL).slice(0,3).map(id=>av(id,64)).join("")}</span>
       <div class="h1" style="margin-top:14px">You're all caught up</div>
       <p class="small" style="margin:8px auto 18px;max-width:290px">You followed ${done.length} of ${total} ${noun}.${t==="people"?" Their public posts will show up in your Friends feed.":""}</p>
-      <div style="display:flex;flex-direction:column;gap:10px">${next ? `<button class="btn primary big" data-a="dtype" data-t="${next}">Swipe ${DNAME[next].toLowerCase()}</button>` : ""}<button class="btn ghost big" data-a="go" data-to="following">Manage following</button><button class="link" data-a="restartDeck" style="margin-top:6px">Start over</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px">${next ? `<button class="btn primary big" data-a="dtype" data-t="${next}">Swipe ${DNAME[next].toLowerCase()}</button>` : ""}<button class="btn ghost big" data-a="go" data-to="all">See all contributors</button><button class="link" data-a="restartDeck" style="margin-top:6px">Start over</button></div>
       <p class="xs" style="margin-top:14px">Skipped ${noun} may show up again later.</p></section></div></div>`;
   }
   const card = (id, cls) => { const P = PEOPLE[id], C = CLIPS[id], ent = isEnt(id);
@@ -1276,7 +1288,7 @@ discover(p){
         <div class="ccap">${esc(F[1])}</div>
         <div class="row" style="gap:6px;font-size:12px">${stats} · Tap to watch</div></div></div>`; };
   const top = deck[0];
-  return `${subToolbar("The Gallery", `<button class="gbtn glass" aria-label="Search contributors" data-a="go" data-to="all">${I(ic.search,26)}</button>`)}
+  return `${closeBar(subToolbar("The Gallery", `<button class="gpill glass" data-a="go" data-to="all">Following</button>`))}
     <div class="dwith">${tabs}
     ${bars}
     <div class="deck" id="deck">
@@ -1401,12 +1413,28 @@ placeholder(p){
 };
 
 /* ---------- lists ---------- */
-function contribRows(q){
+function netCard(id, k){
+  const P = PEOPLE[id], fs = [FRIENDS[k % 5], FRIENDS[(k+2) % 5]], more = k % 3;
+  const who = `${esc(PEOPLE[fs[0]].name.split(" ")[0])}${more ? ` + ${more} friend${more>1?"s":""}` : ""} follow${more ? "" : "s"}`;
+  return `<div class="ncard"><div class="ncov" style="background-image:url(${IMG[P.cover]})"></div>
+    <button class="nav" data-a="profile" data-id="${id}" aria-label="Open ${esc(P.name)}">${av(id,72)}</button>
+    <button class="nnm" data-a="profile" data-id="${id}"><span>${esc(P.name)}</span>${VER}</button>
+    <span class="label creator">Creator</span>
+    <div class="nsp">${esc(P.short || P.spec)}</div>
+    <div class="nfl">${P.followers} followers</div>
+    <div class="nmu"><span class="nfa">${fs.map(f => `<img src="${IMG[PEOPLE[f].av]}" alt="">`).join("")}</span>${who}</div>
+    ${isF(id) ? `<button class="nbtn on" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="nbtn" data-a="follow" data-id="${id}">Follow</button>`}</div>`;
+}
+function netGrid(q){
   let ids = CONTRIB.filter(id => !hidden(id));
   if(q){ const k = q.toLowerCase(); ids = ids.filter(id => (PEOPLE[id].name + " " + PEOPLE[id].spec).toLowerCase().includes(k)); }
   if(!ids.length) return `<div class="empty"><p class="small">No contributors match that search.</p></div>`;
-  return ids.map(id => { const P=PEOPLE[id]; return `<div class="lrow"><button data-a="profile" data-id="${id}">${av(id,48)}</button><button class="grow" style="text-align:left" data-a="profile" data-id="${id}"><span class="nm">${esc(P.name)} <span class="label creator">Creator</span></span><span class="xs">${esc(P.spec)}<br>${P.followers} followers</span></button>${followBtn(id)}</div>`; }).join("");
+  const grid = (list) => `<div class="ngrid">${list.map(id => netCard(id, CONTRIB.indexOf(id))).join("")}</div>`;
+  if(q) return grid(ids);
+  const groups = [["Followed by your friends", ids.slice(0,4)], ["Contributor of the week", ids.slice(4,6)], ["More contributors", ids.slice(6)]].filter(g => g[1].length);
+  return groups.map(([t, l]) => `<div class="nhd">${t}</div>${grid(l)}`).join("");
 }
+function contribRows(q){ return netGrid(q); }
 const KMAP = { friends:"friend", contributors:"contributor", topics:"topic" };
 function countFor(k){ const ids = S.following.filter(id => !hidden(id)); return k==="all" ? ids.length : ids.filter(id => PEOPLE[id].kind === KMAP[k]).length; }
 function listRows(filter, q){
@@ -1512,7 +1540,8 @@ const A = {
   tab: (d) => goTab(d.t),
   go: (d) => push(d.to),
   profile: (d) => { closeSheet(); push("profile",{id:d.id}); },
-  discover: (d) => { const t = d && d.t ? d.t : null; if(IMM() && (t === "people" || !t)) push("watch", {disc:true}); else push("discover", {t}); },
+  discover: (d) => { const t = d && d.t ? d.t : null; if(t === "topics") push("discover", {t}); else push("all"); },
+  popDeck: () => { if(IMM()) push("watch", {disc:true}); else push("discover", {t:"people"}); },
   nudgeFollow: (d) => { KEEP.add(d.id); setFollow(d.id, true); updV(d.id); toast(onMsg(d.id), "Undo", () => { setFollow(d.id,false); updV(d.id); }); },
   nudgeX: (d) => { app.querySelectorAll(`.vnudge[data-id="${d.id}"]`).forEach(n => n.hidden = true); S.nudged = [...(S.nudged||[]), d.id]; save(); },
   dmode: (d) => { S.dmode = d.v; save(); refresh(); },
@@ -1524,7 +1553,9 @@ const A = {
   dtype: (d) => { S.dtype = d.t; save(); refresh(); },
   scenario: (d) => { const ph = +d.p, u = d.u, og = S.orgSim, dm = S.dmode; S = DEFAULT(); S.phase = ph; S.persona = u; S.orgSim = og || "auto"; S.dmode = dm || "deck";
     if(SCEN[ph][u].ids){ S.following.push(...SCEN[ph][u].ids); S.onboarded = true; S.seenHint = true; }
-    save(); closeSheet(true); hideToast(); goTab("community"); },
+    save(); closeSheet(true); hideToast(); goTab("community");
+    /* Swipe to follow has no entry point: it pops up once, for first-time users only. */
+    if(!SCEN[ph][u].ids && remainingDeck().length){ S.deckPopped = true; save(); setTimeout(() => A.popDeck(), 450); } },
   feedFilter: (d) => { S.feedFilter = d.f; save(); refresh(); },
   onbToggle: (d) => { const on = !S.onbTopics.includes(d.id); S.onbTopics = on ? [...S.onbTopics, d.id] : S.onbTopics.filter(x => x !== d.id); save(); refresh(); },
   onbNext: () => { if(!S.onbTopics.length) return; for(const t of S.onbTopics) if(!isF(t)) S.following.push(t); S.onboarded = true; S.justOnboarded = true; save(); refresh(); },
@@ -1577,7 +1608,7 @@ const A = {
   orgSim: (d) => { S.orgSim = d.v; save(); refresh(); },
   ptab: (d) => { const t = stack[stack.length-1]; t.params.ptab = d.t; refresh(); },
   dismissEvents: () => { S.eventsHint = false; save(); refresh(); },
-  openDiscover: () => { if(!PH2() && !nonFriend().some(id => PEOPLE[id].kind === "contributor") && remainingDeck().length) push("discover", {t:"people"}); else push("interests"); },
+  openDiscover: () => push("all"),
   v15: (d) => { S.v15 = d.v; save(); refresh(); },
   playHint: () => { S.eventsHint = false; save(); goTab("play"); }
 };

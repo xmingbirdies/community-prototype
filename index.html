@@ -228,7 +228,7 @@ img{display:block;max-width:100%}
 .prow{display:flex;gap:8px;width:100%}
 .prow .btn{flex:1}
 .btn.static{pointer-events:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.about{margin:0 20px 8px;background:var(--ground);border-radius:14px;padding:14px}
+.about{margin:0 20px 12px;background:var(--ground);border-radius:14px;padding:14px}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tchips span{font-size:12px;padding:5px 10px;border-radius:100px;background:var(--surface);border:1px solid var(--line)}
 
@@ -499,17 +499,30 @@ img{display:block;max-width:100%}
 .tinfo .pname{display:flex;align-items:center;gap:2px;font-weight:500;font-size:16px}
 .fing{height:32px;padding:0 6px;font-size:14px;color:var(--muted)}
 /* profile (Figma 542:17149) */
-.ph2{display:flex;gap:16px;align-items:center;padding:8px 20px 0}
-.ph2 .nm{display:flex;align-items:center;gap:8px;font-size:22px;line-height:26px;font-weight:500;flex-wrap:wrap}
-.pst2{display:flex;gap:28px;padding:16px 20px 12px}
-.pst2 b{display:block;font-family:var(--f-num);font-size:16px;font-weight:500}
-.pst2 span{font-size:12px;color:var(--muted)}
-.prow2{display:flex;gap:10px;padding:0 20px 12px;align-items:center}
-.prow2 .btn{flex:1;height:40px;border-radius:20px}
+.ph2{display:flex;gap:14px;align-items:center;padding:8px 18px 0}
+.ph2 .nm{display:flex;align-items:center;gap:6px;font-size:20px;line-height:24px;font-weight:500;min-width:0}
+.ph2 .nm>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph2 .bio{font-size:13px;color:var(--muted);margin-top:4px}
+.ph2 .home{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;margin-top:8px;white-space:nowrap;overflow:hidden}
+.ph2 .home span{overflow:hidden;text-overflow:ellipsis}
+.pst2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 20px 12px}
+.pst2 button{background:var(--ground);border-radius:12px;height:78px;padding:12px 10px 10px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+.pst2 b{display:block;font-family:var(--f-num);font-size:22px;line-height:26px;font-weight:500;height:26px}
+.pst2 span{font-size:11px;color:var(--ink);display:block;margin-top:6px}
+.prow2{display:flex;gap:8px;padding:0 20px 8px;align-items:center}
+.prow2 .btn{flex:1;height:48px;border-radius:24px;font-size:14px}
 .prow2 .btn.soft{background:var(--ground)}
-.prow2 .mo{width:40px;height:40px;border-radius:20px;background:var(--ground);display:grid;place-items:center;flex:none}
-.ptabs{display:flex;gap:24px;padding:4px 20px 0;border-bottom:1px solid var(--line);background:var(--surface)}
-.ptabs button{height:40px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent}
+.prow2 .btn.fr{flex:none;width:73px;background:var(--ground);color:var(--blue)}
+.prow2 .mo{width:48px;height:48px;border-radius:24px;background:var(--ground);display:grid;place-items:center;flex:none}
+.mutual{display:block;text-align:center;font-size:12px;color:var(--blue);padding:6px 0 14px;width:100%}
+.pphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 20px 14px}
+.pphotos div{aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.pphotos .more::after{content:attr(data-n);position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;font-size:12px;display:grid;place-items:center;white-space:pre;text-align:center}
+.pcard{display:block;width:calc(100% - 40px);margin:0 20px 10px;background:var(--ground);border-radius:12px;padding:14px;text-align:left}
+.pcard .t{font-size:14px;font-weight:500}.pcard .d{font-size:11px;color:var(--muted);margin-top:2px}
+.pcard .stgrid{margin-top:14px}
+.ptabs{display:flex;gap:28px;padding:8px 20px 0;border-bottom:1px solid var(--line);background:var(--surface)}
+.ptabs button{height:34px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
 .ptabs button.on{color:var(--ink);font-weight:500;border-color:var(--ink)}
 .stbox{margin:12px 20px;background:var(--ground);border-radius:14px;padding:16px}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -1195,25 +1208,35 @@ profile(p){
   </div>`; }
   const posts = (c && CLIPS[id]) ? CLIPS[id].map((_,k) => contribPost(id,k)) : FEATURED.filter(x => x.by === id);
   const fr = isFriend(id), pt = p.ptab || "activity";
-  /* Creators show followers; regular users don't show followers or likes (decided). */
-  const stats = c ? [[P.followers, "Followers"], [P.fing || 210, "Following"], [P.hcp, "Handicap"], [P.rounds || 64, "Rounds"]]
-                  : [[P.friendsN || 48, "Friends"], [P.hcp, "Handicap"], [P.rounds || 64, "Rounds"]];
-  const subline = c ? `${esc(P.spec.split(" · ").pop())}${P.loc?` · ${esc(P.loc)}`:""}` : `HCP ${esc(P.hcp)}`;
-  const statsTab = `<div class="stbox"><div class="between"><div><div class="h2">Course & Round Stats</div><div class="xs">18 holes, all rounds</div></div>${I(ic.chev,18,2,"var(--muted)")}</div>
-      <div class="stgrid"><div><span class="xs">Average score</span><b>${c ? 71 : 88}</b></div><div><span class="xs">Par or better</span><b>${c ? 54 : 1}</b></div></div></div>
-    <div class="stbox"><div class="between"><div><div class="h2">Swing & Club Stats</div><div class="xs">18 holes, all rounds</div></div>${I(ic.chev,18,2,"var(--muted)")}</div></div>
-    <p class="small" style="padding:4px 20px 24px">Opens the existing stats pages.</p>`;
-  return `${subToolbar("", `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`, true)}
+  const pin = I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',16,2);
+  const bag = I('<path d="M8 21V9m0 0 3-6M8 9 5 4m3 5h8l-1 12H9M16 9l3-5"/>',24,1.6);
+  const home = c ? (P.loc || "Home course") : (P.home || "San Clemente Municipal Golf Course");
+  const bio = c ? esc(P.spec.split(" · ").pop()) : esc(P.tag || "Consistently inconsistent");
+  /* Figma 661:12358 / 661:12130: three stat tiles. Creators show Followers; regular golfers show Friends (no followers or likes). */
+  const tile = (v, l, a, msg) => `<button data-a="toast" data-msg="${msg}"><div style="min-width:0">${v}<span>${l}</span></div>${I(ic.chev,16,2,"var(--muted)")}</button>`;
+  const tiles = `<div class="pst2">${tile(`<b>${esc(c ? P.followers : (P.friendsN || 45))}</b>`, c ? "Followers" : "Friends", "", c ? "Opens the followers list" : "Opens the friends list")}${tile(`<b style="font-family:inherit">${bag}</b>`, "Golf Bag", "", "Opens their golf bag")}${tile(`<b>${esc(P.hcp)}</b>`, "Handicap", "", "Opens handicap history")}</div>`;
+  const mutual = `<button class="mutual" data-a="toast" data-msg="Opens mutual friends">${c ? 5 : (P.mutual || 6)} Mutual Friends</button>`;
+  const actions = fr
+    ? `<div class="prow2" style="padding-bottom:0"><span class="btn fr static" aria-label="Friends">${I(ic.people,20,2)}${I(ic.check,16,2.4)}</span><button class="btn soft" data-a="toast" data-msg="Messages aren't part of this prototype">Message</button><button class="btn soft" data-a="toast" data-msg="Opens Compare Stats">Compare Stats</button></div>${mutual}`
+    : `<div class="prow2">${isF(id) ? `<button class="btn soft" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="btn primary" data-a="follow" data-id="${id}">Follow</button>`}<button class="mo" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,22)}</button></div>`;
+  const statCards = `<button class="pcard" data-a="toast" data-msg="Opens rounds played"><div class="between"><div><div class="t">Rounds Played</div><div class="d">At <b>${c ? 55 : 2}</b> Courses</div></div><span class="row" style="gap:4px;font-size:13px;font-weight:500">${P.rounds || 3} ${I(ic.chev,16,2,"var(--muted)")}</span></div></button>
+    <button class="pcard" data-a="toast" data-msg="Opens Course & Round Stats"><div class="between"><div><div class="t">Course & Round Stats</div><div class="d">18 Holes, All Rounds</div></div>${I(ic.chev,16,2,"var(--muted)")}</div><div class="stgrid"><div><span class="xs">Average Score</span><b>${c ? 95 : 96}</b></div><div><span class="xs">Par or Better</span><b>${c ? "4.5" : 2}</b></div></div></button>
+    <button class="pcard" data-a="toast" data-msg="Opens Swing & Club Stats"><div class="between"><div><div class="t">Swing & Club Stats</div><div class="d">18 Holes, All Rounds</div></div>${I(ic.chev,16,2,"var(--muted)")}</div><div class="stgrid"><div><span class="xs">Driver</span><b>${c ? 278 : 190} <small class="xs">Yds</small></b></div><div><span class="xs">7i</span><b>${c ? 166 : 150} <small class="xs">Yds</small></b></div></div></button>
+    ${["Tracked Shots","Achievements","Activity Feed","Merit Points"].map(t => `<button class="pcard" data-a="toast" data-msg="Opens ${t}"><div class="between"><div class="t">${t}</div>${t==="Merit Points"?"":I(ic.chev,16,2,"var(--muted)")}</div></button>`).join("")}`;
+  const photos = `<div class="pphotos">${["i1","i2","i3","i4"].map((k,i) => `<div class="${i===3?"more":""}" ${i===3?`data-n="5\nMore"`:""} style="background-image:url(${IMG[k]})"></div>`).join("")}</div>`;
+  const statsTab = `<div style="padding-top:14px">${photos}${statCards}</div><p class="small" style="padding:4px 20px 24px">Opens the existing stats pages.</p>`;
+  const head = `<div class="ph2">${av(id,94)}<div style="min-width:0;flex:1"><div class="nm"><span>${esc(P.name)}</span>${c ? label(id) : ""}</div>${(c || P.tag) ? `<div class="bio">${bio}</div>` : ""}<button class="home" data-a="toast" data-msg="Opens home course">${pin}<span>${esc(home)}</span>${I('<path d="m6 9 6 6 6-6"/>',14,2)}</button></div></div>`;
+  const about = c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : "";
+  const muted = S.muted.includes(id) ? `<div class="xs" style="padding:0 20px 10px">Muted. You won't see their posts.</div>` : "";
+  const toolbarRight = c ? "" : `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`;
+  if(!c) return `${subToolbar("", toolbarRight, true)}
+  <div class="scroll sub" style="background:var(--surface)">${head}${tiles}${actions}${muted}${photos}${statCards}<div style="height:24px"></div></div>`;
+  return `${subToolbar("", toolbarRight, true)}
   <div class="scroll sub" style="background:var(--surface)">
-    <section style="background:var(--surface)">
-      <div class="ph2">${av(id,80)}<div style="min-width:0"><div class="nm">${esc(P.name)}${c ? label(id) : ""}</div><div class="small" style="margin-top:4px">${subline}</div></div></div>
-      <div class="pst2">${stats.map(([v,l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
-      <div class="prow2">${followBtn(id,"")}<button class="btn soft" data-a="toast" data-msg="Messages aren't part of this prototype">Message</button><button class="mo" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,22)}</button></div>
-      ${S.muted.includes(id) ? `<div class="xs" style="padding:0 20px 10px">Muted. You won't see their posts.</div>` : ""}
-      ${c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="tchips">${P.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : ""}
-      <div class="ptabs" role="tablist"><button role="tab" class="${pt==="activity"?"on":""}" aria-selected="${pt==="activity"}" data-a="ptab" data-t="activity">Activity</button><button role="tab" class="${pt==="stats"?"on":""}" aria-selected="${pt==="stats"}" data-a="ptab" data-t="stats">Rounds and Stats</button></div>
+    <section style="background:var(--surface)">${head}${tiles}${about}${actions}${muted}
+      <div class="ptabs" role="tablist"><button role="tab" class="${pt==="activity"?"on":""}" aria-selected="${pt==="activity"}" data-a="ptab" data-t="activity">Content</button><button role="tab" class="${pt==="stats"?"on":""}" aria-selected="${pt==="stats"}" data-a="ptab" data-t="stats">Rounds and Stats</button></div>
     </section>
-    ${pt === "stats" ? statsTab : (posts.length ? posts.map(x => postHTML(x)).join("") : (fr ? ROUNDS.filter(r => r.id === id).map(roundHTML).join("") || `<div class="empty"><p class="small">Rounds and posts you can see appear here.</p></div>` : `<div class="empty"><p class="small">No public posts yet.</p></div>`))}
+    ${pt === "stats" ? statsTab : (posts.length ? posts.map(x => postHTML(x)).join("") : `<div class="empty"><p class="small">No public posts yet.</p></div>`)}
   </div>`;
 },
 

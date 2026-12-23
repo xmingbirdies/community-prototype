@@ -523,11 +523,11 @@ img{display:block;max-width:100%}
     <h1>Community prototype</h1>
     <p>Pick a phase and a user on the start screen. Everything is clickable; the data is made up. Come back to the start screen from the Me tab or the button below.</p>
     <ul>
-      <li>Friends and Discover are the two entry points at the top of Community.</li>
+      <li>Friends and The Gallery are the two entry points at the top of Community.</li>
       <li>New-user Community follows the Figma Discover delivery modules: banner, Find friends, 1 Horizontal row (From contributors), posts with 3 Content cards (video, image or text), and 2 Recommend a creator (Top contributors) at the end. Recommendations adapt to organic posts (0, 1–5, 6–15, 16+). Switch it on the start screen.</li>
-      <li>Discover style toggle on the start screen: Swipe deck, or Immersive video feed (content first, Follow prompt after a second video from the same creator).</li>
+      <li>Gallery style toggle on the start screen: Swipe deck, or Immersive video feed (content first, Follow prompt after a second video from the same creator).</li>
       <li>Content cards: Follow when you don't follow the creator, Following after you tap it, no button if you already follow. Not interested and Why am I seeing this? are in •••.</li>
-      <li>Try the swipe Discover: drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
+      <li>Try the swipe deck in The Gallery: 6 creators. Drag a card right to follow, left to skip, or use the buttons. Tap a card to watch its videos full screen, then swipe up for more.</li>
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
       <li>Profile ••• has Mute, Not interested, Add friend, Share profile, Compare stats, Report and Block.</li>
       <li>Events moved to the Play tab.</li>
@@ -642,7 +642,8 @@ Object.assign(CLIPS, {
 const VALIAS = { v1:"n1", v3:"n2", v2:"n3" };   /* v4, v5, v6 keep the original clips. Add new videos here. */
 const VDUR = { n1:"0:13", n2:"0:12", n3:"0:13", j1:"0:24", j2:"0:18", j3:"0:26" };
 Object.values(CLIPS).forEach(list => list.forEach(c => { c[0] = VALIAS[c[0]] || c[0]; c[2] = VDUR[c[0]] || c[2]; }));
-const DECKS = { people: CONTRIB, topics: TOPICS };
+const DECK_SIZE = 6;   /* swipe deck shows 6 creators */
+const DECKS = { people: CONTRIB.slice(0, DECK_SIZE), topics: TOPICS };
 const DNAME = { people:"People", topics:"Topics" };
 const isGroup = (id) => false;
 const isEnt = (id) => PEOPLE[id].kind === "topic";
@@ -671,12 +672,12 @@ const PH2 = () => S.phase === 2;
 const deckKeys = () => PH2() ? ["people","topics"] : ["people"];
 const nonFriend = () => S.following.filter(id => PEOPLE[id] && PEOPLE[id].kind !== "friend" && !S.blocked.includes(id));
 const SCEN = {
-  1: { title:"Phase 1", sub:"PRD scope", desc:"Community: friends' and followed accounts' activity, a From contributors row and a Discover placeholder. Discover adapts to how many contributors you follow. Friends can't be unfollowed.", users:["new","starter","active"],
-       new:{t:"New user · follows 0", d:"Has friends, follows no contributors. Discover opens straight into swiping."},
-       starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Discover layouts.", ids:["dana","mike","alana"]},
-       active:{t:"Active user · follows 6", d:"Follows 6 contributors. Discover shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
-  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding (pick topics to follow), topic posts and the follows rail all live in Discover.",
-       new:{t:"New user", d:"Discover starts with onboarding: pick topics to follow."},
+  1: { title:"Phase 1", sub:"PRD scope", desc:"Community: friends' and followed accounts' activity, a From contributors row and a Gallery placeholder. The Gallery adapts to how many contributors you follow. Friends can't be unfollowed.", users:["new","starter","active"],
+       new:{t:"New user · follows 0", d:"Has friends, follows no contributors. The Gallery opens straight into swiping 6 creators."},
+       starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Gallery layouts.", ids:["dana","mike","alana"]},
+       active:{t:"Active user · follows 6", d:"Follows 6 contributors. The Gallery shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
+  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding (pick topics to follow), topic posts and the follows rail all live in The Gallery.",
+       new:{t:"New user", d:"The Gallery starts with onboarding: pick topics to follow."},
        active:{t:"Active user · follows 5+", d:"Follows 3 people and 3 topics. Try the feed filter and the follows rail.", ids:["dana","mike","alana","t_short","t_swing","p_bay"]} }
 };
 function load(){ try{ const v = JSON.parse(localStorage.getItem("cp1-state")); if(v && v.following) return Object.assign(DEFAULT(), v); }catch(e){} return DEFAULT(); }
@@ -955,7 +956,7 @@ const findFriendsHTML = () => S.ffHidden ? "" : `<section class="ffc"><span clas
 const exploreHTML = () => { const left = remainingDeck();
   return `<section class="xcard"><div class="xin">${fan()}
     <div class="xt">Discover contributors</div><div class="xs2">Coaches and golfers approved by 18Birdies.</div>
-    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in Discover</button>`}
+    ${left.length ? `<div class="sh-bars">${left.slice(0,6).map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><button class="btn sh-btn" data-a="discover" data-t="people">${startLbl()}</button>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in The Gallery</button>`}
   </div></section>`; };
 function newUserFeed(base){
   const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
@@ -1018,7 +1019,7 @@ home(){
   <div class="scroll">
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
-      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} Discover ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
+      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} The Gallery ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
     ${bannerHTML()}${findFriendsHTML()}${hrowHTML()}
     ${body}
@@ -1035,11 +1036,11 @@ onboarding(){
     return `<button class="ttile ${on?"on":""}" data-a="onbToggle" data-id="${id}" aria-pressed="${on}" style="background-image:url(${IMG[P.av]})">
       <span class="tt-g"></span><span class="tt-ck">${I(on?ic.check:ic.plus,16,2.6)}</span>
       <span class="tt-tx"><b>${esc(P.name)}</b><span>${esc(P.followers)} followers</span></span></button>`; };
-  return `${subToolbar("Discover")}
+  return `${subToolbar("The Gallery")}
   <div class="scroll sub" style="padding-bottom:calc(var(--bottom) + 150px)">
     <section class="blk" style="padding:20px">
       <div class="h1" style="margin:0 0 6px">Pick topics to follow</div>
-      <p class="small" style="margin:0 0 16px">Follow a few topics and Discover fills up with drills, tips and courses you care about. Change them anytime.</p>
+      <p class="small" style="margin:0 0 16px">Follow a few topics and The Gallery fills up with drills, tips and courses you care about. Change them anytime.</p>
       <div class="tgroup" style="padding:4px 0 8px">Learn</div>
       <div class="tgrid">${LEARN.map(tile).join("")}</div>
       <div class="tgroup" style="padding:16px 0 8px">Places to play</div>
@@ -1081,7 +1082,7 @@ interests(){
   const tpost = follows.filter(id => PEOPLE[id].kind === "topic").map(t => { const c = CLIPS[t][0], au = c[5]; const k = Math.max(0, CLIPS[au].findIndex(x => x[0] === c[0]));
     return postHTML({by:au, meta:"3h", loc:"", img:"i1", i:k, text:c[1]}, `${label(t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[t].name) + "<")}`); }).join("");
   const topicFeed = tpost ? `<div style="padding:18px 20px 10px"><div class="h2">From your topics</div><div class="xs">Top posts in the topics you follow</div></div>${tpost}` : "";
-  return `${subToolbar("Discover")}
+  return `${subToolbar("The Gallery")}
   <div class="scroll sub">
     ${done}${rail}${nobody}${topicFeed}
     ${feat[0] ? postHTML(feat[0], why(feat[0])) : ""}
@@ -1123,7 +1124,7 @@ hub(){
       <div class="chips" style="padding:8px 0 0">${[["a","A · Swipe first"],["b","B · Content first"],["c","C · Inline picks"]].map(([k,l]) => `<button class="chip ${v===k?"on":""}" data-a="v15" data-v="${k}">${l}</button>`).join("")}</div></div>`;
     const progress = `<div class="sh-prog"><span class="stack">${fc.slice(0,5).map(id=>av(id,26)).join("")}</span><span>${n} of 5 followed</span></div><div class="sh-meter"><i style="width:${Math.min(n,5)/5*100}%"></i></div>`;
     const sugg = others.slice(0, 2).map(id => postHTML(contribPost(id), `<span class="why">${I(ic.star,14,2.2)} Because you follow ${esc(anchor.split(" ")[0])}</span>`)).join("");
-    if(v === "a") body = swipeHero("Follow a few more", "Following 5 fills Discover with fresh posts every day. Swipe right to follow, left to skip.", progress)
+    if(v === "a") body = swipeHero("Follow a few more", "Following 5 fills The Gallery with fresh posts every day. Swipe right to follow, left to skip.", progress)
       + secH("New from people you follow") + newPosts
       + secH("Popular this week", "From contributors you don't follow yet") + others.slice(0, 2).map(id => postHTML(contribPost(id), why(contribPost(id)))).join("");
     else if(v === "b") body = secH("New from people you follow", `${plural(latest.length,"new post")} from ${plural(n,"contributor")}`) + newPosts
@@ -1140,7 +1141,7 @@ hub(){
           <div class="gcard pc gmore"><button class="gmore-in" data-a="discover" data-t="people">${I(ic.swipe,28,2)}<span class="h3">Swipe through all</span><span class="xs">${plural(left.length,"contributor")}</span></button></div></div></section>`
       + secH("New from people you follow") + newPosts;
   }
-  return `${subToolbar("Discover", manage)}
+  return `${subToolbar("The Gallery", manage)}
   <div class="scroll sub">
     ${topHTML()}${picker}${body}
     <p class="small" style="text-align:center;padding:12px 20px 24px">That's everything for now.</p>
@@ -1190,7 +1191,7 @@ profile(p){
         ${P.top ? `<div><div class="xs">Top contributors</div><div class="row" style="gap:14px;margin-top:8px;flex-wrap:wrap">${P.top.map(c=>`<button class="row" style="gap:6px" data-a="profile" data-id="${c}">${av(c,28)}<span class="h3" style="font-size:14px">${esc(PEOPLE[c].name)}</span></button>`).join("")}</div></div>` : ""}
       </div></section>
     <section class="blk pad"><div class="h2">Videos</div><div class="vgrid">${C.map((c,k)=>`<button data-a="watch" data-id="${id}" data-i="${k}" style="background-image:url(${VID(c[0]).poster})" aria-label="Watch: ${esc(c[1])}"><em>${I(ic.play,10)} ${c[2]}</em></button>`).join("")}</div></section>
-    <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to Discover."} It never changes who can see your posts.</p>
+    <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to The Gallery."} It never changes who can see your posts.</p>
   </div>`; }
   const posts = (c && CLIPS[id]) ? CLIPS[id].map((_,k) => contribPost(id,k)) : FEATURED.filter(x => x.by === id);
   const fr = isFriend(id), pt = p.ptab || "activity";
@@ -1227,7 +1228,7 @@ discover(p){
   if(!deck.length){
     const done = ALL.filter(isF), next = deckKeys().find(k => k !== t && remainingDeck(k).length);
     const noun = {people:"contributors", topics:"topics"}[t];
-    return `${subToolbar("Discover")}<div class="dwith">${tabs}
+    return `${subToolbar("The Gallery")}<div class="dwith">${tabs}
     <div class="scroll sub" style="padding-top:calc(var(--top) + 110px)"><section class="blk empty" style="margin:0 16px;border-radius:24px;padding:32px 24px">
       <span class="stack" style="justify-content:center">${(done.length?done:ALL).slice(0,3).map(id=>av(id,64)).join("")}</span>
       <div class="h1" style="margin-top:14px">You're all caught up</div>
@@ -1252,7 +1253,7 @@ discover(p){
         <div class="ccap">${esc(F[1])}</div>
         <div class="row" style="gap:6px;font-size:12px">${stats} · Tap to watch</div></div></div>`; };
   const top = deck[0];
-  return `${subToolbar("Discover", `<button class="gbtn glass" aria-label="Search contributors" data-a="go" data-to="all">${I(ic.search,26)}</button>`)}
+  return `${subToolbar("The Gallery", `<button class="gbtn glass" aria-label="Search contributors" data-a="go" data-to="all">${I(ic.search,26)}</button>`)}
     <div class="dwith">${tabs}
     ${bars}
     <div class="deck" id="deck">
@@ -1316,7 +1317,7 @@ watch(p){
   const endDisc = `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You've seen the latest from every creator</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">New videos show up here as creators post.</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn" style="background:#fff;color:var(--ink)" data-a="go" data-to="all">See all creators</button><button class="btn" style="background:var(--lime);color:var(--green)" data-a="back">Close</button></div></div></section>`;
   const end = disc ? endDisc : `<section class="vs vend"><div class="vendin">${I(ic.check,40,2.2)}<div class="h2" style="color:#fff;margin-top:10px">You're all caught up</div><p class="small" style="color:#C9D6CE;margin:8px 0 18px">No more videos right now.</p><button class="btn primary" data-a="back">Close</button></div></section>`;
   return `<div class="vfeed" id="vfeed">${slides.map(slide).join("")}${PH2()?"":end}</div>
-    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">${disc ? "Discover" : "Videos"}</span><button class="vglass" data-a="sound" aria-label="${SOUND?"Mute":"Unmute"}">${I(SOUND?ic.vol:ic.volx,22,2)}</button></div>`;
+    <div class="vtop"><button class="vglass" data-a="back" aria-label="Close">${I(ic.x,22,2.2)}</button><span class="vtitle">${disc ? "The Gallery" : "Videos"}</span><button class="vglass" data-a="sound" aria-label="${SOUND?"Mute":"Unmute"}">${I(SOUND?ic.vol:ic.volx,22,2)}</button></div>`;
 },
 
 report(p){
@@ -1359,7 +1360,7 @@ launcher(){
       ${n === 1 ? `<div class="xs" style="margin-top:14px;font-weight:500">Community feed · organic posts in the last 7 days</div>
       <div class="chips" style="padding:8px 0 0;flex-wrap:wrap">${[["auto","Auto"],["0","0"],["3","1–5"],["9","6–15"],["18","16+"]].map(([v,l]) => `<button class="chip ${(S.orgSim||"auto")===v?"on":""}" data-a="orgSim" data-v="${v}">${l}</button>`).join("")}</div>
       <div class="xs" style="margin-top:6px">Auto uses the scenario's real friends and follows. The other options fill the feed with sample friend posts.</div>
-      <div class="xs" style="margin-top:14px;font-weight:500">Discover style · for discussion</div>
+      <div class="xs" style="margin-top:14px;font-weight:500">Gallery style · for discussion</div>
       <div class="chips" style="padding:8px 0 0;flex-wrap:wrap">${[["deck","Swipe deck"],["immersive","Immersive video feed"]].map(([v,l]) => `<button class="chip ${(S.dmode||"deck")===v?"on":""}" data-a="dmode" data-v="${v}">${l}</button>`).join("")}</div>
       <div class="xs" style="margin-top:6px">Immersive: Start swiping becomes Watch now and opens a vertical feed of creators you don't follow. After a second video from the same creator, a Follow prompt appears.</div>` : ""}
     </section>`; };
@@ -1540,11 +1541,11 @@ const A = {
     app.querySelectorAll(`[data-a="vlike"][data-k="${d.k}"]`).forEach(b => { b.classList.toggle("on", on); b.querySelector("span").textContent = fmtN(+b.dataset.base + (on?1:0)); }); },
   cardInfo: () => { const c = app.querySelector(".card.top"); if(c) push("profile",{id:c.dataset.id}); },
   restartDeck: () => { S.pos[S.dtype||"people"] = 0; S.skipped = []; save(); refresh(); },
-  hideModule: () => { S.moduleHidden = true; save(); refresh(); toast("Hidden. You'll still find contributors in Discover.", "Undo", () => { S.moduleHidden=false; save(); refresh(); }); },
+  hideModule: () => { S.moduleHidden = true; save(); refresh(); toast("Hidden. You'll still find contributors in The Gallery.", "Undo", () => { S.moduleHidden=false; save(); refresh(); }); },
   recFollow: (d) => { KEEP.add(d.id); setFollow(d.id,true); toast(onMsg(d.id), "Undo", () => { setFollow(d.id,false); refresh(); }); refresh(); },
   dismissBanner: () => { S.bannerHidden = true; save(); refresh(); },
   dismissFF: () => { S.ffHidden = true; save(); refresh(); toast("Hidden. Find friends stays in the Friends page.", "Undo", () => { S.ffHidden = false; save(); refresh(); }); },
-  hideCF: () => { S.cfHidden = true; save(); refresh(); toast("Hidden. You'll still find creators in Discover.", "Undo", () => { S.cfHidden = false; save(); refresh(); }); },
+  hideCF: () => { S.cfHidden = true; save(); refresh(); toast("Hidden. You'll still find creators in The Gallery.", "Undo", () => { S.cfHidden = false; save(); refresh(); }); },
   cfsound: () => { CFSOUND = !CFSOUND; app.querySelectorAll(".cf.on video").forEach(v => { v.muted = !CFSOUND; }); app.querySelectorAll('[data-a="cfsound"]').forEach(b => { b.innerHTML = I(CFSOUND?ic.vol:ic.volx,18,2); b.setAttribute("aria-label", CFSOUND?"Mute":"Unmute"); }); },
   openPost: (d) => toast("Opens the post detail"),
   whySee: (d) => { const P = PEOPLE[d.id]; sheet(`<div style="padding:4px 24px 16px"><div class="row">${av(d.id,44)}<div><div class="h2">Why you're seeing ${esc(P.name)}</div><div class="xs">Suggested for you</div></div></div>

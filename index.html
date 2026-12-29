@@ -814,6 +814,8 @@ const fan = () => `<div class="fan" aria-hidden="true">
   <span style="left:83px;transform:rotate(10deg);background-image:url(${IMG.i3})"><i style="background-image:url(${IMG.a3})"></i></span>
   <span style="left:13px;transform:rotate(-10deg);background-image:url(${IMG.i4})"><i style="background-image:url(${IMG.a1})"></i></span>
   <span style="left:45px;background-image:url(${IMG.i1})"><i style="background-image:url(${IMG.a2})"></i></span></div>`;
+/* View impressions shown on the swipe card: about 3x followers (placeholder data). */
+const views = (P) => { const m = String(P.followers).match(/([\d.]+)(k?)/i); if(!m) return "0"; const n = parseFloat(m[1]) * (m[2] ? 1000 : 1) * 3; return n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,"") + "k" : String(Math.round(n)); };
 const followBtn = (id, cls="small") => isFriend(id)
   ? `<span class="btn ghost ${cls} static" aria-label="Friends">${I(ic.check,16,2.2)} Friends</span>`
   : isF(id)
@@ -1275,7 +1277,7 @@ discover(p){
   const card = (id, cls) => { const P = PEOPLE[id], C = CLIPS[id], ent = isEnt(id);
     /* One video per card: the most-liked clip (stand-in for "latest or trending"). */
     const fi = C.reduce((b,c,k) => c[3] > C[b][3] ? k : b, 0), F = C[fi], v0 = VID(F[0]);
-    const stats = P.kind==="group" ? `${P.members} members · ${P.posts} posts this week` : P.kind==="topic" ? `${P.followers} followers · ${P.posts} posts this week` : `${P.followers} followers · ${P.posts} public posts`;
+    const stats = P.kind==="group" ? `${P.members} members · ${P.posts} posts this week` : P.kind==="topic" ? `${P.followers} followers · ${P.posts} posts this week` : `${P.followers} followers · ${P.posts} public posts · ${views(P)} views`;
     const extra = P.friends ? `<div class="row" style="gap:8px;font-size:13px"><span class="stack">${P.friends.slice(0,3).map(f=>`<img class="av" src="${IMG[PEOPLE[f].av]}" width="24" height="24" alt="">`).join("")}</span>${esc(P.friends.map(f=>PEOPLE[f].name.split(" ")[0]).join(", "))} ${P.friends.length>1?"are":"is"} in this group</div>`
       : P.top ? `<div class="row" style="gap:8px;font-size:13px"><span class="stack">${P.top.map(c=>`<img class="av" src="${IMG[PEOPLE[c].av]}" width="24" height="24" alt="">`).join("")}</span>Top: ${esc(P.top.map(c=>PEOPLE[c].name).join(", "))}</div>` : "";
     return `<div class="card ${cls}" data-id="${id}" data-fi="${fi}" style="background-image:url(${v0.poster})">

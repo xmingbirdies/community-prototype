@@ -505,7 +505,8 @@ img{display:block;max-width:100%}
 .ph2 .bio{font-size:13px;color:var(--muted);margin-top:4px}
 .ph2 .home{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;margin-top:8px;white-space:nowrap;overflow:hidden}
 .ph2 .home span{overflow:hidden;text-overflow:ellipsis}
-.pst2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 20px 12px}
+.pst2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 20px 12px}
+.about.pabout{background:none;padding:0;margin:14px 20px 0}
 .pst2 button{background:var(--ground);border-radius:12px;height:78px;padding:12px 10px 10px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left}
 .pst2 b{display:block;font-family:var(--f-num);font-size:22px;line-height:26px;font-weight:500;height:26px}
 .pst2 span{font-size:11px;color:var(--ink);display:block;margin-top:6px}
@@ -1238,14 +1239,14 @@ profile(p){
   const photos = `<div class="pphotos">${["i1","i2","i3","i4"].map((k,i) => `<div class="${i===3?"more":""}" ${i===3?`data-n="5\nMore"`:""} style="background-image:url(${IMG[k]})"></div>`).join("")}</div>`;
   const statsTab = `<div style="padding-top:14px">${photos}${statCards}</div><p class="small" style="padding:4px 20px 24px">Opens the existing stats pages.</p>`;
   const head = `<div class="ph2">${av(id,94)}<div style="min-width:0;flex:1"><div class="nm"><span>${esc(P.name)}</span>${c ? label(id) : ""}</div>${(c || P.tag) ? `<div class="bio">${bio}</div>` : ""}<button class="home" data-a="toast" data-msg="Opens home course">${pin}<span>${esc(home)}</span>${I('<path d="m6 9 6 6 6-6"/>',14,2)}</button></div></div>`;
-  const about = c ? `<div class="about"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : "";
+  const about = c ? `<div class="about pabout"><div class="h3">About</div><p class="small" style="color:var(--ink);margin:6px 0 0">${esc(P.bio)}</p><div class="link row" style="gap:6px;margin-top:10px">${I(ic.link,16,2)} ${esc(P.link)}</div></div>` : "";
   const muted = S.muted.includes(id) ? `<div class="xs" style="padding:0 20px 10px">Muted. You won't see their posts.</div>` : "";
   const toolbarRight = c ? "" : `<button class="gbtn glass" aria-label="More" data-a="menu" data-id="${id}">${I(ic.more,28)}</button>`;
   if(!c) return `${subToolbar("", toolbarRight, true)}
   <div class="scroll sub" style="background:var(--surface)">${head}${tiles}${actions}${muted}${photos}${statCards}<div style="height:24px"></div></div>`;
   return `${subToolbar("", toolbarRight, true)}
   <div class="scroll sub" style="background:var(--surface)">
-    <section style="background:var(--surface)">${head}${tiles}${about}${actions}${muted}
+    <section style="background:var(--surface)">${head}${about}${tiles}${actions}${muted}
       <div class="ptabs" role="tablist"><button role="tab" class="${pt==="activity"?"on":""}" aria-selected="${pt==="activity"}" data-a="ptab" data-t="activity">Content</button><button role="tab" class="${pt==="stats"?"on":""}" aria-selected="${pt==="stats"}" data-a="ptab" data-t="stats">Rounds and Stats</button></div>
     </section>
     ${pt === "stats" ? statsTab : (posts.length ? posts.map(x => postHTML(x)).join("") : `<div class="empty"><p class="small">No public posts yet.</p></div>`)}

@@ -269,7 +269,7 @@ img{display:block;max-width:100%}
 .sw-actions .swb{flex:1;max-width:164px;height:48px;border-radius:14px;font-size:16px;font-weight:500;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .12s}
 .sw-actions .swb:active{transform:scale(.96)}
 .sw-all{position:absolute;left:0;right:0;bottom:calc(var(--bottom) + 18px);display:flex;align-items:center;justify-content:center;gap:2px;height:28px;color:var(--blue);font-size:14px;font-weight:500;z-index:10}
-.swb.skip{background:var(--surface);color:var(--red)}
+.swb.skip{background:var(--ground);color:var(--ink)}
 .swb.follow{background:var(--green);color:#fff}
 .circ{border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .12s}
 .circ:active{transform:scale(.92)}
@@ -539,8 +539,20 @@ img{display:block;max-width:100%}
 .nfl{font-size:13px;font-weight:500;margin-top:4px}
 .nmu{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:6px;min-height:28px;text-align:left}
 .nfa{display:flex;flex:none}.nfa img{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--surface);object-fit:cover}.nfa img+img{margin-left:-6px}
-.nbtn{margin-top:10px;width:100%;height:36px;border-radius:12px;border:1.5px solid var(--ink);font-size:14px;font-weight:500}
+.nbtn{margin-top:10px;width:100%;height:36px;border-radius:12px;background:var(--ground);font-size:14px;font-weight:500}
 .nbtn.on{border-color:var(--line);color:var(--muted)}
+.hot{background:var(--surface);margin-bottom:8px;padding:16px 0}
+.hotr{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.hotr::-webkit-scrollbar{display:none}
+.hotr .ncard{flex:0 0 188px}
+.sysm{background:var(--surface);margin-bottom:8px;padding:16px 0}
+.sysr{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.sysr::-webkit-scrollbar{display:none}
+.sysc{flex:0 0 250px;height:176px;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#fff;background:linear-gradient(180deg,#8FA6BD 0%,#2B3440 60%,#15191F 100%)}
+.sysc b{font-size:18px;font-weight:500}.sysc span{font-size:13px;opacity:.9}.sysc button{align-self:flex-start;margin-top:6px;background:#fff;color:var(--ink);border-radius:10px;height:30px;padding:0 12px;font-size:12px;font-weight:500}
+.sysev{flex:0 0 300px;height:160px;border-radius:12px;padding:14px;color:#fff;background:linear-gradient(135deg,#2E6B6E,#4C8B88)}
+.sysev b{font-size:17px;font-weight:500}.sytag{display:inline-block;font-size:11px;background:#ffffff33;border-radius:6px;padding:2px 8px}
+.syic{width:44px;height:44px;border-radius:22px;background:#fff;display:grid;place-items:center}
+.sysiq{margin:0 20px;border-radius:12px;background:#EEF6FB;padding:16px 16px 16px 56px;display:flex;flex-direction:column;gap:6px}
+.sysiq b{font-size:18px;font-weight:500}.sysiq .btn{margin-top:8px;height:40px;border-radius:12px;background:var(--surface)}
 .stbox{margin:12px 20px;background:var(--ground);border-radius:14px;padding:16px}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stgrid b{display:block;font-family:var(--f-num);font-size:24px;font-weight:500;margin-top:6px}
@@ -885,19 +897,32 @@ const reelsHTML = () => { const ids = CONTRIB.filter(id => !hidden(id) && !S.not
 /* ---------- Discover delivery modules (Figma: Discover delivery modules · Phase 1) ----------
    1 Horizontal row (top of Community) · 2 Recommend a creator (end of feed, top of Discover) · 3 Content card (recommended posts). */
 const recOK2 = (id) => !hidden(id) && !S.notInterested.includes(id) && !S.muted.includes(id);
-function hrowHTML(){
+function hrowHTML(title="Trending this Week"){
   if(S.cfHidden) return "";
   const ids = CONTRIB.filter(id => recOK2(id) && (!isF(id) || KEEP.has(id))).slice(0, 10); if(!ids.length) return "";
-  return `<section class="hrow" aria-label="From contributors">
-    <div class="cfh"><div><div class="h3">From contributors</div><div class="xs">Coaches and golfers approved by 18Birdies</div></div><button aria-label="Hide" data-a="hideCF">${I(ic.x,20)}</button></div>
+  return `<section class="hrow" aria-label="${esc(title)}">
+    <div class="between" style="padding:0 20px 12px"><div class="h3">${esc(title)}</div><button class="link" data-a="openDiscover">See all</button></div>
     <div class="hrr">${ids.map((id,n) => { const P = PEOPLE[id], c = CLIPS[id][0], v = VID(c[0]);
       return `<div class="ht"><button class="htm" data-a="watch" data-id="${id}" data-i="0" style="background-image:url(${v.poster})" aria-label="Watch ${esc(P.name)}">
           ${n<3 ? `<video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video>` : ""}
-          <span class="cfchip">${I(ic.play,11)} ${c[2]}</span><span class="htg"></span>
+          <span class="cfchip">${views(P)} views</span><span class="htg"></span>
           <span class="htn">${av(id,22)}<b>${esc(P.name)}</b></span><span class="htc">${esc(c[1])}</span></button>
-        ${isF(id) ? `<button class="htf on" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="htf" data-a="recFollow" data-id="${id}">Follow</button>`}</div>`; }).join("")}</div>
-    <div class="cff"><button class="link row" style="gap:6px" data-a="openDiscover">${I(ic.info,16,2)} See all</button></div></section>`;
+        ${isF(id) ? `<button class="htf on" data-a="unfollow" data-id="${id}">Following</button>` : `<button class="htf" data-a="recFollow" data-id="${id}">Follow</button>`}</div>`; }).join("")}</div></section>`;
 }
+/* Hottest of the day (Figma 696:26035): LinkedIn-style creator cards in a horizontal row. */
+function hottestHTML(){
+  const ids = CONTRIB.filter(recOK2).sort((a,b) => fnum(PEOPLE[b].followers) - fnum(PEOPLE[a].followers)).slice(0,6); if(!ids.length) return "";
+  return `<section class="hot" aria-label="Hottest of the day">
+    <div class="between" style="padding:0 20px 12px"><div class="h3">Hottest of the day</div><button class="link" data-a="go" data-to="all">See all</button></div>
+    <div class="hotr">${ids.map(id => netCard(id, CONTRIB.indexOf(id))).join("")}</div></section>`;
+}
+/* Existing system modules shown in the new-user feed (Figma: Find Your Swing, Recommended Events, Golf IQ). */
+const sysModulesHTML = () => `<section class="sysm"><div class="between" style="padding:0 20px 12px"><div class="h3">Find Your Swing</div><button aria-label="Hide" data-a="toast" data-msg="Existing module">${I(ic.x,18)}</button></div>
+    <div class="sysr"><div class="sysc"><b>AI Swing Analyzer</b><span>Find your swing faults and get drills to fix them.</span><button data-a="toast" data-msg="Opens AI Swing Analyzer">Analyze My Swing</button></div><div class="sysc"><b>Instant Replay</b><span>Replay your swing and adjust on the range.</span><button data-a="toast" data-msg="Opens Instant Replay">Start</button></div></div></section>
+  <section class="sysm"><div class="between" style="padding:0 20px 12px"><div class="xs" style="font-size:13px">Recommended Events</div><button class="link" data-a="toast" data-msg="Existing module">Hide</button></div>
+    <div class="sysr"><div class="sysev"><span class="sytag">League</span><div class="row" style="gap:12px;margin-top:14px"><span class="syic">${I(ic.trophy,22,2,"var(--blue)")}</span><div><b>chuuk L.'s League</b><div class="xs" style="color:#ffffffb0">11 Participants</div></div></div></div></div></section>
+  <section class="sysm"><div class="between" style="padding:0 20px 12px"><div class="xs" style="font-size:13px">Golf IQ</div><button aria-label="Hide" data-a="toast" data-msg="Existing module">${I(ic.x,18)}</button></div>
+    <div class="sysiq"><div class="xs">Quiz Challenge</div><b>Measure Your Golf IQ</b><div class="small" style="color:var(--ink)">Learn Fun Golf Facts</div><button class="btn soft" data-a="toast" data-msg="Opens Golf IQ">Start My First Quiz</button></div></section>`;
 const fnum = (f) => { const m = String(f).match(/([\d.]+)\s*k/i); return m ? +m[1]*1000 : +f || 0; };
 function topHTML(){
   const ids = CONTRIB.filter(recOK2).sort((a,b) => fnum(PEOPLE[b].followers) - fnum(PEOPLE[a].followers)).slice(0,3); if(!ids.length) return "";
@@ -950,7 +975,7 @@ function recHTML(p){
   const meta = `${esc(P.spec.split(" · ")[0])}  ·  ${p.meta}`;
   const fb = !isF(p.by) ? `<button class="btn primary small" data-a="recFollow" data-id="${p.by}">Follow</button>` : KEEP.has(p.by) ? `<button class="fing" data-a="unfollow" data-id="${p.by}">Following</button>` : "";
   let media = "", text = esc(p.text);
-  if(p.type === "video") media = `<button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span><span class="vpl">${I(ic.play,26)}</span></button>`;
+  if(p.type === "video") media = `<button class="pmedia vid rvid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="vbadge">${views(P)} views</span><span class="vpl">${I(ic.play,26)}</span></button>`;
   else if(p.type === "image") media = `<button class="pmedia" data-a="openPost" data-id="${p.by}" aria-label="Open post" style="aspect-ratio:16/10"><img src="${IMG[P.cover]}" alt=""></button>`;
   else text = esc(P.bio) + "<br><br>" + esc(p.text);
   return `<article class="post rec">
@@ -991,15 +1016,16 @@ const exploreHTML = () => { const left = remainingDeck();
     <div class="xt">Discover contributors</div><div class="xs2">Coaches and golfers approved by 18Birdies.</div>
     ${left.length ? `<div class="sh-bars"></div>` : `<button class="btn sh-btn" data-a="go" data-to="all">Explore more in The Gallery</button>`}
   </div></section>`; };
+let NORG = 0;
 function newUserFeed(base){
-  const org = organicItems(base), N = org.length, R = recPool(); let ri = 0; const out = [];
+  const org = organicItems(base), N = org.length; NORG = N; const _n = N, R = recPool(); let ri = 0; const out = [];
   const takeR = () => { if(ri < R.length){ out.push(recHTML(R[ri])); ri++; } };
-  if(N === 0){ while(ri < R.length) takeR(); }
-  else if(N <= 5){ org.forEach(o => { out.push(o.html); takeR(); takeR(); }); while(ri < R.length) takeR(); }
-  else if(N <= 15){ org.forEach((o,j) => { out.push(o.html); if((j+1) % 3 === 0) takeR(); }); while(ri < R.length) takeR(); }
-  else org.forEach(o => out.push(o.html));
+  if(N === 0){ takeR(); takeR(); out.push(sysModulesHTML()); while(ri < R.length) takeR(); }
+  else if(N <= 5){ org.forEach((o,j) => { out.push(o.html); if(j === 0) out.push(hrowHTML()); takeR(); takeR(); }); while(ri < R.length) takeR(); }
+  else if(N <= 15){ org.forEach((o,j) => { out.push(o.html); if(j === 0) out.push(hrowHTML()); if((j+1) % 3 === 0) takeR(); }); while(ri < R.length) takeR(); }
+  else org.forEach((o,j) => { out.push(o.html); if(j === 0) out.push(hrowHTML()); });
   const rule = N === 0 ? "0 organic posts" : N <= 5 ? "1–5 organic posts" : N <= 15 ? "6–15 organic posts" : "16+ organic posts";
-  return out.join("") + (N > 15 ? `<p class="small feedend">You're all caught up on friends and people you follow.</p>` : topHTML())
+  return out.join("") + (N > 15 ? `<p class="small feedend">You're all caught up on friends and people you follow.</p>` : "")
     + `<p class="xs feedend">Prototype · ${rule} (${N}) · ${ri} recommended</p>`;
 }
 
@@ -1052,9 +1078,9 @@ home(){
   <div class="scroll">
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
-      <button class="entry" data-a="openDiscover">${I(ic.compass,20)} The Gallery ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
+      <button class="entry" data-a="openGallery">${I(ic.compass,20)} The Gallery ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
-    ${bannerHTML()}${findFriendsHTML()}${hrowHTML()}
+    ${bannerHTML()}${NORG ? "" : hrowHTML()}${findFriendsHTML()}
     ${body}
   </div>
   ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
@@ -1135,6 +1161,15 @@ interests(){
 },
 
 hub(){
+  if(!PH2()){
+    const R = recPool(), any = nonFriend().length > 0 || S.following.length > 0;
+    const T = any ? ["image","image","image"] : ["video","video","video","text"];
+    const c = (i) => R[i] ? recHTML({...R[i], type:T[i]}) : "";
+    const body = c(0) + hottestHTML() + c(1) + (T.length > 3 ? c(2) + hrowHTML() + c(3) : hrowHTML() + c(2));
+    return `${subToolbar("The Gallery")}
+    <div class="scroll sub">${body}
+      <p class="small" style="text-align:center;padding:16px 32px 28px">You're up to date. Posts you've already seen continue below, newest first.</p></div>`;
+  }
   const fc = nonFriend().filter(id => PEOPLE[id].kind === "contributor" && !S.muted.includes(id));
   const n = fc.length, left = remainingDeck();
   const latest = [...fc].reverse().map(id => contribPost(id)).slice(0, 3);
@@ -1268,7 +1303,7 @@ discover(p){
   if(!deck.length){
     const done = ALL.filter(isF), next = deckKeys().find(k => k !== t && remainingDeck(k).length);
     const noun = {people:"contributors", topics:"topics"}[t];
-    return `${closeBar(subToolbar("The Gallery", `<button class="gpill glass" data-a="go" data-to="all">Following</button>`))}<div class="dwith">${tabs}
+    return `${closeBar(subToolbar("Find your people to follow"))}<div class="dwith">${tabs}
     <div class="scroll sub" style="padding-top:calc(var(--top) + 110px)"><section class="blk empty" style="margin:0 16px;border-radius:24px;padding:32px 24px">
       <span class="stack" style="justify-content:center">${(done.length?done:ALL).slice(0,3).map(id=>av(id,64)).join("")}</span>
       <div class="h1" style="margin-top:14px">You're all caught up</div>
@@ -1284,27 +1319,25 @@ discover(p){
       : P.top ? `<div class="row" style="gap:8px;font-size:13px"><span class="stack">${P.top.map(c=>`<img class="av" src="${IMG[PEOPLE[c].av]}" width="24" height="24" alt="">`).join("")}</span>Top: ${esc(P.top.map(c=>PEOPLE[c].name).join(", "))}</div>` : "";
     return `<div class="card ${cls}" data-id="${id}" data-fi="${fi}" style="background-image:url(${v0.poster})">
       ${cls==="top" ? `<video class="cvid" src="${v0.src}" poster="${v0.poster}" muted loop playsinline autoplay preload="auto"></video>` : ""}
-      <span class="vbadge cvb">${I(ic.play,12)} ${F[2]}</span>
-      <span class="why whyc">${I(ic.star,14,2.2)} ${esc(P.why)}</span>
+      <span class="vbadge cvb">${views(P)} views</span>
       ${cls==="top" ? `<span class="stamp f">FOLLOW</span><span class="stamp s">SKIP</span>` : ""}
       <div class="in"><div class="row" style="gap:10px"><img class="av" src="${IMG[P.av]}" width="44" height="44" alt="" style="border:2px solid #fff;${ent?"border-radius:12px":""}">
         <div style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><span style="font-size:${P.name.length>18?20:24}px;font-weight:500;line-height:1.15">${esc(P.name)}</span>${label(id)}</div><div style="font-size:14px;opacity:.95">${esc(P.spec)}</div></div></div>
         ${extra}
-        <div class="ccap">${esc(F[1])}</div>
-        <div class="row" style="gap:6px;font-size:12px">${stats} · Tap to watch</div></div></div>`; };
+        <div class="ccap">${esc(F[1])}</div></div></div>`; };
   const top = deck[0];
-  return `${closeBar(subToolbar("The Gallery", `<button class="gpill glass" data-a="go" data-to="all">Following</button>`))}
+  return `${closeBar(subToolbar("Find your people to follow"))}
     <div class="dwith">${tabs}
     ${bars}
     <div class="deck" id="deck">
       ${deck[2] ? card(deck[2],"under2") : ""}${deck[1] ? card(deck[1],"under") : ""}${card(top,"top")}
-      ${!S.seenHint ? `<div class="hint" id="hint">Tap to watch  ·  ← Skip  ·  ${verb(top)} →</div>` : ""}
+      ${!S.seenHint ? `<div class="hint" id="hint">Tap to watch  ·  ← Next  ·  ${verb(top)} →</div>` : ""}
     </div></div>
     <div class="sw-actions">
-      <button class="swb skip" data-a="swipe" data-dir="left">Skip</button>
+      <button class="swb skip" data-a="swipe" data-dir="left">Next</button>
       <button class="swb follow" data-a="swipe" data-dir="right">${verb(top)}</button>
     </div>
-    <button class="sw-all" data-a="go" data-to="all">See all creators ${I(ic.chev,16,2)}</button>`;
+    <button class="sw-all" data-a="go" data-to="all">See all Creators ${I(ic.chev,16,2)}</button>`;
 },
 
 watch(p){
@@ -1616,6 +1649,8 @@ const A = {
   ptab: (d) => { const t = stack[stack.length-1]; t.params.ptab = d.t; refresh(); },
   dismissEvents: () => { S.eventsHint = false; save(); refresh(); },
   openDiscover: () => push("all"),
+  /* The Gallery button: new users see the follow flow first; skipping or finishing it lands on The Gallery page. */
+  openGallery: () => { push("interests"); if(!S.deckPopped && remainingDeck().length){ S.deckPopped = true; save(); A.popDeck(); } },
   v15: (d) => { S.v15 = d.v; save(); refresh(); },
   playHint: () => { S.eventsHint = false; save(); goTab("play"); }
 };

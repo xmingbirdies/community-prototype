@@ -144,7 +144,8 @@ img{display:block;max-width:100%}
 .empty{text-align:center;padding:28px 24px}
 
 /* entry buttons */
-.entries{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 20px 14px}
+.entries{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:6px 20px 14px}
+.entries .entry{white-space:nowrap;padding:0 6px}
 .entry{height:44px;border-radius:10px;background:var(--surface);box-shadow:0 0 4px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px}
 .entry .bdg{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 
@@ -553,6 +554,17 @@ img{display:block;max-width:100%}
 .syic{width:44px;height:44px;border-radius:22px;background:#fff;display:grid;place-items:center}
 .sysiq{margin:0 20px;border-radius:12px;background:#EEF6FB;padding:16px 16px 16px 56px;display:flex;flex-direction:column;gap:6px}
 .sysiq b{font-size:18px;font-weight:500}.sysiq .btn{margin-top:8px;height:40px;border-radius:12px;background:var(--surface)}
+.tsrc{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--ink);background:var(--ground);border-radius:8px;padding:4px 8px}
+.label.pin{background:var(--ground);color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.by18{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:8px;background:var(--blue);vertical-align:-3px}
+.tguide{background:var(--ground);border-radius:12px;padding:10px 14px}.tguide summary{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;list-style:none}
+.tguide ol{margin:10px 0 2px;padding-left:20px;font-size:13px;line-height:20px;color:var(--ink)}
+.tcomp{display:flex;align-items:center;gap:10px;width:100%;background:var(--ground);border-radius:24px;padding:6px 14px 6px 6px;text-align:left;font-size:14px;color:var(--muted)}.tcomp span{flex:1}
+.tinv{display:flex;align-items:center;gap:8px;margin:0 20px 12px;padding:10px 12px;border-radius:12px;background:var(--ground);font-size:13px}.tinv span{flex:1}
+.tnote{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.trow2{display:flex;align-items:center;gap:12px;padding:8px 20px}.trow2 .tcov{width:56px;height:56px;border-radius:12px;background:center/cover;flex:none}.trow2 .tinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.cdest{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;height:44px;border-radius:12px;background:var(--ground);padding:0 12px;font:inherit;font-size:15px;font-weight:500;border:0}
+.ctext{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:none}
 .stbox{margin:12px 20px;background:var(--ground);border-radius:14px;padding:16px}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stgrid b{display:block;font-family:var(--f-num);font-size:24px;font-weight:500;margin-top:6px}
@@ -573,7 +585,7 @@ img{display:block;max-width:100%}
       <li>Following a friend: unfollow keeps the friendship. Contributors unfollow with an Undo.</li>
       <li>Profile ••• has Mute, Not interested, Add friend, Share profile, Compare stats, Report and Block.</li>
       <li>Events moved to the Play tab.</li>
-      <li>Phase 2 adds topics (learn and local), topic onboarding, a feed filter and a follows rail.</li>
+      <li>Phase 2 adds public Topics created by 18Birdies: 6 interest topics and 8 city topics. Follow a topic to add its posts to Community; browse, post and comment without following. 18Birdies Clubhouse is admin-only posting.</li>
     </ul>
     <p class="small">Colors, type sizes, icons, toolbars and the tab bar follow the Figma library Design System (2026). Text uses ABC Monument Grotesk and numbers use EK Modena, as in the design system.</p>
     <p class="small">On a phone, open the hosted version and use Add to Home Screen to install it.</p>
@@ -652,34 +664,46 @@ const PEOPLE = {
 const CONTRIB = ["jon","dana","mike","priya","ken","alana","sam","jess","tom","nora"];
 Object.entries({jon:"124k",dana:"48k",mike:"21k",priya:"9.8k",ken:"4.4k",alana:"86k",sam:"3.1k",jess:"12k",tom:"19k",nora:"6.5k",mikey:"412",angel:"265",dave:"180",sofia:"96",joey:"140"}).forEach(([k,v]) => { PEOPLE[k].likes = v; });
 const FRIENDS = ["mikey","angel","dave","sofia","joey"];
-/* Later-phase exploration: topics to follow. Learn topics teach a skill; local topics are about places to play. */
-const LEARN = ["t_short","t_putt","t_swing","t_fit","t_strategy","t_rules"];
-const PLACES = ["p_bay","p_monterey","p_sd","p_phx"];
+/* Phase 2 · Public Topics (PRD "Community — Public Topics"). Created by 18Birdies. Interest topics + city / metro topics.
+   Follow adds a topic's posts to Community. Browsing, posting and commenting never require following. No Join action. */
+const LEARN = ["t_improve","t_beginner","t_gear","t_stories","t_pga","t_club"];
+const PLACES = ["c_bay","c_la","c_sd","c_phx","c_dfw","c_chi","c_nyc","c_orl"];
 const TOPICS = [...LEARN, ...PLACES];
+const GUIDE = ["Keep it about golf and this topic.","Be kind. No personal attacks or spam.","Posts are public. Don't share private info.","Report posts that break the rules."];
 Object.assign(PEOPLE, {
-  t_short:   {name:"Short game",       kind:"topic", cat:"learn", av:"i1", spec:"Chipping, pitching and bunker play", followers:"8.2k", posts:340, why:"Popular with golfers at your handicap", top:["dana","ken"], desc:"Drills and fixes for everything inside 100 yards."},
-  t_putt:    {name:"Putting",          kind:"topic", cat:"learn", av:"i2", spec:"Lag, reads and short putts", followers:"6.9k", posts:260, why:"You average 33 putts a round", top:["dana","alana"], desc:"Speed control, green reading and the 3-footers that matter."},
-  t_swing:   {name:"Swing basics",     kind:"topic", cat:"learn", av:"i1", spec:"Grip, setup and simple fixes", followers:"15k", posts:710, why:"Most followed learn topic", top:["alana","ken"], desc:"Simple, visual swing advice from teaching pros."},
-  t_fit:     {name:"Golf fitness",     kind:"topic", cat:"learn", av:"i3", spec:"Mobility, strength and warm-ups", followers:"4.6k", posts:190, why:"Trending this week", top:["priya","alana"], desc:"Short routines that help you turn, hit and recover."},
-  t_strategy:{name:"Course strategy",  kind:"topic", cat:"learn", av:"i4", spec:"Where to aim and when to lay up", followers:"5.4k", posts:230, why:"Helps with the holes you bogey most", top:["ken","mike"], desc:"Smarter targets, club choice and playing your miss."},
-  t_rules:   {name:"Rules and etiquette", kind:"topic", cat:"learn", av:"i2", spec:"Drops, penalties and pace of play", followers:"2.8k", posts:95, why:"Good for newer golfers", top:["alana"], desc:"Quick, clear answers to the rules questions that come up on the course."},
-  p_bay:     {name:"Bay Area golf",    kind:"topic", cat:"place", av:"i4", spec:"Courses from Half Moon Bay to Napa", followers:"9.1k", posts:410, why:"Courses you've played", top:["mike","ken"], courses:["Half Moon Bay","Presidio","Harding Park","Pasatiempo"], desc:"Course reviews, conditions and tee-time tips around the Bay."},
-  p_monterey:{name:"Monterey Peninsula", kind:"topic", cat:"place", av:"i1", spec:"Pebble Beach, Spyglass and nearby", followers:"7.3k", posts:280, why:"You played Pebble Beach", top:["mike"], courses:["Pebble Beach","Spyglass Hill","Pacific Grove","Bayonet"], desc:"Bucket-list rounds and the local courses worth the drive."},
-  p_sd:      {name:"San Diego golf",   kind:"topic", cat:"place", av:"i3", spec:"Torrey Pines and coastal courses", followers:"6.2k", posts:240, why:"Popular with golfers you follow", top:["sam","dana"], courses:["Torrey Pines","Balboa Park","Coronado","Encinitas Ranch"], desc:"Where to play in San Diego, from Torrey to budget gems."},
-  p_phx:     {name:"Phoenix desert golf", kind:"topic", cat:"place", av:"i2", spec:"Winter golf in the Valley", followers:"4.8k", posts:170, why:"Good winter trip pick", top:["alana","sam"], courses:["TPC Scottsdale","We-Ko-Pa","Papago","Troon North"], desc:"Desert courses, winter rates and trip planning."}
+  t_improve: {name:"Improve Your Game", kind:"topic", cat:"learn", av:"i1", spec:"Swing, short game, putting and practice", tags:["Swing","Short game","Putting","Practice"], followers:"15k", posts:710, why:"Based on your interests", top:["alana","dana","ken"], desc:"Drills, fixes and practice plans from coaches and members."},
+  t_beginner:{name:"Beginner Golf", kind:"topic", cat:"learn", av:"i2", spec:"Getting started, etiquette and beginner questions", tags:["Getting started","Etiquette","Q&A"], followers:"6.1k", posts:260, why:"Good for newer golfers", top:["alana","sam"], desc:"No question is too basic. Start here."},
+  t_gear:    {name:"Gear Talk", kind:"topic", cat:"learn", av:"i3", spec:"Equipment choices and member experiences", tags:["Clubs","Balls","Fitting"], followers:"8.4k", posts:390, why:"Popular with golfers at your handicap", top:["ken","tom"], desc:"What's in the bag, what's worth it and what to skip."},
+  t_stories: {name:"Golf Stories & Milestones", kind:"topic", cat:"learn", av:"i4", spec:"Personal achievements and memorable rounds", tags:["Milestones","First birdie","Hole-in-one"], followers:"5.2k", posts:220, why:"You broke 85 this month", top:["mike","jon"], desc:"Share the rounds you'll remember."},
+  t_pga:     {name:"PGA Tour Talk", kind:"topic", cat:"learn", av:"i1", spec:"Tournaments, players and round highlights", tags:["Tour","Majors","Highlights"], followers:"11k", posts:540, why:"Trending this week", top:["jon","nora"], desc:"Tournament discussion, player performances and member reactions."},
+  t_club:    {name:"18Birdies Clubhouse", kind:"topic", cat:"learn", av:"i2", spec:"Official activities, highlights and updates", tags:["Official","Updates","Challenges"], followers:"21k", posts:48, admin:true, why:"Official 18Birdies updates", top:["dana","alana"], desc:"News, challenges and community highlights from the 18Birdies team."},
+  c_bay:     {name:"San Francisco Bay Area", kind:"topic", cat:"place", av:"i4", spec:"City topic · SF, Peninsula, East Bay, South Bay", followers:"9.1k", posts:410, why:"Your home course is in this area", top:["mike","ken"], courses:["Harding Park","Presidio","Half Moon Bay","Pasatiempo"], desc:"Local recommendations, playing partners and practice spots around the Bay."},
+  c_la:      {name:"Los Angeles", kind:"topic", cat:"place", av:"i1", spec:"City topic · LA, Orange County", followers:"8.7k", posts:380, why:"You played here recently", top:["tom","jess"], courses:["Rancho Park","Riviera","Brookside","Strawberry Farms"], desc:"Where to play, practice and find a game in LA."},
+  c_sd:      {name:"San Diego", kind:"topic", cat:"place", av:"i3", spec:"City topic · San Diego County", followers:"6.2k", posts:240, why:"Popular with golfers you follow", top:["sam","dana"], courses:["Torrey Pines","Balboa Park","Coronado","Encinitas Ranch"], desc:"From Torrey to budget gems, plus range and short-game spots."},
+  c_phx:     {name:"Phoenix · Scottsdale", kind:"topic", cat:"place", av:"i2", spec:"City topic · Valley of the Sun", followers:"4.8k", posts:170, why:"Good winter trip pick", top:["alana","sam"], courses:["TPC Scottsdale","We-Ko-Pa","Papago","Troon North"], desc:"Desert courses, winter rates and trip planning."},
+  c_dfw:     {name:"Dallas–Fort Worth", kind:"topic", cat:"place", av:"i4", spec:"City topic · DFW Metroplex", followers:"3.9k", posts:150, why:"Active golfers near you", top:["ken"], courses:["Tenison Park","Cowboys Golf Club","Colonial"], desc:"Find a game and talk courses across the Metroplex."},
+  c_chi:     {name:"Chicago", kind:"topic", cat:"place", av:"i3", spec:"City topic · Chicagoland", followers:"4.1k", posts:160, why:"Selected city", top:["nora"], courses:["Cog Hill","Harborside","Jackson Park"], desc:"Short seasons, great public golf. Plan the summer here."},
+  c_nyc:     {name:"New York Metro", kind:"topic", cat:"place", av:"i1", spec:"City topic · NYC, Long Island, NJ", followers:"5.6k", posts:210, why:"Selected city", top:["jess"], courses:["Bethpage","Van Cortlandt","Liberty National"], desc:"Tee times, bucket-list publics and getting out of the city to play."},
+  c_orl:     {name:"Orlando", kind:"topic", cat:"place", av:"i2", spec:"City topic · Central Florida", followers:"3.2k", posts:130, why:"Good winter trip pick", top:["tom"], courses:["Bay Hill","Orange County National","Celebration"], desc:"Year-round golf, trip tips and local partners."}
 });
+/* Topic posts: [video, caption, length, likes, comments, author, course?]. The first post of a topic can be pinned (pin:true). */
 Object.assign(CLIPS, {
-  t_short:   [["v1","Three-ball drill for a cleaner strike on short pitches.","0:42",2480,41,"dana"],["v4","How I chip on fast greens.","1:12",380,6,"ken"],["v5","Bunker exits in one swing.","0:31",1190,23,"dana"]],
-  t_putt:    [["v5","Lag putting ladder: 20, 30, 40 feet.","0:55",870,12,"dana"],["v3","Read the break from below the hole.","0:36",1100,20,"alana"],["v4","The gate drill for 3-footers.","0:29",640,9,"dana"]],
-  t_swing:   [["v5","One-move fix for an early release.","0:33",4100,88,"alana"],["v3","New golfers: the only grip check you need.","0:40",3300,61,"alana"],["v2","Slow motion: hips lead, hands follow.","0:22",2900,40,"ken"]],
-  t_fit:     [["v3","5-minute hip mobility routine before your first tee.","0:59",960,12,"priya"],["v1","Three stretches for a fuller turn.","0:44",720,8,"priya"],["v4","Warm up your wedges in 10 balls.","0:28",430,5,"priya"]],
-  t_strategy:[["v2","Where to miss on a short par 3 with water left.","0:38",640,9,"mike"],["v6","Picking targets on a windy day.","0:36",210,3,"ken"],["v1","Course management for bogey golfers.","0:49",610,33,"ken"]],
-  t_rules:   [["v4","Unplayable lie: your three options.","0:34",520,14,"alana"],["v6","Ready golf: keeping pace without rushing.","0:27",310,8,"alana"],["v3","Free relief from cart paths, step by step.","0:30",290,6,"alana"]],
-  p_bay:     [["v2","Pasatiempo 16 from the tee.","1:04",1320,18,"mike"],["v6","Half Moon Bay in the fog: how to play it.","0:41",450,10,"mike"],["v1","Harding Park on a $60 budget.","0:47",380,7,"ken"]],
-  p_monterey:[["v1","Pebble Beach 7: the shortest hole on the coast.","0:39",2100,52,"mike"],["v6","Spyglass opening holes, played smart.","0:58",880,19,"mike"],["v2","Pacific Grove: the poor man's Pebble.","0:44",760,15,"mike"]],
-  p_sd:      [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9,"sam"],["v5","Twilight at Torrey Pines South.","0:45",540,12,"sam"],["v3","Short-game practice spots around town.","0:35",320,6,"dana"]],
-  p_phx:     [["v3","Desert target golf: playing to the green.","0:52",410,9,"alana"],["v6","Winter rates worth booking now.","0:40",230,4,"sam"],["v5","Firm desert greens: how to land it short.","0:33",360,7,"alana"]]
+  t_improve: [["v5","One-move fix for an early release.","0:33",4100,88,"alana"],["v1","Three-ball drill for a cleaner strike on short pitches.","0:42",2480,41,"dana"],["v4","The gate drill for 3-footers.","0:29",640,9,"dana"]],
+  t_beginner:[["v3","New golfers: the only grip check you need.","0:40",3300,61,"alana"],["v6","Ready golf: keeping pace without rushing.","0:27",310,8,"alana"],["v4","Unplayable lie: your three options.","0:34",520,14,"sam"]],
+  t_gear:    [["v4","Blade vs cavity back for a 15 handicap.","0:51",880,64,"ken"],["v2","Getting fit for wedges: what changed.","0:45",620,31,"tom"],["v6","Is a premium ball worth it at 90?","0:38",540,47,"ken"]],
+  t_stories: [["v1","Broke 80 for the first time. 18 years in the making.","0:30",1900,120,"mike"],["v3","My first eagle, on a par 5 at Presidio.","0:22",1200,77,"jon"],["v5","Played all 18 with my dad on his 70th.","0:41",980,56,"mike"]],
+  t_pga:     [["v2","Final round recap: where the tournament turned.","1:10",2600,190,"jon"],["v6","The shot of the week, broken down.","0:48",1400,88,"nora"],["v5","Who wins the next major? Make your pick.","0:20",900,240,"jon"]],
+  t_club:    [["v1","December challenge: post your best par save.","0:30",3100,410,"dana"],["v3","Community highlights: November's best swings.","1:02",1800,96,"alana"],["v5","New in 18Birdies: city topics are live.","0:35",1500,72,"dana"]],
+  c_bay:     [["v2","Pasatiempo 16 from the tee.","1:04",1320,18,"mike","Pasatiempo"],["v6","Half Moon Bay in the fog: how to play it.","0:41",450,10,"mike","Half Moon Bay"],["v1","Harding Park on a $60 budget.","0:47",380,7,"ken","Harding Park"]],
+  c_la:      [["v6","Rancho Park at dawn: worth the alarm.","0:40",410,22,"tom","Rancho Park"],["v2","Looking for a Saturday foursome in OC.","0:20",120,31,"jess"],["v4","Best grass range in LA?","0:25",200,44,"tom"]],
+  c_sd:      [["v6","Best golf under $60 in San Diego, ranked.","1:20",260,9,"sam"],["v5","Twilight at Torrey Pines South.","0:45",540,12,"sam","Torrey Pines"],["v3","Short-game practice spots around town.","0:35",320,6,"dana"]],
+  c_phx:     [["v3","Desert target golf: playing to the green.","0:52",410,9,"alana","We-Ko-Pa"],["v6","Winter rates worth booking now.","0:40",230,4,"sam"],["v5","Firm desert greens: how to land it short.","0:33",360,7,"alana"]],
+  c_dfw:     [["v4","Tenison Park after the rain.","0:36",180,12,"ken","Tenison Park"],["v6","Weeknight 9 at Cowboys, who's in?","0:18",90,20,"ken"],["v2","Colonial week: tips for spectators.","0:44",260,15,"ken","Colonial"]],
+  c_chi:     [["v2","Cog Hill Dubsdread: is it worth it?","0:50",310,26,"nora","Cog Hill"],["v6","First warm weekend. Where are you playing?","0:15",140,58,"nora"],["v4","Indoor sim spots for winter.","0:30",120,19,"nora"]],
+  c_nyc:     [["v1","Bethpage Black: how to get a tee time.","0:55",880,70,"jess","Bethpage"],["v6","Van Cortlandt before work.","0:28",210,14,"jess","Van Cortlandt"],["v4","Best ranges reachable by subway.","0:33",300,41,"jess"]],
+  c_orl:     [["v3","Bay Hill as a visitor: what to know.","0:47",420,18,"tom","Bay Hill"],["v6","Summer storms: best morning tee times.","0:24",150,9,"tom"],["v2","Kid-friendly courses near the parks.","0:31",190,12,"tom"]]
 });
+const PINNED = { t_club:0, t_improve:0, c_bay:0 };
 /* Real golf videos: putt (n1), tee shot in the mountains (n2), drive on an autumn course (n3). */
 const VALIAS = { v1:"n1", v3:"n2", v2:"n3" };   /* v4, v5, v6 keep the original clips. Add new videos here. */
 const VDUR = { n1:"0:13", n2:"0:12", n3:"0:13", j1:"0:24", j2:"0:18", j3:"0:26" };
@@ -689,7 +713,7 @@ const DECKS = { people: CONTRIB.slice(0, DECK_SIZE), topics: TOPICS };
 const DNAME = { people:"People", topics:"Topics" };
 const isGroup = (id) => false;
 const isEnt = (id) => PEOPLE[id].kind === "topic";
-const verb = (id) => isGroup(id) ? "Join" : PEOPLE[id].kind === "topic" ? "Follow topic" : "Follow";
+const verb = (id) => "Follow";
 const verbed = (id) => isGroup(id) ? "Joined" : "Following";
 const onMsg = (id) => isGroup(id) ? `You joined ${PEOPLE[id].name}` : `You're following ${PEOPLE[id].name}`;
 const offMsg = (id) => isGroup(id) ? `You left ${PEOPLE[id].name}` : `Unfollowed ${PEOPLE[id].name}`;
@@ -718,9 +742,9 @@ const SCEN = {
        new:{t:"New user · follows 0", d:"Has friends, follows no contributors. The Gallery opens straight into swiping 6 creators."},
        starter:{t:"Getting started · follows 3", d:"Follows 3 contributors. Compare 3 Gallery layouts.", ids:["dana","mike","alana"]},
        active:{t:"Active user · follows 6", d:"Follows 6 contributors. The Gallery shows 3 new posts, then swipe to discover.", ids:["dana","mike","priya","alana","ken","sam"]} },
-  2: { title:"Phase 2", sub:"Later-phase exploration", desc:"Adds learn and local topics. Community stays as in Phase 1; topic onboarding (pick topics to follow), topic posts and the follows rail all live in The Gallery.",
+  2: { title:"Phase 2", sub:"Public Topics", desc:"Adds public Topics created by 18Birdies: interest topics and city topics. Follow a topic to add its posts to Community. Anyone can browse, post and comment without following.",
        new:{t:"New user", d:"The Gallery starts with onboarding: pick topics to follow."},
-       active:{t:"Active user · follows 5+", d:"Follows 3 people and 3 topics. Try the feed filter and the follows rail.", ids:["dana","mike","alana","t_short","t_swing","p_bay"]} }
+       active:{t:"Active user · follows 3 topics", d:"Follows 3 people and 3 topics (Improve Your Game, Gear Talk, SF Bay Area). Topic posts show in Community.", ids:["dana","mike","alana","t_improve","t_gear","c_bay"]} }
 };
 function load(){ try{ const v = JSON.parse(localStorage.getItem("cp1-state")); if(v && v.following) return Object.assign(DEFAULT(), v); }catch(e){} return DEFAULT(); }
 function save(){ try{ localStorage.setItem("cp1-state", JSON.stringify(S)); }catch(e){} }
@@ -772,7 +796,7 @@ for(const k of ["bell","chat","addp","back","more","people","compass","chev","x"
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const av = (id, s=40) => `<img class="av" src="${IMG[PEOPLE[id].av]}" width="${s}" height="${s}" alt="">`;
 const VER = `<svg class="ver" viewBox="0 0 24 24" width="16" height="16" aria-label="Verified" role="img"><path fill="#1E88F5" d="M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68L23 12z"/><path fill="#fff" d="M10.1 16.6l-3.9-3.9 1.4-1.4 2.5 2.5 6.3-6.3 1.4 1.4z"/></svg>`;
-const label = (id) => ({contributor:`${VER}<span class="label creator">Creator</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">Local topic</span>` : `<span class="label topic">Learn</span>`)})[PEOPLE[id].kind] || "";
+const label = (id) => ({contributor:`${VER}<span class="label creator">Creator</span>`, friend:`<span class="label friend">Friend</span>`, topic:(PEOPLE[id].cat==="place" ? `<span class="label place">City</span>` : `<span class="label topic">Topic</span>`)})[PEOPLE[id].kind] || "";
 
 /* ---------- navigation ---------- */
 const app = document.getElementById("app");
@@ -846,11 +870,18 @@ function postHTML(p, source){
       ${!isF(p.by) && P.kind==="contributor" ? `<button class="btn primary small" data-a="follow" data-id="${p.by}">Follow</button>` : ""}
       <button aria-label="More" data-a="menu" data-id="${p.by}" style="width:32px;height:32px;display:grid;place-items:center">${I(ic.more)}</button></div>
     <div class="ptext">${esc(p.text)}</div>
-    ${CLIPS[p.by] && p.i != null ? (() => { const c = CLIPS[p.by][p.i], v = VID(c[0]); return `<button class="pmedia vid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span></button>`; })() : `<div class="pmedia"><img src="${IMG[p.img]}" alt="" loading="lazy"></div>`}
+    ${p.vid ? `<button class="pmedia vid" data-a="watch" data-id="${p.t}" data-i="${p.k}" aria-label="Watch video"><video src="${VID(p.vid).src}" poster="${VID(p.vid).poster}" muted loop playsinline preload="metadata"></video><span class="vbadge">${I(ic.play,12)} ${p.dur}</span></button>` : CLIPS[p.by] && p.i != null ? (() => { const c = CLIPS[p.by][p.i], v = VID(c[0]); return `<button class="pmedia vid" data-a="watch" data-id="${p.by}" data-i="${p.i}" aria-label="Watch video"><video src="${v.src}" poster="${v.poster}" muted loop playsinline autoplay preload="metadata"></video><span class="vbadge">${I(ic.play,12)} ${c[2]}</span></button>`; })() : `<div class="pmedia"><img src="${IMG[p.img]}" alt="" loading="lazy"></div>`}
     <div class="actions"><button data-a="like" data-k="${key}" class="${liked?"liked":""}">${I(ic.like,18)} ${liked?"Liked":"Like"}</button><button data-a="toast" data-msg="Comments open the existing post detail">${I(ic.comment,18)} Comment</button><button data-a="repost" data-k="${key}" class="${S.reposted&&S.reposted.includes(`${key}`)?"liked":""}">${I(REPOST,18)} ${S.reposted&&S.reposted.includes(`${key}`)?"Reposted":"Repost"}</button><button data-a="toast" data-msg="Share sheet isn't part of this prototype">${I(ic.share,18)} Share</button></div>
   </article>`;
 }
 
+/* Topic posts (PRD §6–7): each post belongs to one Topic; the source Topic shows on the post and opens the Topic page. */
+const TICON = (t) => PEOPLE[t].cat === "place" ? '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>' : '<path d="M4 6h16M4 12h16M4 18h10"/>';
+const topicSrc = (t) => `<button class="tsrc" data-a="profile" data-id="${t}">${I(TICON(t),14,2.2)} ${esc(PEOPLE[t].name)}${I(ic.chev,12,2.4)}</button>`;
+const topicPost = (t, k, inTopic=false) => { const c = CLIPS[t][k], au = c[5];
+  const pinned = inTopic && PINNED[t] === k;
+  const src = inTopic ? (pinned ? `<span class="label pin">${I('<path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/>',12,2.2)} Pinned</span>` : "") : topicSrc(t);
+  return postHTML({by:au, meta:["2h","5h","1d"][k] || "2d", loc:c[6] || "", img:"i1", text:c[1], vid:c[0], dur:c[2], t, k}, src); };
 const contribPost = (id, k=0) => { const f = k===0 && FEATURED.find(p => p.by === id); if(f) return f; const c = CLIPS[id][k];
   return {by:id, meta:["3h","6h","1d"][k] || "1d", loc:PEOPLE[id].loc || "", img:PEOPLE[id].cover, i:k, text:c[1]}; };
 const swipeHero = (title, sub, extra="") => { const left = remainingDeck();
@@ -1053,7 +1084,7 @@ home(){
       <div class="row" style="margin-top:12px;gap:16px">${fan()}<div style="display:flex;flex-direction:column;gap:10px"><div class="small" style="color:var(--ink)">${IMM() ? `Watch the latest from ${plural(remainingDeck().length,"creator")}. Follow anyone you like.` : "Coaches and golfers approved by 18Birdies."}</div><button class="btn primary" data-a="go" data-to="all">See all contributors</button></div></div></section>` : "";
   const angel = postHTML({ by:"angel", meta:"1d", loc:"Half Moon Bay", img:"i2", text:"Windy one today. Bogey free on the back nine though.", likes:9, comments:2 });
   const fl = followPosts.map(p => postHTML(p, `<span class="label follow">Following</span>`)).join("");
-  const tp = topicPosts.map(x => postHTML(x.post, `${label(x.t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[x.t].name) + "<")}`)).join("");
+  const tp = topicPosts.map(x => postHTML(x.post, `${topicSrc(x.t)}`)).join("");
   const nP = nonFriend().filter(id => PEOPLE[id].kind === "contributor").length, nT = nonFriend().filter(id => PEOPLE[id].kind === "topic").length;
   const filterBar = ph2 ? `<div class="chips fchips">${[["all","All"],["friends","Friends"],["following","Following"],["topics","Topics"]].map(([k,l]) => `<button class="chip ${f===k?"on":""}" data-a="feedFilter" data-f="${k}">${l}</button>`).join("")}</div>` : "";
   const caught = `<section class="blk empty">${fan().replace('class="fan"','class="fan" style="margin:0 auto"')}
@@ -1069,8 +1100,11 @@ home(){
   {   /* Phase 1 and 2: Community = friends + followed accounts. Phase 2 additions (topics, filter, follows rail) live in Discover. */
     const hrs = (m) => { const n = parseInt(m) || 1; return /d/.test(m) ? n*24 : n; };
     const seen = new Set();   // an account that is both a friend and followed shows once
-    const items = [...ROUNDS.filter(r => live(r.id)).map(r => ({k:r.id+":round", h:hrs(r.when), html:roundHTML(r)})),
-      ...followPosts.map(p => ({k:p.by+":"+(p.i||0), h:hrs(p.meta), html:postHTML(p, `<span class="label follow">Following</span>`)}))]
+    /* PRD §5: after a round, invite sharing to the matching city topic. */
+    const invite = (r) => { const t = ph2 && PLACES.find(t => (PEOPLE[t].courses||[]).some(c => r.where.includes(c) || c.includes(r.where))); return t ? `<div class="tinv">${I(TICON(t),16,2)} <span>Played in ${esc(PEOPLE[t].name)}? Share this round with the topic.</span><button class="btn small" data-a="compose" data-id="${t}">Share</button></div>` : ""; };
+    const items = [...ROUNDS.filter(r => live(r.id)).map(r => ({k:r.id+":round", h:hrs(r.when), html:roundHTML(r).replace(/<\/article>\s*$/, invite(r) + "</article>")})),
+      ...followPosts.map(p => ({k:p.by+":"+((CLIPS[p.by][p.i||0]||[])[0]), h:hrs(p.meta), html:postHTML(p, `<span class="label follow">Following</span>`)})),
+      ...(ph2 ? S.following.filter(t => PEOPLE[t] && PEOPLE[t].kind === "topic").flatMap(t => CLIPS[t].slice(0,2).map((c,k) => ({k:c[5]+":"+c[0], h:[2,5][k]+TOPICS.indexOf(t)%3, html:topicPost(t,k)}))).filter(x => live(x.k.split(":")[0])) : [])]
       .filter(x => !seen.has(x.k) && seen.add(x.k)).sort((a,b) => a.h - b.h);
     body = newUserFeed(items);
   }
@@ -1078,12 +1112,13 @@ home(){
   <div class="scroll">
     <div class="entries">
       <button class="entry" data-a="go" data-to="friends">${I(ic.people,20)} Friends</button>
+      ${ph2 ? `<button class="entry" data-a="go" data-to="topics">${I('<path d="M4 6h16M4 12h16M4 18h10"/>',20)} Topics</button>` : ""}
       <button class="entry" data-a="openGallery">${I(ic.compass,20)} The Gallery ${remainingDeck().length?`<span class="bdg">${remainingDeck().length}</span>`:""}</button>
     </div>
     ${bannerHTML()}${NORG ? "" : hrowHTML()}${findFriendsHTML()}
     ${body}
   </div>
-  ${S.eventsHint ? "" : `<button class="fab" data-a="toast" data-msg="Posting isn't part of this prototype">Create</button>`}
+  ${S.eventsHint ? "" : `<button class="fab" data-a="${PH2() ? "compose" : "toast"}" data-msg="Posting isn't part of this prototype">Create</button>`}
   ${tabbar()}
   ${S.eventsHint ? `<div class="tip" role="status"><b>Events moved to Play.</b> Your tournaments and leagues are here now.<button aria-label="Dismiss" data-a="dismissEvents">${I(ic.x,16,2.2)}</button></div>` : ""}`;
 },
@@ -1100,9 +1135,9 @@ onboarding(){
     <section class="blk" style="padding:20px">
       <div class="h1" style="margin:0 0 6px">Pick topics to follow</div>
       <p class="small" style="margin:0 0 16px">Follow a few topics and The Gallery fills up with drills, tips and courses you care about. Change them anytime.</p>
-      <div class="tgroup" style="padding:4px 0 8px">Learn</div>
+      <div class="tgroup" style="padding:4px 0 8px">Interests</div>
       <div class="tgrid">${LEARN.map(tile).join("")}</div>
-      <div class="tgroup" style="padding:16px 0 8px">Places to play</div>
+      <div class="tgroup" style="padding:16px 0 8px">Cities</div>
       <div class="tgrid">${PLACES.map(tile).join("")}</div>
       <p class="xs" style="margin:12px 0 0">You pick places yourself. We never use your exact location.</p>
     </section>
@@ -1139,20 +1174,20 @@ interests(){
       </div>
     </div></section>`;
   const tpost = follows.filter(id => PEOPLE[id].kind === "topic").map(t => { const c = CLIPS[t][0], au = c[5]; const k = Math.max(0, CLIPS[au].findIndex(x => x[0] === c[0]));
-    return postHTML({by:au, meta:"3h", loc:"", img:"i1", i:k, text:c[1]}, `${label(t).replace(/>(Learn|Local topic)</, ">From " + esc(PEOPLE[t].name) + "<")}`); }).join("");
-  const topicFeed = tpost ? `<div style="padding:18px 20px 10px"><div class="h2">From your topics</div><div class="xs">Top posts in the topics you follow</div></div>${tpost}` : "";
+    return postHTML({by:au, meta:"3h", loc:"", img:"i1", i:k, text:c[1]}, `${topicSrc(t)}`); }).join("");
+  const topicFeed = tpost ? `<div style="padding:18px 20px 10px"><div class="h2">From your topics</div><div class="xs">Latest posts in the topics you follow</div></div>${tpost}` : "";
   return `${subToolbar("The Gallery")}
   <div class="scroll sub">
     ${done}${rail}${nobody}${topicFeed}
     ${feat[0] ? postHTML(feat[0], why(feat[0])) : ""}
     ${hero}
     ${PH2() ? `<section class="blk" style="padding-top:16px">
-      <div class="between" style="padding:0 20px 4px"><div><div class="h2">Topics to follow</div><div class="xs">Get more of what you want to learn and where you play</div></div><button class="link" data-a="discover" data-t="topics">Swipe</button></div>
-      <div class="tgroup">Learn</div>
+      <div class="between" style="padding:0 20px 4px"><div><div class="h2">Topics to follow</div><div class="xs">Created by 18Birdies · based on your interests, home course and where you play</div></div><button class="link" data-a="discover" data-t="topics">Swipe</button></div>
+      <div class="tgroup">Interests</div>
       <div class="twrap">${LEARN.map(id => `<button class="tchip ${isF(id)?"on":""}" data-a="ftoggle" data-id="${id}">${I(isF(id)?ic.check:ic.plus,15,2.4)} ${esc(PEOPLE[id].name)}</button>`).join("")}</div>
-      <div class="tgroup">Places to play</div>
+      <div class="tgroup">Cities</div>
       <div class="car">${PLACES.map(id => { const T = PEOPLE[id]; return `<div class="gcard"><button class="gcover" data-a="profile" data-id="${id}" style="background-image:url(${VID(CLIPS[id][0][0]).poster})" aria-label="Open ${esc(T.name)}"></button>
-        <div class="gbody"><span class="label place">Local topic</span><button class="h3" style="text-align:left" data-a="profile" data-id="${id}">${esc(T.name)}</button><span class="xs">${esc(T.spec)}</span><span class="xs">${T.followers} followers</span>
+        <div class="gbody"><span class="label place">City</span><button class="h3" style="text-align:left" data-a="profile" data-id="${id}">${esc(T.name)}</button><span class="xs">${esc(T.spec)}</span><span class="xs">${T.followers} followers</span>
         ${followBtn(id,"small")}</div></div>`; }).join("")}</div>
     </section>` : ""}
     ${feat.slice(1).map(p => postHTML(p, why(p))).join("")}
@@ -1216,6 +1251,21 @@ hub(){
   </div>`;
 },
 
+topics(){
+  /* Followed Topics access from Community (PRD §5). Browse every topic without following. */
+  const row = (id) => { const T = PEOPLE[id]; return `<div class="trow2"><button class="tcov" data-a="profile" data-id="${id}" style="background-image:url(${VID(CLIPS[id][0][0]).poster})" aria-label="Open ${esc(T.name)}"></button>
+    <button class="tinfo" data-a="profile" data-id="${id}"><span class="h3" style="font-size:15px">${esc(T.name)}</span><span class="xs">${esc(T.spec)}</span><span class="xs">${T.followers} followers</span></button>${followBtn(id,"small")}</div>`; };
+  const mine = TOPICS.filter(isF);
+  return `${subToolbar("Topics")}
+  <div class="scroll sub">
+    <section class="blk" style="padding:16px 0 8px"><div class="between" style="padding:0 20px 8px"><div class="h2">Following</div><span class="xs">${mine.length}</span></div>
+      ${mine.length ? mine.map(row).join("") : `<p class="small" style="padding:0 20px 12px">You're not following any topics yet. Follow one to add its posts to Community.</p>`}</section>
+    <section class="blk" style="padding:16px 0 8px"><div style="padding:0 20px 8px"><div class="h2">Interest topics</div><div class="xs">Created by 18Birdies</div></div>${LEARN.filter(id=>!isF(id)).map(row).join("")}</section>
+    <section class="blk" style="padding:16px 0 8px"><div style="padding:0 20px 8px"><div class="h2">City topics</div><div class="xs">Local recommendations, playing partners and practice spots</div></div>${PLACES.filter(id=>!isF(id)).map(row).join("")}</section>
+    <p class="small" style="padding:8px 20px 24px">Browse, post and comment in any topic without following it.</p>
+  </div>`;
+},
+
 all(p){
   /* Figma 684:5689 · All contributors, LinkedIn "My Network" style grid. */
   return `${subToolbar("Contributors")}
@@ -1245,19 +1295,27 @@ following(p){
 profile(p){
   const id = p.id, P = PEOPLE[id], c = P.kind === "contributor";
   if(hidden(id)) return `${subToolbar("")}<div class="scroll sub"><div class="empty" style="margin-top:80px">${I(ic.block,32,1.8,"var(--muted)")}<div class="h2" style="margin-top:10px">You can't view this</div><p class="small">You and this account can't see or interact with each other.</p><button class="btn ghost" data-a="unblock" data-id="${id}">Unblock</button></div></div>`;
-  if(isEnt(id)){ const C = CLIPS[id], g = isGroup(id);
-    return `${subToolbar(P.cat === "place" ? "Local topic" : "Learn")}
+  if(isEnt(id)){ const C = CLIPS[id], city = P.cat === "place";
+    const order = C.map((_,k) => k).sort((x,y) => (PINNED[id] === y) - (PINNED[id] === x));
+    const entry = P.admin
+      ? `<div class="tnote">${I(ic.info,18,2)} <span>Only 18Birdies posts here. Anyone can comment.</span></div>`
+      : `<button class="tcomp" data-a="compose" data-id="${id}">${av("mikey",32)}<span>Share something with ${esc(P.name)}</span>${I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/>',20,2,"var(--muted)")}</button>`;
+    return `${subToolbar(city ? "City topic" : "Topic", `<button class="gbtn glass" aria-label="Share" data-a="toast" data-msg="Share link copied">${I(ic.share,24)}</button>`)}
   <div class="scroll sub">
     <section class="blk"><div class="ehero" style="background-image:url(${VID(C[0][0]).poster})"><div class="ein">${label(id)}<div class="h1">${esc(P.name)}</div><div style="font-size:14px;opacity:.95">${esc(P.spec)}</div></div></div>
       <div class="pad" style="display:flex;flex-direction:column;gap:12px">
-        <div class="between"><div class="small">${g ? `${P.members} members` : `${P.followers} followers`} · ${P.posts} posts this week</div>${followBtn(id,"")}</div>
+        <div class="between"><div><span class="by18">${I(ic.check,12,3,"#fff")}</span> <span class="xs" style="color:var(--ink);font-weight:500">Created by 18Birdies</span><div class="small" style="margin-top:4px">${P.followers} followers · ${P.posts} posts this week</div></div>${followBtn(id,"")}</div>
         <p class="body" style="margin:0">${esc(P.desc)}</p>
-        ${P.courses ? `<div><div class="xs">Courses in this topic</div><div class="tchips">${P.courses.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>` : ""}
-        ${P.top ? `<div><div class="xs">Top contributors</div><div class="row" style="gap:14px;margin-top:8px;flex-wrap:wrap">${P.top.map(c=>`<button class="row" style="gap:6px" data-a="profile" data-id="${c}">${av(c,28)}<span class="h3" style="font-size:14px">${esc(PEOPLE[c].name)}</span></button>`).join("")}</div></div>` : ""}
+        ${P.tags ? `<div class="tchips">${P.tags.map(c=>`<span>${esc(c)}</span>`).join("")}</div>` : ""}
+        ${P.courses ? `<div><div class="xs">Courses people talk about here</div><div class="tchips">${P.courses.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>` : ""}
+        <details class="tguide"><summary>${I('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',18,2)} Topic guidelines</summary><ol>${GUIDE.map(g=>`<li>${esc(g)}</li>`).join("")}</ol></details>
+        ${P.top ? `<div><div class="xs">Contributor highlights</div><div class="row" style="gap:14px;margin-top:8px;flex-wrap:wrap">${P.top.map(c=>`<button class="row" style="gap:6px" data-a="profile" data-id="${c}">${av(c,28)}<span class="h3" style="font-size:14px">${esc(PEOPLE[c].name)}</span></button>`).join("")}</div></div>` : ""}
       </div></section>
-    <section class="blk pad"><div class="h2">Videos</div><div class="vgrid">${C.map((c,k)=>`<button data-a="watch" data-id="${id}" data-i="${k}" style="background-image:url(${VID(c[0]).poster})" aria-label="Watch: ${esc(c[1])}"><em>${I(ic.play,10)} ${c[2]}</em></button>`).join("")}</div></section>
-    <p class="small" style="padding:4px 20px 24px">${P.cat==="place" ? "You choose local topics yourself. We don't use your exact location to pick them." : "Following a topic adds its top posts to The Gallery."} It never changes who can see your posts.</p>
-  </div>`; }
+    <section class="blk" style="padding:12px 20px">${entry}</section>
+    ${order.map(k => topicPost(id, k, true)).join("")}
+    <p class="small" style="padding:4px 20px 24px">${isF(id) ? "This topic's posts show in your Community feed." : "Follow to add this topic's posts to your Community feed."} You can browse, post and comment without following. Following a topic doesn't follow its contributors.</p>
+  </div>`;
+  }
   const posts = (c && CLIPS[id]) ? CLIPS[id].map((_,k) => contribPost(id,k)) : FEATURED.filter(x => x.by === id);
   const fr = isFriend(id), pt = p.ptab || "activity";
   const pin = I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',16,2);
@@ -1629,6 +1687,18 @@ const A = {
   swipe: (d) => { const c = app.querySelector(".card.top"); if(c) fling(c, d.dir); },
   undoSwipe: () => undoSwipe(),
   watch: (d) => push("watch",{id:d.id, i:+d.i||0}),
+  /* Post to one Topic (PRD §6): destination and public visibility shown before publishing. Posting never follows the Topic. */
+  compose: (d) => { const fixed = d.id && PEOPLE[d.id] && PEOPLE[d.id].kind === "topic" ? d.id : null;
+    const opts = TOPICS.filter(t => !PEOPLE[t].admin);
+    sheet(`<div style="padding:4px 20px 16px"><div class="h2">New post</div>
+      <label class="xs" style="display:block;margin-top:12px">Post to</label>
+      ${fixed ? `<div class="cdest">${I(TICON(fixed),16,2.2)} ${esc(PEOPLE[fixed].name)}</div>` : `<select class="cdest" id="cdest">${opts.map(t => `<option value="${t}" ${isF(t)?"":""}>${esc(PEOPLE[t].name)}</option>`).join("")}</select>`}
+      <div class="xs row" style="gap:6px;margin-top:8px">${I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',14,2)} Public · anyone can see this post</div>
+      <textarea class="ctext" placeholder="Share a tip, a question or a round" rows="4"></textarea>
+      <div class="row" style="gap:12px;margin:8px 0 14px;color:var(--muted)">${I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/>',22,2)}${I('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',22,2)}<span class="xs" style="margin-left:auto">Tag a course</span></div>
+      <button class="btn primary big" style="width:100%" data-a="publish" data-id="${fixed||""}">Post</button>
+      <p class="xs" style="margin:10px 0 0;text-align:center">Posting doesn't follow this topic.</p></div>`); },
+  publish: (d) => { const sel = document.getElementById("cdest"); const t = d.id || (sel && sel.value); closeSheet(); toast(`Posted to ${PEOPLE[t] ? PEOPLE[t].name : "Community"}`); },
   vfollow: (d) => { const on = !isF(d.id); if(on) KEEP.add(d.id); setFollow(d.id, on); updV(d.id);
     toast(on ? onMsg(d.id) : offMsg(d.id), "Undo", () => { setFollow(d.id, !on); updV(d.id); }); },
   vlike: (d) => { const on = !S.liked.includes(d.k); S.liked = on ? [...S.liked, d.k] : S.liked.filter(x => x !== d.k); save();
